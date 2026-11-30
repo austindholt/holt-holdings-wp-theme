@@ -11,7 +11,7 @@ for (const route of routes) {
   assert.equal((html.match(/<h1\b/g) || []).length, 1, route + ': one main heading');
   assert(!/dirty\s*dumps|dirtydumps|vercel\.app|Fatal error|Parse error/i.test(html), route + ': hidden content or runtime error');
   for (const match of html.matchAll(/href="(https:\/\/lowvoltvault\.com[^"<>]*)"/g)) {
-    const url = new URL(match[1].replaceAll('&amp;', '&'));
+    const url = new URL(match[1].replace(/&(?:amp|#0*38|#x0*26);/gi, '&'));
     assert.equal(url.searchParams.get('utm_source'), 'holtholdings.us');
     assert.equal(url.searchParams.get('utm_medium'), 'referral');
     assert(['', '/', '/library', '/pricing'].includes(url.pathname));

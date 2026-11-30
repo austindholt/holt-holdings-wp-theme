@@ -10,7 +10,7 @@ const warnedHosts = new Set();
 const pass = (message) => passes.push(message);
 const fail = (message) => failures.push(message);
 const warn = (message) => warnings.push(message);
-const attr = (tag, name) => tag.match(new RegExp(`${name}\\s*=\\s*["']([^"']*)["']`, "i"))?.[1]?.replaceAll("&amp;", "&") || "";
+const attr = (tag, name) => tag.match(new RegExp(`${name}\\s*=\\s*["']([^"']*)["']`, "i"))?.[1]?.replace(/&(?:amp|#0*38|#x0*26);/gi, "&") || "";
 const tags = (html, name) => html.match(new RegExp(`<${name}\\b[^>]*>`, "gi")) || [];
 
 async function fetchTimed(url, options = {}) {
