@@ -20,7 +20,7 @@
   });
 
   navigation.addEventListener("click", function (event) {
-    if (event.target.tagName !== "A") {
+    if (!event.target.closest("a")) {
       return;
     }
 
@@ -29,9 +29,9 @@
   });
 
   document.addEventListener("click", function (event) {
-    var link = event.target.closest('a[data-track="outbound-link"]');
+    var link = event.target.closest('a[data-track="outbound-link"], a[href^="https://lowvoltvault.com"]');
 
-    if (!link || typeof window.gtag !== "function") {
+    if (!link || typeof window.gtag !== "function" || navigator.doNotTrack === "1" || navigator.globalPrivacyControl === true) {
       return;
     }
 

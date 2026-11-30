@@ -22,7 +22,7 @@ function holt_holdings_site_pages() {
 		'digital-products'    => array( 'title' => 'Digital Products', 'description' => 'Explore Low Volt Vault, developed by Holt Holdings LLC: Free and Pro field resources for low-voltage technicians, plus individual guide downloads.' ),
 		'tools-resources'     => array( 'title' => 'Tools & Resources', 'description' => 'Practical tools, technology, business resources, and clearly disclosed affiliate recommendations from Holt Holdings.' ),
 		'merch'               => array( 'title' => 'Merch', 'description' => 'Request small-batch Holt Holdings, Low Volt Holt, and Hands On Idaho hats, shirts, and merchandise.' ),
-		'about'               => array( 'title' => 'About', 'description' => 'Learn about Austin Holt and how Holt Holdings connects practical businesses, inventions, digital resources, and content.' ),
+		'about'               => array( 'title' => 'About', 'description' => 'Meet Austin Holt and Holt Holdings LLC, the company behind Low Volt Vault and other practical businesses and technology projects.' ),
 		'contact'             => array( 'title' => 'Contact', 'description' => 'Contact Holt Holdings for general inquiries, collaborations, product support, and merchandise questions.' ),
 	);
 }
@@ -98,6 +98,16 @@ function holt_holdings_assets() {
 	wp_enqueue_script( 'holt-holdings-navigation', get_template_directory_uri() . '/assets/js/navigation.js', array(), wp_get_theme()->get( 'Version' ), true );
 }
 add_action( 'wp_enqueue_scripts', 'holt_holdings_assets' );
+
+/** Match responsive logo selection to its small header slot, not the viewport width. */
+function holt_holdings_logo_sizes( $attributes ) {
+	if ( false !== strpos( $attributes['class'] ?? '', 'custom-logo' ) && ! empty( $attributes['width'] ) && ! empty( $attributes['height'] ) ) {
+		$slot = min( 240, (int) ceil( 54 * (int) $attributes['width'] / (int) $attributes['height'] ) );
+		$attributes['sizes'] = $slot . 'px';
+	}
+	return $attributes;
+}
+add_filter( 'wp_get_attachment_image_attributes', 'holt_holdings_logo_sizes' );
 
 /**
  * Check whether a known SEO plugin is likely handling canonical tags.
@@ -229,29 +239,6 @@ function holt_holdings_structured_data() {
 	$config = holt_holdings_home_config();
 	$links  = $config['links'];
 	$image  = get_template_directory_uri() . '/assets/images/holt-holdings-logo.jpeg';
-	$items  = array();
-	$index  = 1;
-
-	foreach ( array( 'businesses', 'digital_products', 'merchandise', 'resources', 'works' ) as $section ) {
-		foreach ( $config[ $section ] as $item ) {
-			if ( isset( $item['visible'] ) && ! $item['visible'] ) {
-				continue;
-			}
-
-			$url = isset( $item['url'] ) && ! holt_holdings_is_placeholder_url( $item['url'] ) ? $item['url'] : home_url( '/' );
-			if ( 0 === strpos( $url, '#' ) ) {
-				$url = home_url( '/' . $url );
-			}
-
-			$items[] = array(
-				'@type'    => 'ListItem',
-				'position' => $index,
-				'name'     => $item['name'],
-				'url'      => $url,
-			);
-			$index++;
-		}
-	}
 
 	$graph = array(
 		'@context' => 'https://schema.org',
@@ -291,12 +278,6 @@ function holt_holdings_structured_data() {
 				'@id'   => home_url( '/#website' ),
 				'name'  => get_bloginfo( 'name' ),
 				'url'   => home_url( '/' ),
-			),
-			array(
-				'@type'           => 'ItemList',
-				'@id'             => home_url( '/#hub-list' ),
-				'name'            => 'Holt Holdings businesses, projects, products, and resources',
-				'itemListElement' => $items,
 			),
 		),
 	);
@@ -590,6 +571,10 @@ function holt_holdings_is_placeholder_url( $url ) {
  * @param string $class CSS class.
  */
 function holt_holdings_button_link( $url, $label, $class = 'button' ) {
+	// Attribute only this company's product links, without cookies or visitor identifiers.
+	if ( 'lowvoltvault.com' === wp_parse_url( $url, PHP_URL_HOST ) && ! wp_parse_url( $url, PHP_URL_QUERY ) ) {
+		$url = holt_holdings_vault_url( (string) wp_parse_url( $url, PHP_URL_PATH ), 'product' );
+	}
 	if ( holt_holdings_is_placeholder_url( $url ) ) {
 		printf(
 			'<span class="%1$s button-disabled" aria-disabled="true">%2$s</span>',
@@ -707,7 +692,7 @@ function holt_holdings_home_config() {
 			array(
 				'name'        => 'Hands On Idaho',
 				'kicker'      => 'Local home services',
-				'description' => 'Hands On Idaho is the separate local handyman and home improvement service for Boise, Meridian, and the Treasure Valley. Call 208-861-2302 or email handsonidaho@outlook.com.',
+				'description' => 'A separate local home-services business serving Boise, Meridian, and the Treasure Valley. Visit Hands On Idaho for service information and contact details.',
 				'url'         => $links['hands_on'],
 				'button'      => 'Visit Hands On Idaho',
 				'visible'     => true,
@@ -726,7 +711,7 @@ function holt_holdings_home_config() {
 				'description' => 'Dirty Dumps Hauling Co. is a separate junk removal and hauling project.',
 				'url'         => $links['dirty_dumps'],
 				'button'      => 'Visit Dirty Dumps',
-				'visible'     => true,
+				'visible'     => false, // Retained for restoration; excluded from public presentation.
 			),
 			array(
 				'name'        => 'Low Volt Vault',
@@ -912,7 +897,7 @@ function holt_holdings_home_config() {
 			array( 'label' => 'Facebook', 'url' => $links['facebook'], 'status' => 'active' ),
 			array( 'label' => 'Hands On Idaho Instagram', 'url' => $links['hands_on_instagram'], 'status' => 'active' ),
 			array( 'label' => 'Hands On Idaho Facebook', 'url' => $links['hands_on_facebook'], 'status' => 'active' ),
-			array( 'label' => 'Dirty Dumps Instagram', 'url' => $links['dirty_dumps_instagram'], 'status' => 'active' ),
+			array( 'label' => 'Dirty Dumps Instagram', 'url' => $links['dirty_dumps_instagram'], 'status' => 'hidden' ),
 		),
 	);
 }
@@ -951,19 +936,24 @@ function holt_holdings_merchandise_config() {
 	);
 }
 
-/**
- * Useful section links before a custom menu is assigned.
- */
+/** Fixed campaign labels allow referral reporting at the destination, even for noreferrer links. */
+function holt_holdings_vault_url( $path = '', $placement = 'venture' ) {
+	return 'https://lowvoltvault.com' . $path . '?' . http_build_query( array(
+		'utm_source'   => 'holtholdings.us',
+		'utm_medium'   => 'referral',
+		'utm_campaign' => 'company_site',
+		'utm_content'  => $placement,
+	), '', '&', PHP_QUERY_RFC3986 );
+}
+
 function holt_holdings_fallback_menu() {
+	$pages = array( 'businesses-projects' => 'Ventures', 'digital-products' => 'Digital Products', 'about' => 'About', 'contact' => 'Contact' );
+	$current = is_page() ? get_post_field( 'post_name', get_queried_object_id() ) : '';
 	?>
 	<ul id="primary-menu">
-		<li><a href="<?php echo esc_url( home_url( '/' ) ); ?>"><?php esc_html_e( 'Home', 'holt-holdings' ); ?></a></li>
-		<li><a href="<?php echo esc_url( home_url( '/businesses-projects/' ) ); ?>"><?php esc_html_e( 'Businesses & Projects', 'holt-holdings' ); ?></a></li>
-		<li><a href="<?php echo esc_url( home_url( '/digital-products/' ) ); ?>"><?php esc_html_e( 'Digital Products', 'holt-holdings' ); ?></a></li>
-		<li><a href="<?php echo esc_url( home_url( '/tools-resources/' ) ); ?>"><?php esc_html_e( 'Tools & Resources', 'holt-holdings' ); ?></a></li>
-		<li><a href="<?php echo esc_url( home_url( '/merch/' ) ); ?>"><?php esc_html_e( 'Merch', 'holt-holdings' ); ?></a></li>
-		<li><a href="<?php echo esc_url( home_url( '/about/' ) ); ?>"><?php esc_html_e( 'About', 'holt-holdings' ); ?></a></li>
-		<li><a href="<?php echo esc_url( home_url( '/contact/' ) ); ?>"><?php esc_html_e( 'Contact', 'holt-holdings' ); ?></a></li>
+		<?php foreach ( $pages as $slug => $label ) : ?>
+		<li><a href="<?php echo esc_url( home_url( '/' . $slug . '/' ) ); ?>"<?php if ( $current === $slug ) { echo ' aria-current="page"'; } ?>><?php echo esc_html( $label ); ?></a></li>
+		<?php endforeach; ?>
 	</ul>
 	<?php
 }

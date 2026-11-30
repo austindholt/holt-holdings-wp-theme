@@ -30,9 +30,8 @@ function holt_holdings_vault_feature() {
 			<span class="live-label"><span aria-hidden="true"></span> Live product · A Holt Holdings LLC project</span>
 			<h2>Low Volt Vault</h2>
 			<p class="vault-lead">Practical field resources for low-voltage technicians.</p>
-			<p>Guides, troubleshooting references, and system-specific knowledge for the work in front of you—from access control and cameras to networking, intercoms, and cabling.</p>
-			<p>Explore the Free resources or go deeper with Pro. Built by Holt Holdings LLC and available now at lowvoltvault.com.</p>
-			<div class="section-actions"><?php holt_holdings_button_link( $config['links']['lowvolt_vault'], 'Explore Low Volt Vault', 'button vault-button' ); ?><?php holt_holdings_button_link( 'https://lowvoltvault.com/library', 'Browse the library', 'text-link vault-link' ); ?></div>
+			<p>Technical guides, troubleshooting references, and system-specific knowledge for the work in front of you. Start with the Free resources or explore the full library with Pro.</p>
+			<div class="section-actions"><?php holt_holdings_button_link( holt_holdings_vault_url( '', 'feature' ), 'Explore Low Volt Vault', 'button vault-button' ); ?><?php holt_holdings_button_link( holt_holdings_vault_url( '/library', 'feature_library' ), 'Browse the library', 'text-link vault-link' ); ?></div>
 		</div>
 		<div class="vault-topics" aria-label="Low Volt Vault resource areas">
 			<span class="panel-label">Knowledge for the field</span>
@@ -205,6 +204,7 @@ function holt_holdings_social_links( $links ) {
 	?>
 	<div class="social-grid">
 		<?php foreach ( $links as $link ) : ?>
+			<?php if ( 'hidden' === $link['status'] ) { continue; } ?>
 			<?php if ( holt_holdings_is_placeholder_url( $link['url'] ) || 'placeholder' === $link['status'] ) : ?><span class="social-card social-card-disabled" aria-disabled="true"><span><?php echo esc_html( $link['label'] ); ?></span><small><?php esc_html_e( 'Coming Soon', 'holt-holdings' ); ?></small></span>
 			<?php else : ?><a class="social-card" href="<?php echo esc_url( $link['url'] ); ?>" target="_blank" rel="<?php echo esc_attr( holt_holdings_link_rel( $link['url'] ) ); ?>" aria-label="<?php echo esc_attr( sprintf( __( 'Visit %s', 'holt-holdings' ), $link['label'] ) ); ?>" data-track="outbound-link" data-link-category="<?php echo esc_attr( holt_holdings_link_category( $link['url'] ) ); ?>" data-link-label="<?php echo esc_attr( $link['label'] ); ?>" data-link-url="<?php echo esc_url( $link['url'] ); ?>"><?php echo esc_html( $link['label'] ); ?></a><?php endif; ?>
 		<?php endforeach; ?>

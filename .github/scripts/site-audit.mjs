@@ -55,6 +55,7 @@ async function main() {
     pass(`${route} returned HTTP 200.`);
 
     if (/Fatal error|Parse error|Uncaught Error|WordPress database error/i.test(html)) fail(`${route} exposes a WordPress/PHP error.`);
+    if (/dirty\s*dumps|dirtydumps/i.test(html)) fail(`${route} exposes the hidden Dirty Dumps project.`);
     const h1Count = tags(rawHtml, "h1").length;
     h1Count === 1 ? pass(`${route} has one H1.`) : fail(`${route} has ${h1Count} H1 elements.`);
 
@@ -84,7 +85,7 @@ async function main() {
   }
 
   const home = pages.get("/") || "";
-  if (home.includes('id="low-volt-vault"') && /href="https:\/\/lowvoltvault\.com\/?"/.test(home) && /href="https:\/\/lowvoltvault\.com\/library"/.test(home)) pass("Homepage features the live Low Volt Vault product and library links.");
+  if (home.includes('id="low-volt-vault"') && /href="https:\/\/lowvoltvault\.com\/?(?:\?[^"<>]*)?"/.test(home) && /href="https:\/\/lowvoltvault\.com\/library(?:\?[^"<>]*)?"/.test(home)) pass("Homepage features the live Low Volt Vault product and library links.");
   else fail("Homepage is missing the live Low Volt Vault feature or product destinations.");
   for (const route of routes.slice(1)) if (!home.includes(`href="${SITE_URL}${route}"`)) fail(`Homepage does not link to ${route}.`);
   if (/<form\b[^>]*holt_merch/i.test(home) || /name=["']holt_merch_nonce["']/i.test(home)) fail("Homepage duplicates the merchandise form.");

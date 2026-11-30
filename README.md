@@ -356,3 +356,13 @@ php -S localhost:8787 scripts/preview-router.php
 Open http://localhost:8787. The router renders the actual templates with a minimal WordPress compatibility shim and default settings. It has no database or mail system, emits noindex metadata, and blocks submissions. It is excluded from the theme ZIP. It does not verify WordPress plugin behavior, saved Customizer settings, stored requests, SMTP delivery, or analytics collection.
 
 Before production release, apply this branch to a WordPress staging copy and verify the existing merchandise form, saved Customizer settings, site identity, analytics and metadata/plugin interactions there. Clear site caching after the approved release and check the theme version marker is 1.17.0.
+
+## Version 1.18.0 release notes
+
+The November 30 follow-up uses `improve/parent-brand-november` and the existing `main` → GitHub Actions → Deployer for Git release path. The owner authorized safe deployment after local/public QA and reported a fresh SiteGround production backup and staging copy. Those SiteGround restore points were not independently verified through the code workflow; no staging deployment target was exposed by the connected site list. Local previews do not replace a full WordPress staging test.
+
+Rollback: revert this release commit on `main`, give that rollback a new theme version for the deploy verifier, and push through the same workflow. The pre-release source is `08a898d34c6a644710d3ceaba2c5a7583fd28f5d`. This release does not migrate the database or change saved settings. Dirty Dumps remains in the configuration with its business visibility set to false and its social status set to hidden. Restore those flags to feature it again.
+
+Low Volt Vault links include fixed UTM labels (`utm_source=holtholdings.us`, `utm_medium=referral`, `utm_campaign=company_site`, plus placement). They add no visitor identifiers, cookies, or third-party scripts. Destination analytics must report campaign traffic for totals to be visible. The existing optional GA4 outbound handler also covers the hero, About, and footer links and suppresses its events when Do Not Track or Global Privacy Control is enabled. GA4 was not configured on the public site during this release; no collection or reporting is claimed.
+
+Run focused regression checks with `node .github/scripts/theme-smoke.mjs http://localhost:8787` (or the production origin). Existing `.github/scripts/site-audit.mjs` also checks the hidden project and accepts production campaign URLs. Keep the merchandise POST handler and contact routing unchanged; a public form-render check does not establish inbox delivery.

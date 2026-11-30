@@ -4,7 +4,7 @@ Theme URI: https://holtholdings.us
 Author: Austin Holt
 Author URI: https://holtholdings.us
 Description: A lightweight multi-page portfolio for Austin Holt, Holt Holdings businesses, digital products, resources, merchandise, and public projects.
-Version: 1.17.0
+Version: 1.18.0
 Requires at least: 6.0
 Tested up to: 6.6
 Requires PHP: 7.4
@@ -15,7 +15,7 @@ Tags: custom-logo, custom-menu, featured-images, one-column, portfolio
 */
 
 :root {
-  --bg: #f4f6f8;
+  --bg: #fafaf7;
   --surface: #ffffff;
   --ink: #122738;
   --muted: #52616f;
@@ -36,7 +36,7 @@ body {
   margin: 0;
   background: var(--bg);
   color: var(--ink);
-  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   font-size: 16px;
   line-height: 1.6;
 }
@@ -434,3 +434,42 @@ h1, h2, h3, h4, .button, .panel-line span { overflow-wrap: anywhere; }
 }
 .merch-card, .merch-order { box-shadow: none; }
 .inner-page .section-first { padding-top: 12px; }
+
+/* Company-first hierarchy, with secondary ventures kept deliberately quiet. */
+.company-intro { max-width: 860px; }
+.company-intro h1 { max-width: 850px; }
+.company-intro p { max-width: 65ch; }
+.hero-actions .button { gap: 16px; }
+.secondary-ventures { border-top: 1px solid var(--line); padding-top: 24px; }
+.secondary-ventures h3 { font-size: 1.4rem; margin: 12px 0; }
+.secondary-ventures .section-cta { margin: 14px 0 0; }
+.secondary-businesses .card-grid { grid-template-columns: 1fr; max-width: 760px; }
+.secondary-businesses .hub-card { padding: 0; border: 0; background: transparent; }
+.story-grid .entry-content { padding: 0; border: 0; background: transparent; margin-top: 0; }
+.story-grid { gap: 36px; }
+.footer-nav { align-content: start; }
+.footer-socials { border-top: 1px solid #496071; padding-top: 18px; }
+.footer-small { max-width: 65ch; }
+.primary-navigation a[aria-current="page"] { text-decoration: underline; text-underline-offset: 6px; }
+.social-grid { display: flex; flex-wrap: wrap; gap: 8px 24px; }
+.social-card { background: transparent; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; padding: 10px 0; min-height: 44px; gap: 16px; }
+.contact-band h2 { font-size: clamp(1.6rem, 3vw, 2rem); }
+@media (min-width: 760px) {
+ .hero { padding-block: 54px 22px; }
+ .founder-grid { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); }
+ .secondary-ventures { border-top: 0; border-left: 1px solid var(--line); padding: 0 0 0 36px; }
+ .footer-inner { align-items: start; grid-template-columns: minmax(0, 1.3fr) minmax(260px, .7fr); gap: 28px 60px; }
+ .footer-nav { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 20px; }
+}
+@media (min-width: 1040px) { .primary-navigation ul { gap: 26px; } .primary-navigation a { font-size: .95rem; } }
+@media (max-width: 759px) {
+ .hero { padding-block: 32px 20px; }
+ .hero h1 { font-size: clamp(2rem, 8.2vw, 3.1rem); }
+ .hero p { font-size: 1rem; }
+ .vault-topics ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 16px; }
+ .vault-topics li { font-size: .9rem; }
+ .vault-topics li span { font-size: .8rem; }
+ .vault-topics > .panel-label, .vault-topics > p { display: none; }
+ .vault-topics { padding-top: 0; }
+ .vault-topics ul { margin: 6px 0 0; }
+}

@@ -1,5 +1,20 @@
 # Changelog
 
+## 1.18.0 — November 30, 2026
+
+- Makes Low Volt Vault the homepage's primary action, with a shorter company introduction and a quieter secondary Hands On Idaho mention.
+- Simplifies primary navigation and the homepage; refines mobile resource lists, typography, About, ventures, and footer layouts.
+- Hides Dirty Dumps business and social entries reversibly; retains their configuration and URLs.
+- Adds fixed, non-personal UTM referral labels to Low Volt Vault links. Destination analytics must support campaign reporting to measure them; no additional cookies or analytics scripts are introduced.
+- Extends existing outbound events to footer/About product links and respects Do Not Track and Global Privacy Control for these events.
+- Removes the homepage schema's catalog of products that are not displayed there; retains the company/product relationship and separate Low Volt Vault identity.
+- Corrects the WordPress logo's responsive image slot size so browsers can select the existing small image variants instead of downloading a full-width logo.
+- Preserves WordPress content, contact routing, merchandise submissions, analytics configuration, and the GitHub deployment workflow.
+
+## 1.17.0
+
+- Introduced the live Low Volt Vault feature, distinct page metadata, sharing image, and company/product structured data.
+
 ## 1.16.3
 
 - Corrected the HTTP status returned with WordPress core sitemap XML.
