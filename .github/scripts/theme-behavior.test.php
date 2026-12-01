@@ -12,6 +12,7 @@ function get_template_directory() { return dirname(__DIR__,2); }
 function home_url($path='/') { global $origin; return $origin.$path; }
 function is_ssl() { global $secure; return $secure; } function is_admin() { global $admin; return $admin; }
 function is_front_page() { global $route; return !$route; } function is_page($slug=null) { global $route; return $slug===null ? (bool)$route : $route===$slug; }
+function is_404() { global $missing; return !empty($missing); }
 function get_post_field(...$args) { global $route; return $route; } function get_queried_object_id() { return 1; }
 function nocache_headers() { global $cache_calls; $cache_calls++; }
 function wp_safe_redirect($url,...$args) { throw new TestRedirect($url); }
@@ -43,6 +44,11 @@ function redirected($callback) { try{$callback();}catch(TestRedirect $r){return 
 
 $route='ordinary-content-page';holt_holdings_template_styles();check(empty($state['dequeued']),'Editor styles retained on content pages');
 $route='about';holt_holdings_template_styles();check(count($state['dequeued'])===4,'Unused block styles removed only from managed templates');
+$missing=true;
+ob_start();holt_holdings_canonical_url();$canonical=ob_get_clean();check($canonical==='','Missing pages do not advertise a canonical');
+check(holt_holdings_form_result_robots(array('index'=>true))===array('noindex'=>true),'Missing pages are noindex');
+check(strpos(holt_holdings_vault_url('','recovery'),'utm_content=not-found_recovery')!==false,'Missing-page attribution does not include arbitrary request paths');
+$missing=false;
 check(holt_holdings_metadata_url('http://holtholdings.us/about/')==='https://holtholdings.us/about/','Production metadata is HTTPS');
 check(holt_holdings_metadata_url('http://localhost/about/')==='http://localhost/about/','Preview metadata unchanged');
 

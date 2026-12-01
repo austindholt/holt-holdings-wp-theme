@@ -16,7 +16,8 @@ function get_template_directory_uri() { return 'http://localhost:8787'; }
 function home_url($path = '/') { return 'http://localhost:8787' . $path; }
 function get_permalink() { global $route; return home_url('/' . ($route ? $route . '/' : '')); }
 function is_front_page() { global $route; return !$route; } function is_home() { return false; }
-function is_page() { return !is_front_page(); } function is_singular() { return true; }
+function is_404() { global $route; return $route && !isset(holt_holdings_site_pages()[$route]); }
+function is_page() { return !is_front_page() && !is_404(); } function is_singular() { return !is_404(); }
 function get_queried_object_id() { return 1; } function get_post_field(...$args) { global $route; return $route; }
 function get_theme_mod($key, $default = '') { return $default; }
 function esc_html($s) { return htmlspecialchars((string)$s, ENT_QUOTES, 'UTF-8'); }
@@ -37,7 +38,7 @@ function the_custom_logo() { echo '<a class="custom-logo-link" href="/"><img cla
 function wp_head() {
  $meta = holt_holdings_page_meta(); echo '<title>' . esc_html($meta['title'] ?? 'Holt Holdings') . '</title><meta name="robots" content="noindex,nofollow">';
  holt_holdings_canonical_url(); holt_holdings_meta_tags(); holt_holdings_structured_data();
- echo '<link rel="stylesheet" href="/style.css">';
+ echo '<link rel="stylesheet" href="/style.css"><link rel="icon" href="/assets/images/holt-holdings-logo.jpeg">';
 }
 function wp_footer() { global $route; echo '<script src="/assets/js/navigation.js"></script>'; if ($route === 'merch') echo '<script src="/assets/js/merch.js"></script>'; }
 function admin_url($s) { return home_url('/wp-admin/' . $s); }
@@ -47,5 +48,5 @@ function get_header() { global $theme; include $theme . '/header.php'; }
 function get_footer() { global $theme; include $theme . '/footer.php'; }
 require $theme . '/functions.php';
 $pages = holt_holdings_site_pages();
-if ($route && !isset($pages[$route])) { http_response_code(404); exit('Page not found'); }
+if ($route && !isset($pages[$route])) { http_response_code(404); include $theme . '/404.php'; exit; }
 include $theme . '/' . ($route ? 'page-' . $route . '.php' : 'front-page.php');

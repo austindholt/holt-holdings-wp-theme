@@ -401,3 +401,26 @@ To answer **visitors who arrived**, confirm later that Low Volt Vault's existing
 - **Ventures:** one photo of an actual prototype or finished Hands On Idaho project, clearly labeled with its true status and permission to show it.
 
 For each short project story, supply: the concrete problem, what Austin personally built/did, why that approach was chosen, what exists today, and one specific lesson or verified outcome. For Low Volt Vault, explain what prompted the library and how field material is selected/reviewed. For secondary ventures, confirm present availability before changing their status. No factual placeholders or fabricated imagery are published.
+
+### Resume verification and accessibility follow-up (1.20.2)
+
+The interrupted 1.20.1 release was already committed as `37ed4ef3e57f6ccf6b4083218c533ff26344823e`, on both `main` and `improve/reliability-conversion-119`. Deployment run `46570312147` and the subsequent weekly audit passed. No uncommitted or newly created repository files remained at resume. That release was preserved, not redeployed needlessly.
+
+Repeated production checks passed for all seven public pages at 320, 375, 768 and 1440 px: no horizontal overflow, broken images, browser exceptions or console errors. HTTP public-page requests redirect to HTTPS without loops; canonical URLs are HTTPS; ordinary pages show cache hits while the merchandise form remains uncached. All tagged Low Volt Vault URLs returned 200 and preserved their campaign values, including library links; pricing also returned 200. Sitemap, robots, social image, contact links and the hidden Sample Page passed. Offline tests retain editor style handles on ordinary WordPress content pages; a full authenticated WordPress staging test remains outstanding.
+
+Measured homepage HTML fell from 31,517 bytes at 1.18 to 16,988 bytes at 1.20.1 (46% smaller). In the same browser harness, visible navigation-plus-resource transfer fell from 25,139 to 22,798 bytes (9%); cross-origin resources without timing permission may not be included. These are individual QA measurements, not field Core Web Vitals or a Lighthouse score. System fonts remain local; no new libraries or tracking scripts were added.
+
+The next small patch fixes observed usability gaps: product links had placed the form heading beneath the sticky header and native anchor navigation displaced the intended input focus. Missing URLs also showed an empty-content message. 1.20.2 adds unobscured form anchors, explicit required-field guidance, stronger field focus, mobile menu dismissal, and a real 404 recovery template. It does not redirect missing URLs to successful pages; see [Google's guidance on helpful 404 responses](https://developers.google.com/search/docs/crawling-indexing/troubleshoot-crawling-errors).
+
+The local form/browser suite intercepts submissions before they reach WordPress. It covers nonce refresh, retained entries, keyboard feedback, network/storage/mail-failure messages, duplicate-click prevention and no-JavaScript fallbacks. Real storage and inbox delivery still need the coordinated test described above. No production form submission was made during this resume.
+
+### Editorial placements for the next factual additions
+
+| Location | Real asset and preferred shape | Why it helps | Facts needed for the accompanying short story |
+| --- | --- | --- | --- |
+| About, beside the company introduction | Austin working at a bench or on site; portrait 4:5, at least 1200 px | Puts a real person behind the company | Your role, relevant field experience, and why you began building products |
+| Homepage Low Volt Vault feature | Public library or representative guide screenshot; landscape 16:10, about 1600 px wide | Shows the working product rather than an abstract illustration | The recurring field problem that prompted it, what you built, and how material is selected/reviewed |
+| Homepage company section | Your actual notes, bench or cabling work; landscape 3:2 | Connects the practical approach to real work | One concrete problem, your approach, and a specific lesson you can substantiate |
+| Ventures secondary-project story | An actual finished Hands On Idaho job or prototype; landscape 4:3 | Gives secondary work a factual example without equal billing to Low Volt Vault | Which project, permission to show it, your contribution, current status/availability and a verified result |
+
+Remove customer details, credentials, site-security details and third-party material you do not have permission to publish from supplied assets. These are editorial plans only; no fake images, invented outcomes or public placeholders have been added.

@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.20.2 — Navigation and recovery polish
+
+- Keeps merchandise headings and form feedback clear of the sticky header, makes required fields explicit, and gives field focus a stronger visible outline. Product links retain keyboard focus in the selected form instead of losing it to native anchor navigation.
+- Closes the mobile menu when focus or a click moves outside it and resets its state at the desktop breakpoint. Without JavaScript the expanded header scrolls normally.
+- Replaces the empty missing-page fallback with useful homepage, ventures and tagged Low Volt Vault links; preserves HTTP 404, adds noindex, and omits the theme's canonical for nonexistent pages.
+- Retains the 1.20.1 template-scoped style savings and all existing contact, mail, storage and analytics configuration.
+
 ## 1.20.1
 
 - Applies the same managed-template style cleanup to WordPress's late footer enqueue, including its global-style placeholder. Ordinary WordPress content pages remain unchanged.

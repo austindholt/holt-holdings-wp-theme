@@ -3,8 +3,10 @@
   var feedback = document.getElementById('merch-feedback');
   if (!form || !feedback) return;
   document.querySelectorAll('[data-merch-product]').forEach(function (link) {
-    link.addEventListener('click', function () {
+    link.addEventListener('click', function (event) {
+      event.preventDefault();
       form.elements.product.value = link.getAttribute('data-merch-product');
+      document.getElementById('merch-order').scrollIntoView({ block: 'start' });
       form.elements.name.focus({ preventScroll: true });
     });
   });

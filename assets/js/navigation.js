@@ -6,6 +6,11 @@
     return;
   }
 
+  function closeMenu() {
+    navigation.classList.remove("is-open");
+    toggle.setAttribute("aria-expanded", "false");
+  }
+
   toggle.addEventListener("click", function () {
     var isOpen = navigation.classList.toggle("is-open");
     toggle.setAttribute("aria-expanded", isOpen ? "true" : "false");
@@ -13,8 +18,7 @@
 
   document.addEventListener("keydown", function (event) {
     if (event.key === "Escape" && navigation.classList.contains("is-open")) {
-      navigation.classList.remove("is-open");
-      toggle.setAttribute("aria-expanded", "false");
+      closeMenu();
       toggle.focus();
     }
   });
@@ -24,8 +28,19 @@
       return;
     }
 
-    navigation.classList.remove("is-open");
-    toggle.setAttribute("aria-expanded", "false");
+    closeMenu();
+  });
+
+  document.addEventListener("click", function (event) {
+    if (!navigation.contains(event.target) && !toggle.contains(event.target)) closeMenu();
+  });
+
+  document.addEventListener("focusin", function (event) {
+    if (!navigation.contains(event.target) && !toggle.contains(event.target)) closeMenu();
+  });
+
+  window.addEventListener("resize", function () {
+    if (window.innerWidth >= 1040) closeMenu();
   });
 
   document.addEventListener("click", function (event) {

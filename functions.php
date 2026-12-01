@@ -154,7 +154,7 @@ function holt_holdings_public_headers() {
 add_action( 'send_headers', 'holt_holdings_public_headers' );
 
 function holt_holdings_form_result_robots( $robots ) {
-	if ( is_page( 'merch' ) && isset( $_GET['merch_status'] ) ) {
+	if ( is_404() || ( is_page( 'merch' ) && isset( $_GET['merch_status'] ) ) ) {
 		$robots['noindex'] = true;
 		unset( $robots['index'] );
 	}
@@ -198,6 +198,9 @@ function holt_holdings_canonical_url() {
 	}
 
 	remove_action( 'wp_head', 'rel_canonical' );
+	if ( is_404() ) {
+		return;
+	}
 
 	if ( is_front_page() || is_home() ) {
 		$canonical = home_url( '/' );
@@ -1007,7 +1010,7 @@ function holt_holdings_merchandise_config() {
 
 /** Fixed campaign labels allow referral reporting at the destination, even for noreferrer links. */
 function holt_holdings_vault_url( $path = '', $placement = 'venture' ) {
-	$page = is_front_page() ? 'home' : ( is_page() ? get_post_field( 'post_name', get_queried_object_id() ) : 'other' );
+	$page = is_404() ? 'not-found' : ( is_front_page() ? 'home' : ( is_page() ? get_post_field( 'post_name', get_queried_object_id() ) : 'other' ) );
 	return 'https://lowvoltvault.com' . $path . '?' . http_build_query( array(
 		'utm_source'   => 'holtholdings.us',
 		'utm_medium'   => 'referral',

@@ -160,7 +160,8 @@ function holt_holdings_merch_form( $items ) {
 		<?php else : ?>
 			<p id="merch-feedback" class="form-notice" role="status" tabindex="-1" hidden></p>
 		<?php endif; ?>
-		<form class="merch-form" method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
+		<p id="merch-form-help" class="form-help"><?php esc_html_e( 'Name, email, product, and quantity are required. Everything else is optional.', 'holt-holdings' ); ?></p>
+		<form class="merch-form" method="post" aria-describedby="merch-form-help" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
 			<input type="hidden" name="action" value="holt_merch_inquiry">
 			<?php wp_nonce_field( 'holt_merch_inquiry', 'holt_merch_nonce' ); ?>
 			<label><?php esc_html_e( 'Name', 'holt-holdings' ); ?> <input name="name" maxlength="120" required autocomplete="name"></label>
