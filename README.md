@@ -462,3 +462,30 @@ Existing campaign parameters are retained. Clicking product imagery adds `home_p
 - **SSH/WP-CLI:** still unconfigured; retain dedicated site-scoped access setup from the mini PC as future work.
 
 Highest-value next steps: confirm destination referral reporting; add short factual product stories and a BitReady photo; validate staging/restore access before hosting/plugin changes.
+
+## December 1 production verification and Weekly Link Audit repair
+
+Production 1.21.0 from `b91b9f9412baeff44565d50d3ee24820b85d114c` deployed successfully in [run 46601716929](https://github.com/austindholt/holt-holdings-wp-theme/actions/runs/46601716929). The resumed branch was clean and matched remote main. This follow-up preserves its public design, images, forms and theme version; changes are limited to CI checks and documentation.
+
+### Exact audit failure
+
+[Weekly Link Audit #34, run 46583193032](https://github.com/austindholt/holt-holdings-wp-theme/actions/runs/46583193032), at `37ed4ef`, failed with `FAIL: Digital product positioning is missing.` Its static check required the literal heading `Individual Guide Downloads`. Release commit `86125cf` had shortened the heading to `Individual downloads` while retaining the configured catalog. There was **no failed URL or network request in that workflow**, and 1.21.0 still carried the stale assertion. This was a copy-dependent test defect, not DNS, redirects, query parameters, rate limiting or a deployment failure.
+
+The configuration checks now live in `.github/scripts/link-config-audit.mjs`, with all previous safeguards retained. The repaired assertion checks that the Digital Products template renders `holt_holdings_product_catalog( $config['digital_products'] )`, independently of the heading. Regression mutations prove that removing/disconnecting the catalog, removing the production product URL, removing a homepage route, nonce validation, request storage or a required template fails. The configuration audit and its tests run before deployment as well as in the weekly workflow. Network retries were not added to a static check. Live HTTP destinations remain covered by the separate Weekly Site Audit.
+
+### Production evidence
+
+- All 42 route/width combinations passed at 320, 375, 393, 430, 768 and 1440 px; zero browser exceptions, console errors, broken images or horizontal overflow. Desktop/mobile screenshots were reviewed. The editorial hierarchy, dark flagship section, authentic field context, quieter project rows and portrait composition remain intact; no additional visual changes were justified.
+- Twelve DPR-2 image checks passed. Maximum observed layout shift was 0.000994. Product art direction downloaded one screenshot, not both. At 393 px the selected product image was 186,353 bytes and field image 101,646 bytes; the portrait was 48,052 bytes WebP, without downloading the original PNG. The image-rich homepage intentionally costs more than the old text-only design. No new fonts, JS, trackers or cookies were added.
+- Seven-page smoke checks, navigation/keyboard/no-JS behavior, HTTP-to-HTTPS/no-loop checks, HTTPS canonicals, metadata/social previews, sitemap/robots, true 404/noindex and hidden Dirty Dumps passed. Ordinary pages still cache; merchandise remains no-store. All Low Volt Vault destinations, including tagged image placements, returned 200 with tags preserved. No production form submissions were made; owner-confirmed request #29 remains COMPLETE.
+- The separate live-site audit returned 31 PASS, 1 WARN, 0 FAIL. Payhip returned 403 to automated requests, so its live availability is inconclusive; the 13 configured/rendered URLs remain intact. This warning is distinct from #34's static assertion failure and is not claimed as a successful Payhip checkout test.
+
+### Destination reporting: exact later check
+
+No Low Volt Vault settings or infrastructure were accessed or changed. If Vercel Web Analytics is already collecting production traffic, open the **Low Volt Vault project → Analytics**, select **Production**, hostname `lowvoltvault.com`, and the desired date range; filter **Referrers → holtholdings.us** and record the dashboard's visitor and pageview metrics separately. This measures recorded referral arrivals, not Jetpack outbound clicks or verified individual people.
+
+For placement attribution, use the existing **UTM** panel, if available: source `holtholdings.us`, medium `referral`, campaign `company_site`, then split/group by **Content** (for example `home_hero`, `home_feature`, `home_product_image`). Vercel documents UTM filtering as a Web Analytics Plus/Enterprise feature; the Pages panel excludes query strings. If the existing plan does not expose UTMs, referrer totals alone cannot distinguish two links on the same Holt Holdings page. Do not purchase an upgrade or install another tracker for this task. Confirm whether an already-configured destination analytics source captures `utm_content`; if not, placement-level arrival reporting remains unavailable. Our origin-only cross-site referrer policy deliberately does not transmit the source page path.
+
+References: [Vercel filtering](https://vercel.com/docs/analytics/filtering), [dashboard dimensions](https://vercel.com/docs/analytics/using-web-analytics). These document capabilities, not confirmation that Low Volt Vault currently has analytics enabled or a particular plan. Jetpack's existing tagged click events remain the available outbound measure.
+
+Retained next priorities: confirm destination reporting; obtain the problem, Austin's contribution, current status and factual result/lesson for Low Volt Vault, BitReady Index and Hands On Idaho; validate staging/restore and dedicated mini-PC SSH/WP-CLI before hosting changes. Free CDN, Memcached, hosting security and staged AI Agent compatibility review remain admin-only backlog items. No further founder/field images are needed now; an authentic BitReady prototype photo would add useful evidence.

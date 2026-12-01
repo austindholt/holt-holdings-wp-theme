@@ -28,7 +28,8 @@ jobs:
         run: |
           find . -name '*.php' -not -path './.git/*' -print0 | xargs -0 -n1 php -l
           php .github/scripts/theme-behavior.test.php
-          node --test .github/scripts/verify-deployment.test.mjs
+          node --test .github/scripts/verify-deployment.test.mjs .github/scripts/link-config-audit.test.mjs
+          node .github/scripts/link-config-audit.mjs
           node --check assets/js/navigation.js
           node --check assets/js/merch.js
 
