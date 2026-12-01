@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.20.0 — Contact and conversion follow-up
+
+- Simplifies Contact into one clear email destination with quieter support/request paths; trims generic copy on Ventures, Digital Products, Resources and Merch.
+- Gives Low Volt Vault the primary Digital Products action, turns resource/download cards into restrained lists, and consolidates footer social links. Full social destinations remain on About.
+- Adds keyboard-accessible form feedback, product preselection, repeat-submit prevention, and input-preserving error/expired-nonce recovery. Enhancements load only on Merch; native submission remains available without JavaScript. No input is placed in local/session storage or cookies.
+- Adds usable mobile navigation without JavaScript and explicit placement/source-path fields to the existing optional outbound event.
+- Removes unused block-editor CSS from the seven hand-written templates, retaining it on ordinary WordPress content pages. No fonts, libraries, or third-party scripts were added.
+
 ## 1.19.0 — Reliability follow-up
 
 - Adds an uncached, reversible HTTP-to-HTTPS redirect for public GET/HEAD pages on the production domain only; excludes admin, POST and staging hosts. Production canonical and Open Graph URLs stay HTTPS.

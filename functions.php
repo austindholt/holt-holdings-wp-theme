@@ -96,8 +96,23 @@ add_action( 'after_setup_theme', 'holt_holdings_setup' );
 function holt_holdings_assets() {
 	wp_enqueue_style( 'holt-holdings-style', get_stylesheet_uri(), array(), wp_get_theme()->get( 'Version' ) );
 	wp_enqueue_script( 'holt-holdings-navigation', get_template_directory_uri() . '/assets/js/navigation.js', array(), wp_get_theme()->get( 'Version' ), true );
+	if ( is_page( 'merch' ) ) {
+		wp_enqueue_script( 'holt-holdings-merch', get_template_directory_uri() . '/assets/js/merch.js', array(), wp_get_theme()->get( 'Version' ), true );
+	}
 }
 add_action( 'wp_enqueue_scripts', 'holt_holdings_assets' );
+
+/** These explicit templates render no blocks; preserve editor styles on all other pages. */
+function holt_holdings_template_styles() {
+	$slug = is_page() ? get_post_field( 'post_name', get_queried_object_id() ) : '';
+	if ( ! is_front_page() && ! isset( holt_holdings_site_pages()[ $slug ] ) ) {
+		return;
+	}
+	foreach ( array( 'wp-block-library', 'classic-theme-styles', 'global-styles' ) as $handle ) {
+		wp_dequeue_style( $handle );
+	}
+}
+add_action( 'wp_enqueue_scripts', 'holt_holdings_template_styles', 100 );
 
 /** Public-page HTTPS only: no admin, API, POST, staging, or domain configuration changes. */
 function holt_holdings_public_https() {
@@ -787,13 +802,13 @@ function holt_holdings_home_config() {
 			array(
 				'name'        => 'Low Volt Vault',
 				'kicker'      => 'Live product · Free & Pro resources',
-				'description' => 'Low Volt Vault is a live resource platform developed by Holt Holdings LLC for low-voltage technicians. Search practical guides, troubleshooting references, and system-specific resources with Free and Pro access.',
+				'description' => 'A searchable library of technical field guides and troubleshooting references, with Free and Pro access. Built by Holt Holdings LLC for low-voltage technicians.',
 				'url'         => $links['lowvolt_vault'],
 				'button'      => 'Explore Low Volt Vault',
 				'class'       => 'product-portal-vault',
 			),
 			array(
-				'name'        => 'Individual Guide Downloads',
+				'name'        => 'PDF downloads',
 				'kicker'      => 'Payhip Storefront',
 				'description' => 'Prefer an individual download? Selected PDFs, field guides, and checklists are also available through the LowVoltHolt Payhip store.',
 				'url'         => $links['payhip_store'],
@@ -805,7 +820,7 @@ function holt_holdings_home_config() {
 			array(
 				'name'        => 'Local Business Website Launch Kit',
 				'kicker'      => 'Website product',
-				'description' => 'A practical launch kit built to help local businesses, side hustlers, and creators move from a blank screen to a live website faster.',
+				'description' => 'A website launch kit for local businesses and independent projects.',
 				'url'         => $links['website_kit'],
 				'button'      => 'View Product',
 				'group'       => 'Featured Products',
@@ -813,7 +828,7 @@ function holt_holdings_home_config() {
 			array(
 				'name'        => 'Low Volt Holt: Low Voltage Crash Course',
 				'kicker'      => 'Digital education',
-				'description' => 'A practical beginner-friendly guide for learning low-voltage basics, field mindset, tools, and real-world installation concepts.',
+				'description' => 'An introduction to low-voltage basics, tools, and installation concepts.',
 				'url'         => $links['crash_course'],
 				'button'      => 'View Course',
 				'group'       => 'Featured Products',
@@ -821,7 +836,7 @@ function holt_holdings_home_config() {
 			array(
 				'name'        => 'Camera Systems Field Guide',
 				'kicker'      => 'Field guide',
-				'description' => 'A practical field guide for camera system planning, setup, and troubleshooting notes.',
+				'description' => 'Camera system planning, setup, and troubleshooting references.',
 				'url'         => $links['camera_guide'],
 				'button'      => 'View Field Guide',
 				'group'       => 'Featured Products',

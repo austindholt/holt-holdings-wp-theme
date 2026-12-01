@@ -39,7 +39,7 @@ function wp_head() {
  holt_holdings_canonical_url(); holt_holdings_meta_tags(); holt_holdings_structured_data();
  echo '<link rel="stylesheet" href="/style.css">';
 }
-function wp_footer() { echo '<script src="/assets/js/navigation.js"></script><script>document.querySelectorAll("form").forEach(function(f){f.addEventListener("submit",function(e){e.preventDefault();alert("Visual preview only. Form submissions are disabled.");});});</script>'; }
+function wp_footer() { global $route; echo '<script src="/assets/js/navigation.js"></script>'; if ($route === 'merch') echo '<script src="/assets/js/merch.js"></script>'; }
 function admin_url($s) { return home_url('/wp-admin/' . $s); }
 function wp_nonce_field(...$args) { echo '<input type="hidden" name="holt_merch_nonce" value="preview-only">'; }
 function absint($s) { return abs((int)$s); } function wp_unslash($s) { return $s; }

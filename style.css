@@ -4,7 +4,7 @@ Theme URI: https://holtholdings.us
 Author: Austin Holt
 Author URI: https://holtholdings.us
 Description: A lightweight multi-page portfolio for Austin Holt, Holt Holdings businesses, digital products, resources, merchandise, and public projects.
-Version: 1.19.0
+Version: 1.20.0
 Requires at least: 6.0
 Tested up to: 6.6
 Requires PHP: 7.4
@@ -434,6 +434,27 @@ h1, h2, h3, h4, .button, .panel-line span { overflow-wrap: anywhere; }
 }
 .merch-card, .merch-order { box-shadow: none; }
 .inner-page .section-first { padding-top: 12px; }
+.contact-layout, .contact-details { display: grid; gap: 30px; }
+.product-portal-payhip { border-color: transparent; background: transparent; }
+.contact-layout h2, .resource-row h2 { font-size: 1.4rem; line-height: 1.2; margin: 0 0 12px; }
+.contact-layout p, .resource-row p, .contact-note { color: var(--muted); }
+.contact-address { font-weight: 700; overflow-wrap: anywhere; }
+.contact-details article + article { border-top: 1px solid var(--line); padding-top: 24px; }
+.contact-note { border-top: 1px solid var(--line); padding-top: 24px; margin-top: 40px; }
+.resource-row { border-bottom: 1px solid var(--line); display: grid; gap: 10px; padding-block: 24px; }
+.resource-row p { margin: 0; }
+.download-catalog .product-grid { grid-template-columns: 1fr; gap: 0; }
+.download-catalog .product-feature { border: 0; border-bottom: 1px solid var(--line); border-radius: 0; background: transparent; padding: 20px 0; gap: 6px; }
+.download-catalog .product-feature h3 { margin: 0; font-size: 1.2rem; }
+.download-catalog .product-feature .card-actions { margin-top: 8px; }
+.download-catalog .product-group { margin-top: 36px; }
+.download-catalog .product-feature .button { background: transparent; color: var(--ink); border: 0; padding: 8px 0; justify-content: start; text-decoration: underline; min-height: 44px; }
+.merch-form button:disabled { opacity: .65; cursor: wait; }
+@media (min-width: 760px) {
+ .contact-layout { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 60px; }
+ .resource-row { grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 40px; }
+ .download-catalog .product-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 40px; }
+}
 
 /* Company-first hierarchy, with secondary ventures kept deliberately quiet. */
 .company-intro { max-width: 860px; }

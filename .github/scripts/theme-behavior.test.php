@@ -1,11 +1,13 @@
 <?php
 /** Offline tests of real theme handlers. WordPress persistence/mail are simulated; no network or database. */
+if ( PHP_SAPI !== 'cli' ) { http_response_code(404); exit; }
 define( 'ABSPATH', __DIR__ );
 define( 'MINUTE_IN_SECONDS', 60 );
 $state = array(); $route = ''; $origin = 'http://holtholdings.us'; $secure = false; $admin = false; $cache_calls = 0;
 class TestRedirect extends Exception { public $url; public function __construct( $url ) { $this->url = $url; } }
 class WP_Error {}
 function add_action(...$args) {} function add_filter(...$args) {} function remove_action(...$args) {}
+function wp_dequeue_style($handle) { global $state; $state['dequeued'][]=$handle; }
 function get_template_directory() { return dirname(__DIR__,2); }
 function home_url($path='/') { global $origin; return $origin.$path; }
 function is_ssl() { global $secure; return $secure; } function is_admin() { global $admin; return $admin; }
@@ -38,6 +40,11 @@ function add_query_arg($args,$value=null,$url=null) { if(!is_array($args))$args=
 require get_template_directory().'/functions.php';
 function check($value,$message) { if(!$value)throw new Exception($message); }
 function redirected($callback) { try{$callback();}catch(TestRedirect $r){return $r->url;}return ''; }
+
+$route='ordinary-content-page';holt_holdings_template_styles();check(empty($state['dequeued']),'Editor styles retained on content pages');
+$route='about';holt_holdings_template_styles();check(count($state['dequeued'])===3,'Unused block styles removed only from managed templates');
+check(holt_holdings_metadata_url('http://holtholdings.us/about/')==='https://holtholdings.us/about/','Production metadata is HTTPS');
+check(holt_holdings_metadata_url('http://localhost/about/')==='http://localhost/about/','Preview metadata unchanged');
 
 $_SERVER=array('REQUEST_METHOD'=>'GET','HTTP_HOST'=>'holtholdings.us','REQUEST_URI'=>'/about/?source=test');
 check(redirected('holt_holdings_public_https')==='https://holtholdings.us/about/?source=test','HTTP upgrade preserves path and query');

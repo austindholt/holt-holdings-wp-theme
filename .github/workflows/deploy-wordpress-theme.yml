@@ -24,6 +24,14 @@ jobs:
       - name: Check out theme source
         uses: actions/checkout@v4
 
+      - name: Check PHP and deployment behavior before publishing
+        run: |
+          find . -name '*.php' -not -path './.git/*' -print0 | xargs -0 -n1 php -l
+          php .github/scripts/theme-behavior.test.php
+          node --test .github/scripts/verify-deployment.test.mjs
+          node --check assets/js/navigation.js
+          node --check assets/js/merch.js
+
       - name: Trigger Deployer for Git webhook
         env:
           WP_DEPLOY_URL: ${{ secrets.WP_DEPLOY_URL }}

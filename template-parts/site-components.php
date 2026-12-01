@@ -68,7 +68,7 @@ function holt_holdings_product_portals( $portals ) {
 				<span class="card-kicker"><?php echo esc_html( $portal['kicker'] ); ?></span>
 				<h2><?php echo esc_html( $portal['name'] ); ?></h2>
 				<p><?php echo esc_html( $portal['description'] ); ?></p>
-				<div class="card-actions"><?php holt_holdings_button_link( $portal['url'], $portal['button'] ); ?></div>
+				<div class="card-actions"><?php holt_holdings_button_link( $portal['url'], $portal['button'], 'product-portal-vault' === $portal['class'] ? 'button' : 'text-link' ); ?></div>
 			</article>
 		<?php endforeach; ?>
 	</div>
@@ -131,7 +131,7 @@ function holt_holdings_merch_cards( $items, $limit = 0 ) {
 				?>
 				<?php if ( $details ) : ?><dl class="merch-details"><?php foreach ( $details as $label => $value ) : ?><div class="merch-detail"><dt><?php echo esc_html( $label ); ?></dt><dd><?php echo esc_html( $value ); ?></dd></div><?php endforeach; ?></dl><?php endif; ?>
 				<strong class="merch-price"><?php echo esc_html( $item['price'] ); ?></strong>
-				<div class="card-actions"><?php holt_holdings_button_link( $item['url'], $item['button'], 'button secondary merch-request-link' ); ?></div>
+				<div class="card-actions"><a class="button secondary merch-request-link" href="#merch-order" data-merch-product="<?php echo esc_attr( $item['name'] ); ?>"><?php echo esc_html( $item['button'] ); ?></a></div>
 			</article>
 		<?php endforeach; ?>
 	</div>
@@ -146,17 +146,19 @@ function holt_holdings_merch_form( $items ) {
 		<p><?php esc_html_e( 'No payment is collected here. Submitting does not reserve inventory; availability and the final total will be confirmed directly.', 'holt-holdings' ); ?></p>
 		<?php if ( isset( $_GET['merch_status'] ) ) : ?>
 			<?php
-			$status = sanitize_key( wp_unslash( $_GET['merch_status'] ) );
+			$status = is_string( $_GET['merch_status'] ) ? sanitize_key( wp_unslash( $_GET['merch_status'] ) ) : '';
 			$id = isset( $_GET['request_id'] ) ? absint( $_GET['request_id'] ) : 0;
-			if ( 'stored_email_accepted' === $status ) { $notice = sprintf( __( 'Request #%d was saved. The notification was accepted by the site mail system; inbox delivery is not guaranteed.', 'holt-holdings' ), $id ); }
-			elseif ( 'stored_email_failed' === $status ) { $notice = sprintf( __( 'Request #%d was saved, but the email notification failed. Holt Holdings can still retrieve it from WordPress.', 'holt-holdings' ), $id ); }
+			if ( 'stored_email_accepted' === $status ) { $notice = sprintf( __( 'Request #%d received. Keep this number if you need to follow up. Availability and the final total still need confirmation.', 'holt-holdings' ), $id ); }
+			elseif ( 'stored_email_failed' === $status ) { $notice = sprintf( __( 'Request #%d was saved, but its notification could not be sent. Please email us below and include your request number.', 'holt-holdings' ), $id ); }
 			elseif ( 'duplicate' === $status ) { $notice = sprintf( __( 'Your request was already received as request #%d.', 'holt-holdings' ), $id ); }
 			elseif ( 'rate_limited' === $status ) { $notice = __( 'Several requests were submitted recently. Please wait about ten minutes or use the backup email.', 'holt-holdings' ); }
 			elseif ( 'storage_failed' === $status ) { $notice = __( 'The request could not be saved. Please use the backup email below.', 'holt-holdings' ); }
 			elseif ( 'expired' === $status ) { $notice = __( 'This form expired. Please reload the page before trying again, or use the email link below.', 'holt-holdings' ); }
 			else { $notice = __( 'The request was not accepted. Check the required fields or use the backup email.', 'holt-holdings' ); }
 			?>
-			<p class="form-notice" role="status"><?php echo esc_html( $notice ); ?></p>
+			<p id="merch-feedback" class="form-notice" role="status" tabindex="-1"><?php echo esc_html( $notice ); ?></p>
+		<?php else : ?>
+			<p id="merch-feedback" class="form-notice" role="status" tabindex="-1" hidden></p>
 		<?php endif; ?>
 		<form class="merch-form" method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
 			<input type="hidden" name="action" value="holt_merch_inquiry">
@@ -173,16 +175,16 @@ function holt_holdings_merch_form( $items ) {
 			<label class="honeypot" aria-hidden="true"><?php esc_html_e( 'Website', 'holt-holdings' ); ?> <input name="website" tabindex="-1" autocomplete="off"></label>
 			<div class="form-wide"><button class="button" type="submit"><?php esc_html_e( 'Send Order Request', 'holt-holdings' ); ?></button></div>
 		</form>
-		<p class="merch-backup"><?php esc_html_e( 'Backup:', 'holt-holdings' ); ?> <a href="mailto:<?php echo esc_attr( $merch_email ); ?>?subject=<?php echo esc_attr( rawurlencode( 'Merchandise order request' ) ); ?>"><?php esc_html_e( 'email Holt Holdings directly', 'holt-holdings' ); ?></a>. <?php esc_html_e( 'Valid requests are retained privately under Merch Requests in WordPress.', 'holt-holdings' ); ?></p>
+		<p class="merch-backup"><?php esc_html_e( 'Prefer email?', 'holt-holdings' ); ?> <a href="mailto:<?php echo esc_attr( $merch_email ); ?>?subject=<?php echo esc_attr( rawurlencode( 'Merchandise order request' ) ); ?>"><?php esc_html_e( 'Contact Holt Holdings directly', 'holt-holdings' ); ?></a>.</p>
 	</div>
 	<?php
 }
 
 function holt_holdings_resource_cards( $resources ) {
 	?>
-	<div class="card-grid resource-grid">
+	<div class="resource-list">
 		<?php foreach ( $resources as $resource ) : ?>
-			<article class="hub-card"><span class="card-kicker"><?php esc_html_e( 'Affiliate resource', 'holt-holdings' ); ?></span><h3><?php echo esc_html( $resource['name'] ); ?></h3><p><?php echo esc_html( $resource['description'] ); ?></p><div class="card-actions"><?php holt_holdings_button_link( $resource['url'], $resource['button'], 'button secondary' ); ?></div></article>
+			<article class="resource-row"><div><h2><?php echo esc_html( $resource['name'] ); ?></h2><p><?php echo esc_html( $resource['description'] ); ?></p></div><div><?php holt_holdings_button_link( $resource['url'], $resource['button'], 'text-link' ); ?></div></article>
 		<?php endforeach; ?>
 	</div>
 	<?php

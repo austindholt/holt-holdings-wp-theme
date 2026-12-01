@@ -366,3 +366,38 @@ Rollback: revert this release commit on `main`, give that rollback a new theme v
 Low Volt Vault links include fixed UTM labels (`utm_source=holtholdings.us`, `utm_medium=referral`, `utm_campaign=company_site`, plus placement). They add no visitor identifiers, cookies, or third-party scripts. Destination analytics must report campaign traffic for totals to be visible. The existing optional GA4 outbound handler also covers the hero, About, and footer links and suppresses its events when Do Not Track or Global Privacy Control is enabled. GA4 was not configured on the public site during this release; no collection or reporting is claimed.
 
 Run focused regression checks with `node .github/scripts/theme-smoke.mjs http://localhost:8787` (or the production origin). Existing `.github/scripts/site-audit.mjs` also checks the hidden project and accepts production campaign URLs. Keep the merchandise POST handler and contact routing unchanged; a public form-render check does not establish inbox delivery.
+
+## Reliability and conversion follow-up (1.19–1.20)
+
+1.19 was deployed from `eed3ae5` and passed the new verifier on its first attempt. Public HTTP GET/HEAD requests now receive a no-store 302 to the matching HTTPS path/query. WordPress admin, POST, staging domains and static files are outside this theme redirect. The remaining host-wide step is **Site Tools → Security → HTTPS Enforce → holtholdings.us → On**, followed by checking static files and login routes. Do not change DNS or add HSTS until all host behavior is verified. See [SiteGround's instructions](https://www.siteground.com/kb/how-do-i-enforce-https).
+
+Only `/merch/` and its results bypass shared caching, keeping nonces fresh. A single deliberately incomplete production POST confirmed a fresh nonce passed validation before required-field rejection, with no request stored or email sent. Offline handler tests exercise simulated private storage, mail failure, duplicates, rate limits and malformed inputs; they are not proof of real database persistence or inbox delivery. Browser tests intercept POSTs and cover expired forms, retained entries, failures, confirmation, product selection, keyboard focus and no-JavaScript fallbacks.
+
+The 1.18 failed workflow attempt received no version marker eight times after a successful webhook. Its response body/type was not logged, so the exact server cause cannot be established. A later retry worked without source changes. The new verifier uses a fresh URL each attempt, bounded requests/backoff, status/type/size diagnostics, and requires both a matching version and matching stylesheet hash. It still fails on stale assets, error responses, missing markers and network failure. Production jobs are serialized. No deployment secret or response body is logged.
+
+Run `node --test .github/scripts/verify-deployment.test.mjs` and `php .github/scripts/theme-behavior.test.php` for offline regressions. Run the live verifier only when the repository version is expected to be deployed. Roll back through Git by reverting the relevant release commits and incrementing the version for verification; no database migration is involved.
+
+### Referral reporting
+
+The existing Jetpack Stats connection exposes outbound click reports, and its current click event contains the full tagged destination. In **WordPress.com → Stats → Traffic → Clicks**, choose the period and expand Low Volt Vault. These are clicks, not unique visitors or confirmed arrivals; dashboard retention of every query-parameter breakdown is not established. Small counts may include release testing, so exclude QA windows when assessing real engagement. See [Jetpack's metric definitions](https://jetpack.com/support/jetpack-stats/traffic-dashboard/#clicks).
+
+Every theme link uses `utm_source=holtholdings.us`, `utm_medium=referral`, `utm_campaign=company_site` and `utm_content=<page>_<placement>`. Examples: `home_hero`, `home_feature`, `home_feature_library`, `businesses-projects_feature`, `digital-products_product`, `about_about`, and page-specific footer values. The final Low Volt Vault URL must retain all four values after redirect. No visitor IDs or new tracking libraries/cookies are added.
+
+To answer **visitors who arrived**, confirm later that Low Volt Vault's existing analytics captures landing-page campaign parameters and reports users/sessions filtered to source `holtholdings.us`, medium `referral`, campaign `company_site`, grouped by content. Count users/sessions according to that product's consent and bot-filtering rules; do not label click counts as people. No destination configuration was changed. Holt Holdings' optional GA4 event also now includes `link_placement` and `source_path`; it remains inactive unless the existing measurement ID setting is configured. Do not add a second tracker merely to duplicate Jetpack counts.
+
+### Remaining hosting, compatibility and editorial work
+
+- The connected site list exposes production, but no accessible Holt Holdings staging destination. Confirm the staging URL/deployment target and backup restore access; never push the staging database wholesale over production.
+- SiteGround CDN (Free only), Memcached plus Speed Optimizer connection, cache utilization, and Security Optimizer settings still require SiteGround/admin access. Preserve all four essential plugins: Deployer for Git, Jetpack, Security Optimizer and Speed Optimizer.
+- No theme code depends on the SiteGround AI Agent. The [official changelog](https://wordpress.org/plugins/sg-ai-studio/#developers) lists 2.0.1 (November 30) after 2.0.0's execution/UI feature changes; compatibility with this site's authenticated workflows is untested. Update it on staging first rather than bundling a production plugin update with theme work. SiteGround Central likewise remains untouched. No additional published posts were found; the default Sample Page remains Draft.
+- Dedicated SSH/WP-CLI is still unconfigured. Later create a site-scoped SSH key/user from the mini PC, verify the host fingerprint and document the specific Holt Holdings paths. Do not reuse credentials, put private keys in this repository, or include Wireman in scripts.
+- Real request storage and inbox delivery need one coordinated test using a monitored address, then matching the request number in WordPress and the received email. No repeated production notifications are necessary.
+
+### Authentic assets and factual stories to supply later
+
+- **About:** a natural portrait of Austin at a workbench or on a job, portrait 4:5, roughly 1200 px or more. No customer/security-sensitive details.
+- **Low Volt Vault feature:** a real desktop screenshot of the public library or a representative public guide, landscape 16:10, around 1600 px wide, without account/customer data.
+- **Homepage company section:** a genuine landscape photo of field notes, a workbench, or cabling/tools in use, with permission to publish.
+- **Ventures:** one photo of an actual prototype or finished Hands On Idaho project, clearly labeled with its true status and permission to show it.
+
+For each short project story, supply: the concrete problem, what Austin personally built/did, why that approach was chosen, what exists today, and one specific lesson or verified outcome. For Low Volt Vault, explain what prompted the library and how field material is selected/reviewed. For secondary ventures, confirm present availability before changing their status. No factual placeholders or fabricated imagery are published.

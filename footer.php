@@ -31,11 +31,8 @@ $footer_config = holt_holdings_home_config();
 			<a href="<?php echo esc_url( home_url( '/contact/' ) ); ?>"><?php esc_html_e( 'Contact', 'holt-holdings' ); ?></a>
 		</nav>
 		<div class="footer-socials" aria-label="<?php esc_attr_e( 'Social links', 'holt-holdings' ); ?>">
-			<?php foreach ( $footer_config['social_links'] as $social ) : ?>
-				<?php if ( ! holt_holdings_is_placeholder_url( $social['url'] ) && 'active' === $social['status'] ) : ?>
-					<a href="<?php echo esc_url( $social['url'] ); ?>" target="_blank" rel="<?php echo esc_attr( holt_holdings_link_rel( $social['url'] ) ); ?>"><?php echo esc_html( $social['label'] ); ?></a>
-				<?php endif; ?>
-			<?php endforeach; ?>
+			<a href="<?php echo esc_url( home_url( '/about/' ) ); ?>">Austin & the projects</a>
+			<a href="<?php echo esc_url( $footer_config['links']['linktree'] ); ?>" target="_blank" rel="noopener noreferrer">Follow Austin</a>
 		</div>
 	</div>
 </footer>

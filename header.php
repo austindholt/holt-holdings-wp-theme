@@ -10,6 +10,7 @@
 	<meta charset="<?php bloginfo( 'charset' ); ?>">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
 	<?php wp_head(); ?>
+	<noscript><style>.menu-toggle{display:none}.header-inner{flex-wrap:wrap}.primary-navigation{display:block;width:100%;position:static}.primary-navigation ul{flex-direction:row;flex-wrap:wrap;gap:8px 20px}</style></noscript>
 </head>
 <body <?php body_class(); ?>>
 <?php wp_body_open(); ?>
