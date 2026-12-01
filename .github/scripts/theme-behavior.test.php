@@ -1,0 +1,64 @@
+<?php
+/** Offline tests of real theme handlers. WordPress persistence/mail are simulated; no network or database. */
+define( 'ABSPATH', __DIR__ );
+define( 'MINUTE_IN_SECONDS', 60 );
+$state = array(); $route = ''; $origin = 'http://holtholdings.us'; $secure = false; $admin = false; $cache_calls = 0;
+class TestRedirect extends Exception { public $url; public function __construct( $url ) { $this->url = $url; } }
+class WP_Error {}
+function add_action(...$args) {} function add_filter(...$args) {} function remove_action(...$args) {}
+function get_template_directory() { return dirname(__DIR__,2); }
+function home_url($path='/') { global $origin; return $origin.$path; }
+function is_ssl() { global $secure; return $secure; } function is_admin() { global $admin; return $admin; }
+function is_front_page() { global $route; return !$route; } function is_page($slug=null) { global $route; return $slug===null ? (bool)$route : $route===$slug; }
+function get_post_field(...$args) { global $route; return $route; } function get_queried_object_id() { return 1; }
+function nocache_headers() { global $cache_calls; $cache_calls++; }
+function wp_safe_redirect($url,...$args) { throw new TestRedirect($url); }
+function wp_parse_url($url,$part=-1) { return parse_url($url,$part); }
+function get_theme_mod($key,$default='') { return $default; }
+function wp_unslash($value) { return $value; }
+function sanitize_text_field($s) { return trim(strip_tags($s)); }
+function sanitize_textarea_field($s) { return trim(strip_tags($s)); }
+function sanitize_email($s) { return filter_var($s,FILTER_SANITIZE_EMAIL); }
+function is_email($s) { return filter_var($s,FILTER_VALIDATE_EMAIL); }
+function sanitize_key($s) { return preg_replace('/[^a-z0-9_-]/','',strtolower($s)); }
+function absint($s) { return abs((int)$s); }
+function __($s,...$args) { return $s; }
+function wp_verify_nonce($nonce,$action) { return $nonce==='test-valid' && $action==='holt_merch_inquiry'; }
+function wp_list_pluck($items,$key) { return array_column($items,$key); }
+function wp_salt(...$args) { return 'local-fixture-not-a-credential'; }
+function get_transient($key) { global $state; return $state['transients'][$key]??false; }
+function set_transient($key,$value,$ttl) { global $state; $state['transients'][$key]=$value; }
+function get_post_type($id) { global $state; return $state['posts'][$id]['post_type']??''; }
+function wp_insert_post($post,...$args) { global $state; if(!empty($state['storage_failure']))return new WP_Error(); $id=count($state['posts']??array())+1; $state['posts'][$id]=$post; return $id; }
+function is_wp_error($value) { return $value instanceof WP_Error; }
+function update_post_meta($id,$key,$value) { global $state; $state['meta'][$id][$key]=$value; }
+function wp_mail(...$args) { global $state; $state['mail'][]=$args; return empty($state['mail_failure']); }
+function current_time(...$args) { return '2026-11-30 00:00:00'; }
+function add_query_arg($args,$value=null,$url=null) { if(!is_array($args))$args=array($args=>$value);else $url=$value; $parts=explode('#',$url,2);return $parts[0].'?'.http_build_query($args).(isset($parts[1])?'#'.$parts[1]:''); }
+require get_template_directory().'/functions.php';
+function check($value,$message) { if(!$value)throw new Exception($message); }
+function redirected($callback) { try{$callback();}catch(TestRedirect $r){return $r->url;}return ''; }
+
+$_SERVER=array('REQUEST_METHOD'=>'GET','HTTP_HOST'=>'holtholdings.us','REQUEST_URI'=>'/about/?source=test');
+check(redirected('holt_holdings_public_https')==='https://holtholdings.us/about/?source=test','HTTP upgrade preserves path and query');
+$secure=true;check(redirected('holt_holdings_public_https')==='','HTTPS never loops');$secure=false;
+foreach(array('POST','OPTIONS') as $method){$_SERVER['REQUEST_METHOD']=$method;check(redirected('holt_holdings_public_https')==='','Non-page methods untouched');}
+$_SERVER['REQUEST_METHOD']='GET';$admin=true;check(redirected('holt_holdings_public_https')==='','Admin untouched');$admin=false;
+$_SERVER['HTTP_HOST']='staging.example.test';check(redirected('holt_holdings_public_https')==='','Staging untouched');$_SERVER['HTTP_HOST']='holtholdings.us';
+foreach(array('//other.test/path',"/\r\nLocation: x",'/\\other.test') as $uri){$_SERVER['REQUEST_URI']=$uri;check(redirected('holt_holdings_public_https')==='','Unsafe URI rejected');}
+$cache_calls=0;foreach(array('','about','contact','digital-products') as $route){holt_holdings_form_cache_policy();}check($cache_calls===0,'Ordinary pages remain cacheable');
+$route='merch';holt_holdings_form_cache_policy();check($cache_calls===1 && DONOTCACHEPAGE,'Only merchandise bypasses cache');
+$_GET=array('merch_status'=>'error');check(holt_holdings_form_result_robots(array())['noindex']===true,'Result URLs noindex');$route='about';check(holt_holdings_form_result_robots(array())===array(),'Normal pages remain indexable');
+
+$origin='https://holtholdings.us';$_SERVER['REQUEST_METHOD']='POST';$_SERVER['REMOTE_ADDR']='192.0.2.1';
+$valid=array('holt_merch_nonce'=>'test-valid','name'=>'Local Test','email'=>'test@example.invalid','product'=>holt_holdings_home_config()['merchandise'][0]['name'],'quantity'=>'1','website'=>'');
+function submit($input) { $_POST=$input; return redirected('holt_holdings_handle_merch_inquiry'); }
+foreach(array(array('quantity'=>'-1'),array('quantity'=>'1.5'),array('quantity'=>'26'),array('email'=>"test@example.invalid\r\nBcc: x"),array('name'=>array('bad')),array('product'=>'unknown')) as $invalid){$state=array();check(strpos(submit(array_merge($valid,$invalid)),'merch_status=error')!==false,'Invalid input rejected');check(empty($state['posts'])&&empty($state['mail']),'Invalid input has no side effects');}
+$state=array();check(strpos(submit(array_merge($valid,array('holt_merch_nonce'=>'old'))),'merch_status=expired')!==false,'Expired nonce distinguished');
+$state=array();submit(array_merge($valid,array('website'=>'bot')));check(empty($state['posts'])&&empty($state['mail']),'Honeypot rejected without mail');
+$state=array('storage_failure'=>true);check(strpos(submit($valid),'storage_failed')!==false && empty($state['mail']),'Storage failure never sends mail');
+$state=array('mail_failure'=>true);check(strpos(submit($valid),'stored_email_failed')!==false,'Mail failure is honest');check($state['posts'][1]['post_status']==='private' && $state['meta'][1]['_email_status']==='failed','Request survives mail failure privately');
+check(strpos(submit($valid),'duplicate')!==false && count($state['mail'])===1 && count($state['posts'])===1,'Duplicate does not write or notify twice');
+$state=array();check(strpos(submit($valid),'stored_email_accepted')!==false,'Success path');check($state['mail'][0][3]===array('Reply-To: test@example.invalid'),'Reply-To uses validated email only');
+submit(array_merge($valid,array('notes'=>'second')));submit(array_merge($valid,array('notes'=>'third')));check(strpos(submit(array_merge($valid,array('notes'=>'fourth'))),'rate_limited')!==false && count($state['posts'])===3,'Rate limit protects storage and mail');
+echo "PASS: HTTPS scope/loop guards; isolated form caching; result robots; validation, nonce, honeypot, private storage, duplicate/rate limits and mail failure paths (offline WordPress doubles).\n";

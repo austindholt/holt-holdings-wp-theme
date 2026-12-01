@@ -153,6 +153,7 @@ function holt_holdings_merch_form( $items ) {
 			elseif ( 'duplicate' === $status ) { $notice = sprintf( __( 'Your request was already received as request #%d.', 'holt-holdings' ), $id ); }
 			elseif ( 'rate_limited' === $status ) { $notice = __( 'Several requests were submitted recently. Please wait about ten minutes or use the backup email.', 'holt-holdings' ); }
 			elseif ( 'storage_failed' === $status ) { $notice = __( 'The request could not be saved. Please use the backup email below.', 'holt-holdings' ); }
+			elseif ( 'expired' === $status ) { $notice = __( 'This form expired. Please reload the page before trying again, or use the email link below.', 'holt-holdings' ); }
 			else { $notice = __( 'The request was not accepted. Check the required fields or use the backup email.', 'holt-holdings' ); }
 			?>
 			<p class="form-notice" role="status"><?php echo esc_html( $notice ); ?></p>

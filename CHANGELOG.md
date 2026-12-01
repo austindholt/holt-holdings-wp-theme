@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.19.0 — Reliability follow-up
+
+- Adds an uncached, reversible HTTP-to-HTTPS redirect for public GET/HEAD pages on the production domain only; excludes admin, POST and staging hosts. Production canonical and Open Graph URLs stay HTTPS.
+- Prevents shared caching of the merchandise form and its expiring nonce; result URLs are noindex. Other public pages remain cacheable.
+- Rejects malformed form arrays, non-integer/negative quantities and invalid raw email addresses; distinguishes expired forms and retains private storage before mail handoff.
+- Gives Low Volt Vault referral tags both a source page and placement.
+- Serializes production deployments, bounds network calls, and replaces repeated same-URL polling with fresh probes/backoff. Verification requires both the expected version and a matching source stylesheet, with status/type/size diagnostics.
+- Adds offline tests for redirect/cache/form behavior and deployment success/failure scenarios. No production test requests or emails are stored by these tests.
+
 ## 1.18.0 — November 30, 2026
 
 - Makes Low Volt Vault the homepage's primary action, with a shorter company introduction and a quieter secondary Hands On Idaho mention.

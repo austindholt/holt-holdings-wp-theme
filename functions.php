@@ -99,6 +99,52 @@ function holt_holdings_assets() {
 }
 add_action( 'wp_enqueue_scripts', 'holt_holdings_assets' );
 
+/** Public-page HTTPS only: no admin, API, POST, staging, or domain configuration changes. */
+function holt_holdings_public_https() {
+	if ( is_ssl() || is_admin() || ! in_array( $_SERVER['REQUEST_METHOD'] ?? '', array( 'GET', 'HEAD' ), true ) ) {
+		return;
+	}
+	$site_host = wp_parse_url( home_url( '/' ), PHP_URL_HOST );
+	$host = strtolower( $_SERVER['HTTP_HOST'] ?? '' );
+	if ( 'holtholdings.us' !== $site_host || ! in_array( $host, array( 'holtholdings.us', 'www.holtholdings.us' ), true ) ) {
+		return;
+	}
+	$uri = $_SERVER['REQUEST_URI'] ?? '/';
+	if ( ! is_string( $uri ) || ! preg_match( '#^/(?!/)#', $uri ) || preg_match( '/[\r\n\\\\]/', $uri ) ) {
+		return;
+	}
+	nocache_headers();
+	// Temporary and uncached until the host-wide permanent redirect is enabled.
+	wp_safe_redirect( 'https://holtholdings.us' . $uri, 302, 'Holt Holdings HTTPS' );
+	exit;
+}
+add_action( 'template_redirect', 'holt_holdings_public_https', 0 );
+
+/** Nonces and submission results must not be served from a shared page cache. */
+function holt_holdings_form_cache_policy() {
+	if ( is_page( 'merch' ) ) {
+		if ( ! defined( 'DONOTCACHEPAGE' ) ) { define( 'DONOTCACHEPAGE', true ); }
+		nocache_headers();
+	}
+}
+add_action( 'template_redirect', 'holt_holdings_form_cache_policy', 1 );
+
+function holt_holdings_public_headers() {
+	if ( ! is_admin() && ! headers_sent() ) {
+		header( 'Referrer-Policy: strict-origin-when-cross-origin' );
+	}
+}
+add_action( 'send_headers', 'holt_holdings_public_headers' );
+
+function holt_holdings_form_result_robots( $robots ) {
+	if ( is_page( 'merch' ) && isset( $_GET['merch_status'] ) ) {
+		$robots['noindex'] = true;
+		unset( $robots['index'] );
+	}
+	return $robots;
+}
+add_filter( 'wp_robots', 'holt_holdings_form_result_robots' );
+
 /** Match responsive logo selection to its small header slot, not the viewport width. */
 function holt_holdings_logo_sizes( $attributes ) {
 	if ( false !== strpos( $attributes['class'] ?? '', 'custom-logo' ) && ! empty( $attributes['width'] ) && ! empty( $attributes['height'] ) ) {
@@ -119,6 +165,11 @@ function holt_holdings_seo_plugin_handles_canonical() {
 		|| defined( 'RANK_MATH_VERSION' )
 		|| defined( 'AIOSEO_VERSION' )
 		|| defined( 'SEOPRESS_VERSION' );
+}
+
+/** Production metadata stays HTTPS even if a request reaches WordPress over HTTP. */
+function holt_holdings_metadata_url( $url ) {
+	return 'holtholdings.us' === wp_parse_url( $url, PHP_URL_HOST ) ? preg_replace( '/^http:/', 'https:', $url ) : $url;
 }
 
 /**
@@ -143,6 +194,7 @@ function holt_holdings_canonical_url() {
 	if ( empty( $canonical ) ) {
 		return;
 	}
+	$canonical = holt_holdings_metadata_url( $canonical );
 	?>
 	<link rel="canonical" href="<?php echo esc_url( $canonical ); ?>">
 	<?php
@@ -187,7 +239,7 @@ function holt_holdings_meta_tags() {
 
 	$title       = $meta['title'];
 	$description = $meta['description'];
-	$url         = $meta['url'];
+	$url         = holt_holdings_metadata_url( $meta['url'] );
 	$image       = get_template_directory_uri() . '/assets/images/holt-holdings-social.png';
 	?>
 	<meta name="description" content="<?php echo esc_attr( $description ); ?>">
@@ -938,11 +990,12 @@ function holt_holdings_merchandise_config() {
 
 /** Fixed campaign labels allow referral reporting at the destination, even for noreferrer links. */
 function holt_holdings_vault_url( $path = '', $placement = 'venture' ) {
+	$page = is_front_page() ? 'home' : ( is_page() ? get_post_field( 'post_name', get_queried_object_id() ) : 'other' );
 	return 'https://lowvoltvault.com' . $path . '?' . http_build_query( array(
 		'utm_source'   => 'holtholdings.us',
 		'utm_medium'   => 'referral',
 		'utm_campaign' => 'company_site',
-		'utm_content'  => $placement,
+		'utm_content'  => sanitize_key( $page . '_' . $placement ),
 	), '', '&', PHP_QUERY_RFC3986 );
 }
 
@@ -1138,10 +1191,21 @@ function holt_holdings_merch_request_handoff_meta_box( $post ) {
  */
 function holt_holdings_handle_merch_inquiry() {
 	$redirect = home_url( '/merch/#merch-order' );
+	nocache_headers();
+	if ( 'POST' !== ( $_SERVER['REQUEST_METHOD'] ?? '' ) ) {
+		wp_safe_redirect( $redirect, 303 );
+		exit;
+	}
+	foreach ( array( 'holt_merch_nonce', 'name', 'email', 'phone', 'product', 'quantity', 'color', 'size', 'fulfillment', 'notes', 'website' ) as $field ) {
+		if ( isset( $_POST[ $field ] ) && ! is_string( $_POST[ $field ] ) ) {
+			wp_safe_redirect( add_query_arg( 'merch_status', 'error', $redirect ), 303 );
+			exit;
+		}
+	}
 	$nonce    = isset( $_POST['holt_merch_nonce'] ) ? sanitize_text_field( wp_unslash( $_POST['holt_merch_nonce'] ) ) : '';
 
 	if ( ! wp_verify_nonce( $nonce, 'holt_merch_inquiry' ) ) {
-		wp_safe_redirect( add_query_arg( 'merch_status', 'error', $redirect ) );
+		wp_safe_redirect( add_query_arg( 'merch_status', 'expired', $redirect ), 303 );
 		exit;
 	}
 	if ( ! empty( $_POST['website'] ) ) {
@@ -1155,14 +1219,14 @@ function holt_holdings_handle_merch_inquiry() {
 	$email       = substr( sanitize_email( $raw_email ), 0, 190 );
 	$phone       = isset( $_POST['phone'] ) ? substr( sanitize_text_field( wp_unslash( $_POST['phone'] ) ), 0, 40 ) : '';
 	$product     = isset( $_POST['product'] ) ? substr( sanitize_text_field( wp_unslash( $_POST['product'] ) ), 0, 160 ) : '';
-	$quantity    = isset( $_POST['quantity'] ) ? absint( wp_unslash( $_POST['quantity'] ) ) : 0;
+	$quantity    = filter_var( $_POST['quantity'] ?? '', FILTER_VALIDATE_INT, array( 'options' => array( 'min_range' => 1, 'max_range' => 25 ) ) );
 	$color       = isset( $_POST['color'] ) ? substr( sanitize_text_field( wp_unslash( $_POST['color'] ) ), 0, 80 ) : '';
 	$size        = isset( $_POST['size'] ) ? substr( sanitize_text_field( wp_unslash( $_POST['size'] ) ), 0, 80 ) : '';
 	$fulfillment = isset( $_POST['fulfillment'] ) ? substr( sanitize_text_field( wp_unslash( $_POST['fulfillment'] ) ), 0, 30 ) : '';
 	$notes       = isset( $_POST['notes'] ) ? substr( sanitize_textarea_field( wp_unslash( $_POST['notes'] ) ), 0, 2000 ) : '';
 	$products    = wp_list_pluck( holt_holdings_home_config()['merchandise'], 'name' );
 
-	if ( ! $name || ! is_email( $email ) || preg_match( '/[\r\n]/', $raw_name . $raw_email ) || ! in_array( $product, $products, true ) || $quantity < 1 || $quantity > 25 || ! in_array( $fulfillment, array( '', 'Pickup', 'Shipping' ), true ) ) {
+	if ( ! $name || ! is_email( trim( $raw_email ) ) || ! is_email( $email ) || preg_match( '/[\r\n]/', $raw_name . $raw_email ) || ! in_array( $product, $products, true ) || false === $quantity || ! in_array( $fulfillment, array( '', 'Pickup', 'Shipping' ), true ) ) {
 		wp_safe_redirect( add_query_arg( 'merch_status', 'error', $redirect ) );
 		exit;
 	}
@@ -1192,7 +1256,7 @@ function holt_holdings_handle_merch_inquiry() {
 		'post_content' => $content,
 	), true );
 
-	if ( is_wp_error( $request_id ) ) {
+	if ( ! $request_id || is_wp_error( $request_id ) ) {
 		wp_safe_redirect( add_query_arg( 'merch_status', 'storage_failed', $redirect ) );
 		exit;
 	}
@@ -1226,7 +1290,7 @@ function holt_holdings_handle_merch_inquiry() {
 		$destination,
 		sprintf( 'Merchandise request #%d: %s', $request_id, $product ),
 		"Stored in WordPress as merchandise request #{$request_id}.\n\n" . $content,
-		array( 'Reply-To: ' . $name . ' <' . $email . '>' )
+		array( 'Reply-To: ' . $email )
 	);
 	remove_action( 'wp_mail_failed', $mail_failure_handler );
 

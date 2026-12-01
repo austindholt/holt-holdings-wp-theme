@@ -6,10 +6,19 @@ on:
       - main
   workflow_dispatch:
 
+permissions:
+  contents: read
+
+concurrency:
+  group: holt-wordpress-production
+  cancel-in-progress: false
+
 jobs:
   deploy:
     name: Trigger WordPress theme deploy
     runs-on: ubuntu-latest
+    if: github.ref == 'refs/heads/main'
+    timeout-minutes: 12
 
     steps:
       - name: Check out theme source
@@ -46,7 +55,7 @@ jobs:
               head_commit: { id: $after }
             }' > /tmp/deployer-push.json
 
-          http_code=$(curl --fail-with-body --show-error --silent --location \
+          http_code=$(curl --fail-with-body --show-error --silent --location --connect-timeout 10 --max-time 40 \
             --request POST \
             --header "Content-Type: application/json" \
             --header "X-GitHub-Event: push" \
@@ -62,31 +71,5 @@ jobs:
           echo "Deployer endpoint returned HTTP $http_code."
           echo "Deploy webhook call completed."
 
-      - name: Verify production applied this theme version
-        run: |
-          expected_version=$(awk '/^Version:/ { print $2; exit }' style.css)
-          if [ -z "$expected_version" ]; then
-            echo "Could not read the expected theme version from style.css."
-            exit 1
-          fi
-
-          echo "Waiting for production to report theme version $expected_version..."
-          for attempt in {1..8}; do
-            live_html=$(curl --fail --show-error --silent --location \
-              --user-agent "Holt Holdings weekly site audit" \
-              --header "Cache-Control: no-cache" \
-              --header "Pragma: no-cache" \
-              --retry 2 --retry-all-errors --retry-delay 3 \
-              "https://holtholdings.us/?deploy_verify=${GITHUB_SHA}") || true
-            live_version=$(printf '%s' "$live_html" | sed -n 's/.*name="holt-theme-version"[^>]*content="\([^"]*\)".*/\1/p' | head -n 1)
-            if [ "$live_version" = "$expected_version" ]; then
-              echo "Production is serving theme version $live_version."
-              exit 0
-            fi
-            echo "Attempt $attempt/8: production reports ${live_version:-no marker}; expected $expected_version."
-            sleep 15
-          done
-
-          echo "GitHub completed the deploy call, but WordPress did not apply theme version $expected_version."
-          echo "Open WordPress Admin -> Deployer for Git -> Holt Holdings theme -> Update Theme, then rerun this workflow."
-          exit 1
+      - name: Verify production version and stylesheet
+        run: node .github/scripts/verify-deployment.mjs
