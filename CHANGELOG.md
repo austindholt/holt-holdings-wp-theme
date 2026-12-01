@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.20.1
+
+- Applies the same managed-template style cleanup to WordPress's late footer enqueue, including its global-style placeholder. Ordinary WordPress content pages remain unchanged.
+
 ## 1.20.0 — Contact and conversion follow-up
 
 - Simplifies Contact into one clear email destination with quieter support/request paths; trims generic copy on Ventures, Digital Products, Resources and Merch.

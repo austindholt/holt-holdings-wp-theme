@@ -42,7 +42,7 @@ function check($value,$message) { if(!$value)throw new Exception($message); }
 function redirected($callback) { try{$callback();}catch(TestRedirect $r){return $r->url;}return ''; }
 
 $route='ordinary-content-page';holt_holdings_template_styles();check(empty($state['dequeued']),'Editor styles retained on content pages');
-$route='about';holt_holdings_template_styles();check(count($state['dequeued'])===3,'Unused block styles removed only from managed templates');
+$route='about';holt_holdings_template_styles();check(count($state['dequeued'])===4,'Unused block styles removed only from managed templates');
 check(holt_holdings_metadata_url('http://holtholdings.us/about/')==='https://holtholdings.us/about/','Production metadata is HTTPS');
 check(holt_holdings_metadata_url('http://localhost/about/')==='http://localhost/about/','Preview metadata unchanged');
 

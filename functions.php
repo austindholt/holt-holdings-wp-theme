@@ -108,11 +108,13 @@ function holt_holdings_template_styles() {
 	if ( ! is_front_page() && ! isset( holt_holdings_site_pages()[ $slug ] ) ) {
 		return;
 	}
-	foreach ( array( 'wp-block-library', 'classic-theme-styles', 'global-styles' ) as $handle ) {
+	foreach ( array( 'wp-block-library', 'classic-theme-styles', 'global-styles', 'wp-global-styles-placeholder' ) as $handle ) {
 		wp_dequeue_style( $handle );
 	}
 }
 add_action( 'wp_enqueue_scripts', 'holt_holdings_template_styles', 100 );
+// WordPress can enqueue classic-theme global styles again in the footer.
+add_action( 'wp_footer', 'holt_holdings_template_styles', 2 );
 
 /** Public-page HTTPS only: no admin, API, POST, staging, or domain configuration changes. */
 function holt_holdings_public_https() {
