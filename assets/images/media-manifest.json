@@ -1,0 +1,87 @@
+{
+  "30": {
+    "alt": "Low Volt Vault homepage showing the guide search interface and field-resource navigation.",
+    "variants": {
+      "medium": {
+        "url": "https://holtholdings.us/wp-content/uploads/2026/12/low-volt-vault-homepage-desktop-300x138.png",
+        "width": 300,
+        "height": 138
+      },
+      "medium_large": {
+        "url": "https://holtholdings.us/wp-content/uploads/2026/12/low-volt-vault-homepage-desktop-768x353.png",
+        "width": 768,
+        "height": 353
+      },
+      "large": {
+        "url": "https://holtholdings.us/wp-content/uploads/2026/12/low-volt-vault-homepage-desktop-1024x471.png",
+        "width": 1024,
+        "height": 471
+      },
+      "1536x1536": {
+        "url": "https://holtholdings.us/wp-content/uploads/2026/12/low-volt-vault-homepage-desktop-1536x707.png",
+        "width": 1536,
+        "height": 707
+      }
+    }
+  },
+  "31": {
+    "alt": "Low Volt Vault mobile library showing free low-voltage field guides.",
+    "variants": {
+      "medium": {
+        "url": "https://holtholdings.us/wp-content/uploads/2026/12/low-volt-vault-library-mobile-138x300.png",
+        "width": 138,
+        "height": 300
+      },
+      "medium_large": {
+        "url": "https://holtholdings.us/wp-content/uploads/2026/12/low-volt-vault-library-mobile-768x1669.png",
+        "width": 768,
+        "height": 1669
+      },
+      "large": {
+        "url": "https://holtholdings.us/wp-content/uploads/2026/12/low-volt-vault-library-mobile-471x1024.png",
+        "width": 471,
+        "height": 1024
+      },
+      "1536x1536": {
+        "url": "https://holtholdings.us/wp-content/uploads/2026/12/low-volt-vault-library-mobile-707x1536.png",
+        "width": 707,
+        "height": 1536
+      }
+    }
+  },
+  "32": {
+    "alt": "Open low-voltage access control cabinet with multiple controller boards installed in the field.",
+    "variants": {
+      "medium": {
+        "url": "https://holtholdings.us/wp-content/uploads/2026/12/low-voltage-access-control-panel-field-photo-225x300.jpg",
+        "width": 225,
+        "height": 300
+      },
+      "medium_large": {
+        "url": "https://holtholdings.us/wp-content/uploads/2026/12/low-voltage-access-control-panel-field-photo-768x1024.jpg",
+        "width": 768,
+        "height": 1024
+      },
+      "large": {
+        "url": "https://holtholdings.us/wp-content/uploads/2026/12/low-voltage-access-control-panel-field-photo-768x1024.jpg",
+        "width": 768,
+        "height": 1024
+      }
+    }
+  },
+  "34": {
+    "alt": "Austin Holt, founder of Holt Holdings LLC, outdoors in a casual professional portrait.",
+    "variants": {
+      "medium": {
+        "url": "https://holtholdings.us/wp-content/uploads/2026/12/austin-holt-founder-portrait-240x300.png",
+        "width": 240,
+        "height": 300
+      },
+      "medium_large": {
+        "url": "https://holtholdings.us/wp-content/uploads/2026/12/austin-holt-founder-portrait-768x960.png",
+        "width": 768,
+        "height": 960
+      }
+    }
+  }
+}

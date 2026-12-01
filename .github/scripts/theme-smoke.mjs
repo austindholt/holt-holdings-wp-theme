@@ -24,6 +24,18 @@ const application = graph['@graph'].find(item => item['@type'] === 'SoftwareAppl
 assert.equal(application.url, 'https://lowvoltvault.com');
 assert(application.creator['@id'].endsWith('/#organization'));
 assert(!graph['@graph'].some(item => item['@type'] === 'ItemList'), 'No off-page catalog schema');
+assert(home.includes('home_product_image'), 'Product screenshot has a distinct referral placement');
+assert(home.includes('low-voltage-access-control-panel-field-photo-768x1024.jpg'), 'Authentic field derivative retained');
+assert(home.includes('<picture>') && home.includes('low-volt-vault-library-mobile-'), 'Mobile product screenshot is art-directed');
+assert(pages.get('/about/').includes('austin-holt-768.webp'), 'Portrait uses optimized responsive image');
+for(const route of ['/', '/about/', '/businesses-projects/']) {
+  const html=pages.get(route);
+  for(const image of html.match(/<img\b[^>]*>/g)||[]) {
+    if(!image.includes('authentic-image'))continue;
+    assert(/\bwidth="\d+"/.test(image)&&/\bheight="\d+"/.test(image),route+': image dimensions reserved');
+    assert(/\balt="[^"]+"/.test(image)&&image.includes('srcset='),route+': accessible responsive media');
+  }
+}
 assert.equal((pages.get('/digital-products/').match(/href="https:\/\/payhip\.com\//g) || []).length, 13, 'Download destinations retained');
 const merch = pages.get('/merch/');
 for (const field of ['holt_merch_nonce', 'admin-post.php', 'name="website"']) assert(merch.includes(field), 'Form protection retained: ' + field);

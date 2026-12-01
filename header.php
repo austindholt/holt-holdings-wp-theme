@@ -20,6 +20,7 @@
 		<div class="site-branding">
 			<?php if ( has_custom_logo() ) : ?>
 				<?php the_custom_logo(); ?>
+				<a class="brand-wordmark" href="<?php echo esc_url( home_url( '/' ) ); ?>">Holt Holdings<span>Businesses & products</span></a>
 			<?php else : ?>
 				<a class="site-title" href="<?php echo esc_url( home_url( '/' ) ); ?>" rel="home"><?php esc_html_e( 'Holt Holdings.', 'holt-holdings' ); ?></a>
 			<?php endif; ?>

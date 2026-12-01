@@ -7,7 +7,7 @@ $theme = dirname(__DIR__);
 if (str_starts_with($route, 'assets/') || $route === 'style.css') {
  $file = $theme . '/' . $route;
  if (!is_file($file) || str_contains($route, '..')) { http_response_code(404); exit; }
- header('Content-Type: ' . (str_ends_with($file, '.css') ? 'text/css' : (str_ends_with($file, '.js') ? 'text/javascript' : (str_ends_with($file, '.png') ? 'image/png' : 'image/jpeg')))); readfile($file); exit;
+ header('Content-Type: ' . (str_ends_with($file, '.css') ? 'text/css' : (str_ends_with($file, '.js') ? 'text/javascript' : (str_ends_with($file, '.webp') ? 'image/webp' : (str_ends_with($file, '.png') ? 'image/png' : 'image/jpeg'))))); readfile($file); exit;
 }
 if ($route === 'wp-admin/admin-post.php') { http_response_code(405); exit('Visual preview only: submissions are disabled.'); }
 function add_action(...$args) {} function add_filter(...$args) {} function remove_action(...$args) {}
@@ -17,7 +17,7 @@ function home_url($path = '/') { return 'http://localhost:8787' . $path; }
 function get_permalink() { global $route; return home_url('/' . ($route ? $route . '/' : '')); }
 function is_front_page() { global $route; return !$route; } function is_home() { return false; }
 function is_404() { global $route; return $route && !isset(holt_holdings_site_pages()[$route]); }
-function is_page() { return !is_front_page() && !is_404(); } function is_singular() { return !is_404(); }
+function is_page($slug = null) { global $route; return !is_front_page() && !is_404() && ($slug === null || $route === $slug); } function is_singular() { return !is_404(); }
 function get_queried_object_id() { return 1; } function get_post_field(...$args) { global $route; return $route; }
 function get_theme_mod($key, $default = '') { return $default; }
 function esc_html($s) { return htmlspecialchars((string)$s, ENT_QUOTES, 'UTF-8'); }
@@ -38,6 +38,7 @@ function the_custom_logo() { echo '<a class="custom-logo-link" href="/"><img cla
 function wp_head() {
  $meta = holt_holdings_page_meta(); echo '<title>' . esc_html($meta['title'] ?? 'Holt Holdings') . '</title><meta name="robots" content="noindex,nofollow">';
  holt_holdings_canonical_url(); holt_holdings_meta_tags(); holt_holdings_structured_data();
+ holt_holdings_product_preload();
  echo '<link rel="stylesheet" href="/style.css"><link rel="icon" href="/assets/images/holt-holdings-logo.jpeg">';
 }
 function wp_footer() { global $route; echo '<script src="/assets/js/navigation.js"></script>'; if ($route === 'merch') echo '<script src="/assets/js/merch.js"></script>'; }

@@ -10,6 +10,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 require_once get_template_directory() . '/template-parts/site-components.php';
+require_once get_template_directory() . '/template-parts/authentic-media.php';
 
 /**
  * Public page architecture managed by the theme.

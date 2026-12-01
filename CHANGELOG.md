@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.21.0 — Authentic media and editorial design
+
+- Reworks the homepage into a split company introduction, full-width flagship feature with real UI, field-photo story and restrained project/resource index.
+- Adds existing WordPress media #30/#31 to the homepage and Ventures feature, #32 to the homepage field story, and #34 to About. No duplicate media uploads; #33 remains available but unused.
+- Uses WordPress-generated responsive image derivatives with explicit dimensions and native lazy loading. Adds a desktop-only product-image preload and 18/48 KB WebP portrait renditions from the existing 768 px derivative.
+- Strengthens the brand wordmark, typography, technical labels, neutral/green/navy palette and page rhythm. Ventures now distinguishes the live flagship from development and local-business work.
+- Preserves referral tags and adds a distinct product-image placement. No additional analytics scripts, cookies, fonts or JavaScript dependencies.
+- Records owner-confirmed production merchandise storage and delivered notification for request #29 as complete. No further production submissions made.
+- Retains form logic, cache/HTTPS rules, SEO, rollback and deployment-verification safeguards.
+
 ## 1.20.2 — Navigation and recovery polish
 
 - Keeps merchandise headings and form feedback clear of the sticky header, makes required fields explicit, and gives field focus a stronger visible outline. Product links retain keyboard focus in the selected form instead of losing it to native anchor navigation.

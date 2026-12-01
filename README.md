@@ -391,7 +391,7 @@ To answer **visitors who arrived**, confirm later that Low Volt Vault's existing
 - SiteGround CDN (Free only), Memcached plus Speed Optimizer connection, cache utilization, and Security Optimizer settings still require SiteGround/admin access. Preserve all four essential plugins: Deployer for Git, Jetpack, Security Optimizer and Speed Optimizer.
 - No theme code depends on the SiteGround AI Agent. The [official changelog](https://wordpress.org/plugins/sg-ai-studio/#developers) lists 2.0.1 (November 30) after 2.0.0's execution/UI feature changes; compatibility with this site's authenticated workflows is untested. Update it on staging first rather than bundling a production plugin update with theme work. SiteGround Central likewise remains untouched. No additional published posts were found; the default Sample Page remains Draft.
 - Dedicated SSH/WP-CLI is still unconfigured. Later create a site-scoped SSH key/user from the mini PC, verify the host fingerprint and document the specific Holt Holdings paths. Do not reuse credentials, put private keys in this repository, or include Wireman in scripts.
-- Real request storage and inbox delivery need one coordinated test using a monitored address, then matching the request number in WordPress and the received email. No repeated production notifications are necessary.
+- **COMPLETE, owner-confirmed December 1:** production merchandise request #29 was stored in WordPress and its notification arrived with correct submitted data. No additional live submissions are needed unless a future handler change warrants one controlled regression test.
 
 ### Authentic assets and factual stories to supply later
 
@@ -412,7 +412,7 @@ Measured homepage HTML fell from 31,517 bytes at 1.18 to 16,988 bytes at 1.20.1 
 
 The next small patch fixes observed usability gaps: product links had placed the form heading beneath the sticky header and native anchor navigation displaced the intended input focus. Missing URLs also showed an empty-content message. 1.20.2 adds unobscured form anchors, explicit required-field guidance, stronger field focus, mobile menu dismissal, and a real 404 recovery template. It does not redirect missing URLs to successful pages; see [Google's guidance on helpful 404 responses](https://developers.google.com/search/docs/crawling-indexing/troubleshoot-crawling-errors).
 
-The local form/browser suite intercepts submissions before they reach WordPress. It covers nonce refresh, retained entries, keyboard feedback, network/storage/mail-failure messages, duplicate-click prevention and no-JavaScript fallbacks. Real storage and inbox delivery still need the coordinated test described above. No production form submission was made during this resume.
+The local form/browser suite intercepts submissions before they reach WordPress. It covers nonce refresh, retained entries, keyboard feedback, network/storage/mail-failure messages, duplicate-click prevention and no-JavaScript fallbacks. Production storage and delivery were subsequently confirmed by the owner for request #29 on December 1. No automated live submission was needed.
 
 ### Editorial placements for the next factual additions
 
@@ -424,3 +424,41 @@ The local form/browser suite intercepts submissions before they reach WordPress.
 | Ventures secondary-project story | An actual finished Hands On Idaho job or prototype; landscape 4:3 | Gives secondary work a factual example without equal billing to Low Volt Vault | Which project, permission to show it, your contribution, current status/availability and a verified result |
 
 Remove customer details, credentials, site-security details and third-party material you do not have permission to publish from supplied assets. These are editorial plans only; no fake images, invented outcomes or public placeholders have been added.
+
+## December 1 visual release — 1.21.0
+
+Baseline: live 1.20.2, commit `aec59b01bf4eeb5758d4d5a63a1ad2ed1a48c502`. Work continues on `improve/authentic-visual-121`, using the existing main → GitHub → Deployer for Git workflow. The owner's November 30 backup and Git history remain the rollback path; authenticated staging/restore verification remains open. This release writes no database/settings migrations and uploads no media.
+
+The earlier missing-imagery limitation is resolved. Existing uploads were inspected through the WordPress connector. The homepage now combines an editorial introduction, a dark full-width Low Volt Vault feature, a field-image story, secondary project/resource links and a compact contact row. About pairs Austin's portrait with a short first-person introduction. Ventures gives Low Volt Vault the main visual feature and presents BitReady Index, Hands On Idaho and the existing Wireman description as quieter rows. No Wireman site or infrastructure was accessed.
+
+### Media source and placement
+
+| Media | Used where | Delivery |
+| --- | --- | --- |
+| #30, Low Volt Vault desktop homepage | Homepage and Ventures, wide-screen flagship feature | Existing 300/768/1024/1536 px WordPress derivatives; desktop-only responsive preload |
+| #31, Low Volt Vault mobile library | Same feature at widths up to 600 px | Native picture source using existing mobile derivatives, lazy loaded; CSS frames the product UI and excludes phone/browser chrome |
+| #32, access-control panel | Homepage field-experience section | Existing 225/768 px derivatives, lazy loaded; no client/job identification |
+| #34, Austin portrait | About introduction | 384/768 px WebP sources (18,034/48,052 bytes), with existing WordPress PNG derivatives as fallback; eager/high priority and reserved dimensions |
+| #33, SALTO cabinet | Not used | Preserved in media library; a second similar field photo would add little to this page flow |
+
+`assets/images/media-manifest.json` records only the approved public attachment derivative URLs, dimensions and alt text. The renderer retains WordPress's image filters when available and uses those bounded sources in the local preview. Full originals are excluded from source sets. WordPress-generated sizes follow [the core responsive-image API](https://developer.wordpress.org/reference/functions/wp_get_attachment_image/). If these attachments are deliberately replaced, refresh the manifest and portrait renditions rather than uploading duplicates.
+
+The portrait WebPs are deterministic format/size conversions of #34's existing 768×960 PNG derivative, using Sharp quality 84; no AI image generation, retouching or content alteration. Original uploads and metadata are unchanged. System fonts, existing JS and tracker configuration remain unchanged.
+
+### Validation and reporting
+
+Local PHP lint, handler/verifier regressions, seven-route smoke checks, mocked form recovery, input retention, keyboard and no-JavaScript behavior passed. The visual harness covers 320/375/393/430/768/1440 px. Separate DPR-2 checks cover image selection, dimensions, payloads, portrait WebP delivery, single art-directed product download and layout stability. The local observed layout-shift total stayed below 0.001; this is a lab check, not field Core Web Vitals.
+
+The photography adds useful transfer bytes compared with the previous almost text-only site. At DPR 2 the inspected homepage screenshot is about 185–209 KB and the field photo 102 KB; the portrait is at most 48 KB in WebP-capable browsers. No claim is made that the image-rich homepage is lighter than 1.20.2. Production network measurements are recorded with the release QA.
+
+Existing campaign parameters are retained. Clicking product imagery adds `home_product_image` or `businesses-projects_product_image`. To confirm arriving users later, Low Volt Vault's existing analytics must capture landing-page UTM parameters and report users/sessions for source `holtholdings.us`, medium `referral`, campaign `company_site`, grouped by content. Jetpack click counts remain clicks, not arrivals or unique people. No destination analytics/infrastructure was changed and no new tracker was added.
+
+### Remaining facts and infrastructure
+
+- **Merchandise storage/email: COMPLETE.** Owner verified request #29 and correct notification contents. Form code is unchanged in this design release; automated browser POSTs are mocked locally.
+- **Stories:** for Low Volt Vault, BitReady Index and Hands On Idaho, supply only the problem, what Austin did, current status, and a factual result or lesson. Existing layouts can accommodate short stories once those facts are supplied; no placeholder stories are published.
+- **Additional imagery:** an actual BitReady prototype photo would add the most value to the project index. Clear merchandise photos can wait until merchandise becomes a priority. More founder or field photography is not needed for this release.
+- **Hosting/admin:** host-wide HTTPS enforcement, Free CDN, Memcached, security review, staging/restore validation and a staged SiteGround AI Agent compatibility review remain open.
+- **SSH/WP-CLI:** still unconfigured; retain dedicated site-scoped access setup from the mini PC as future work.
+
+Highest-value next steps: confirm destination referral reporting; add short factual product stories and a BitReady photo; validate staging/restore access before hosting/plugin changes.

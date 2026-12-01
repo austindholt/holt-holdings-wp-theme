@@ -4,7 +4,7 @@ Theme URI: https://holtholdings.us
 Author: Austin Holt
 Author URI: https://holtholdings.us
 Description: A lightweight multi-page portfolio for Austin Holt, Holt Holdings businesses, digital products, resources, merchandise, and public projects.
-Version: 1.20.2
+Version: 1.21.0
 Requires at least: 6.0
 Tested up to: 6.6
 Requires PHP: 7.4
@@ -15,11 +15,11 @@ Tags: custom-logo, custom-menu, featured-images, one-column, portfolio
 */
 
 :root {
-  --bg: #fafaf7;
+  --bg: #f5f3ee;
   --surface: #ffffff;
   --ink: #122738;
   --muted: #52616f;
-  --line: #d8dee5;
+  --line: #d3d5cf;
   --steel: #31414e;
   --navy: #122738;
   --dark-navy: #0d2234;
@@ -28,6 +28,10 @@ Tags: custom-logo, custom-menu, featured-images, one-column, portfolio
   --shadow: 0 18px 55px rgba(13, 34, 52, 0.12);
   --radius: 8px;
   --max: 1160px;
+  --accent: #35685f;
+  --accent-light: #b9d9cc;
+  --mono: ui-monospace, SFMono-Regular, Consolas, monospace;
+  --section-space: clamp(40px, 6vw, 76px);
 }
 
 * { box-sizing: border-box; }
@@ -497,4 +501,131 @@ h1, h2, h3, h4, .button, .panel-line span { overflow-wrap: anywhere; }
  .vault-topics > .panel-label, .vault-topics > p { display: none; }
  .vault-topics { padding-top: 0; }
  .vault-topics ul { margin: 6px 0 0; }
+}
+/* 1.21 editorial system: real media, open layouts, and restrained technical details. */
+h1, h2, h3 { font-weight: 650; }
+.eyebrow, .card-kicker, .project-status { font-family: var(--mono); font-size: .72rem; letter-spacing: .08em; line-height: 1.6; }
+.eyebrow { display: inline-block; }
+.site-header { background: var(--bg); }
+.header-inner { min-height: 80px; }
+.site-branding { gap: 12px; }
+.brand-wordmark { font-size: 1.05rem; font-weight: 750; letter-spacing: -.03em; text-decoration: none; line-height: 1.2; }
+.brand-wordmark span { display: block; font-family: var(--mono); font-size: .57rem; font-weight: 400; letter-spacing: .015em; margin-top: 4px; text-transform: uppercase; }
+.primary-navigation.is-open { top: 80px; }
+.button { font-weight: 650; padding: 12px 20px; min-height: 48px; }
+.text-link { font-weight: 650; text-decoration-color: currentColor; }
+.section { padding-block: var(--section-space); }
+.page-hero { padding-block: 56px 36px; }
+.page-hero h1 { font-size: clamp(2.5rem, 6vw, 4.5rem); letter-spacing: -.045em; margin-block: 10px 16px; }
+.page-hero .section-heading { border-bottom: 1px solid var(--line); padding-bottom: 30px; }
+.section-heading h2 { font-size: clamp(1.8rem, 3.8vw, 2.8rem); font-weight: 650; }
+.company-home .hero { padding-block: 44px 52px; }
+.company-intro { display: grid; gap: 28px; max-width: none; }
+.company-intro h1 { font-size: clamp(2.6rem, 6vw, 5rem); line-height: 1.02; letter-spacing: -.055em; margin: 18px 0 0; max-width: none; }
+.company-intro h1 span { color: var(--accent); }
+.company-intro p { font-size: 1.05rem; line-height: 1.65; max-width: 48ch; }
+.company-home .hero-actions { margin-top: 22px; gap: 8px 22px; }
+.site-main > .vault-section { max-width: none; background: var(--ink); padding-block: 42px; }
+.vault-feature { max-width: 1120px; margin-inline: auto; border-radius: 0; padding: 0; gap: 30px; background: transparent; }
+.vault-copy h2 { font-size: clamp(2.2rem, 4.5vw, 3.2rem); margin-block: 18px; font-weight: 650; }
+.vault-copy .vault-lead { font-size: 1.35rem; line-height: 1.4; letter-spacing: -.02em; }
+.vault-copy p { font-size: .98rem; max-width: 42ch; }
+.live-label { font-family: var(--mono); font-size: .7rem; text-transform: uppercase; letter-spacing: .055em; color: var(--accent-light); }
+.vault-copy .section-actions { gap: 10px 20px; margin-top: 26px; }
+.vault-button { background: var(--accent-light); border-color: var(--accent-light); }
+.product-evidence { margin: 0; min-width: 0; }
+.product-screen-link { display: block; }
+.product-screen { overflow: hidden; aspect-ratio: 1.98; background: #f5f6f7; border: 1px solid #60717b; box-shadow: 0 12px 28px #071a2430; }
+.product-screen picture { display: block; }
+.product-screen img { width: 115%; max-width: none; height: auto; margin-left: -7.5%; margin-top: -2.5%; }
+.product-evidence figcaption { display: flex; justify-content: space-between; gap: 12px; font-family: var(--mono); font-size: .65rem; color: #b9c9d0; padding-top: 12px; }
+.field-story { display: grid; gap: 28px; align-items: center; }
+.field-photo { margin: 0; }
+.field-photo img { width: 100%; aspect-ratio: 6 / 5; object-fit: cover; object-position: center 58%; }
+.field-photo figcaption { color: var(--muted); font-family: var(--mono); font-size: .65rem; padding-top: 12px; }
+.field-copy h2, .company-index h2, .about-practice h2 { font-size: clamp(2.1rem, 4.5vw, 3.3rem); letter-spacing: -.045em; line-height: 1.08; margin-block: 16px 24px; }
+.field-copy p, .company-index p, .founder-intro p, .about-practice p { color: var(--muted); max-width: 53ch; }
+.company-index { display: grid; gap: 28px; border-block: 1px solid var(--line); }
+.company-index h2 { font-size: 2.4rem; }
+.editorial-links a { border-bottom: 1px solid var(--line); display: flex; justify-content: space-between; align-items: center; gap: 16px; padding-block: 18px; text-decoration: none; font-size: 1.05rem; font-weight: 650; }
+.editorial-links a:first-child { border-top: 1px solid var(--line); }
+.editorial-links a:hover { color: var(--accent); }
+.editorial-links small { display: block; font-size: .82rem; font-weight: 400; color: var(--muted); margin-top: 5px; }
+.contact-band { background: transparent; padding: 0; border: 0; border-radius: 0; gap: 16px; }
+.contact-band h2 { font-size: clamp(1.6rem, 3vw, 2.3rem); font-weight: 650; letter-spacing: -.025em; }
+.contact-band p { margin-bottom: 0; }
+.contact-band > .text-link { justify-self: start; }
+.founder-intro { display: grid; gap: 36px; align-items: center; }
+.founder-intro h1 { font-size: clamp(2.65rem, 5.5vw, 4.6rem); line-height: 1.03; letter-spacing: -.05em; margin: 18px 0 26px; }
+.founder-intro .intro-lead { font-size: 1.2rem; color: var(--ink); }
+.founder-intro > div { max-width: 600px; }
+.founder-portrait { width: 260px; max-width: 100%; margin: 0; }
+.founder-portrait picture { display: block; background: #d7ddce; }
+.founder-portrait img { width: 100%; height: auto; }
+.founder-portrait figcaption { border-bottom: 1px solid var(--line); font-weight: 650; padding-block: 14px; }
+.founder-portrait figcaption span { display: block; font: .68rem var(--mono); color: var(--muted); margin-top: 6px; }
+.about-practice { display: grid; gap: 10px; border-block: 1px solid var(--line); }
+.about-practice h3 { font-size: 1.35rem; margin-top: 30px; }
+.project-index { display: grid; gap: 24px; }
+.ventures-page .project-index { padding-bottom: 24px; }
+.download-catalog { padding-top: 24px; }
+.project-row { display: grid; gap: 12px; border-top: 1px solid var(--line); padding-block: 26px; }
+.project-row h3 { font-size: 1.6rem; letter-spacing: -.025em; margin: 10px 0; }
+.project-row p { color: var(--muted); margin-top: 0; }
+.project-status { color: var(--accent); text-transform: uppercase; }
+.project-note { font-size: .8rem; padding-top: 12px; margin-bottom: 0; }
+.project-row-quiet h3 { font-size: 1.25rem; }
+.project-row-quiet { font-size: .9rem; }
+.product-portals { gap: 26px; }
+.product-portal { border: 0; border-radius: 0; padding: 28px 0; border-top: 2px solid var(--ink); background: transparent; }
+.product-portal-vault { background: var(--ink); color: #fff; padding: 30px; }
+.product-portal-vault .card-kicker, .product-portal-vault p { color: #d2dde5; }
+.product-portal-vault h2 { font-size: clamp(2rem, 4vw, 2.6rem); letter-spacing: -.03em; }
+.product-portal-vault .button { background: var(--accent-light); color: var(--ink); border-color: var(--accent-light); }
+.product-portal-vault .button:hover { background: white; }
+.product-group-title { font-family: var(--mono); font-size: .8rem; letter-spacing: .04em; text-transform: uppercase; padding-block: 12px; border-bottom: 2px solid var(--ink); }
+.affiliate-disclosure { background: transparent; border: 0; border-left: 2px solid var(--accent); font-weight: 400; margin-block: 10px 20px; }
+.merch-card { border: 0; border-top: 1px solid var(--line); border-radius: 0; background: transparent; padding: 22px 0; }
+.merch-grid { gap: 30px; }
+.merch-card h3 { font-size: 1.35rem; margin-block: 10px; }
+.merch-order { border-radius: 0; border-top: 3px solid var(--accent); padding: clamp(20px, 4vw, 40px); }
+.contact-address { display: inline-block; font-size: clamp(1rem, 2.1vw, 1.4rem); font-weight: 600; }
+.contact-layout h2 { font-family: var(--mono); font-size: .8rem; letter-spacing: .04em; text-transform: uppercase; }
+.footer-main > strong { font-size: 1.4rem; letter-spacing: -.03em; font-weight: 650; }
+.site-footer { margin-top: 0; padding-block: 42px; }
+@media (min-width: 760px) {
+ .company-home .hero { padding-block: 56px 64px; }
+ .company-intro { grid-template-columns: 1.3fr 1fr; gap: 40px; align-items: end; }
+ .company-intro h1 { font-size: clamp(3.3rem, 5.7vw, 5rem); }
+ .field-story { grid-template-columns: minmax(0, .95fr) minmax(0, 1fr); gap: clamp(40px, 7vw, 100px); }
+ .field-photo { max-width: 480px; }
+ .field-photo img { aspect-ratio: 1; }
+ .company-index { grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 60px; }
+ .founder-intro { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 60px; }
+ .founder-portrait { width: 360px; justify-self: end; }
+ .about-practice { grid-template-columns: 1fr 1fr; gap: 60px; }
+ .project-row { grid-template-columns: .85fr 1.15fr; gap: 36px; }
+ .contact-band { grid-template-columns: 1fr auto; }
+ .vault-feature { grid-template-columns: 1fr; }
+}
+@media (min-width: 900px) {
+ .vault-feature { grid-template-columns: minmax(0, .8fr) minmax(0, 1.25fr); gap: 40px; }
+ .site-main > .vault-section { padding-block: 56px; }
+}
+@media (max-width: 600px) {
+ .product-evidence { max-width: 360px; width: 100%; margin-inline: auto; }
+ .product-screen { aspect-ratio: 4 / 5; }
+ .product-screen img { width: 100%; margin-left: 0; margin-top: -18.7%; }
+ .product-evidence figcaption { font-size: .6rem; }
+}
+@media (max-width: 430px) {
+ .header-inner { gap: 10px; }
+ .brand-wordmark { font-size: .9rem; }
+ .brand-wordmark span { font-size: .5rem; }
+ .site-branding { gap: 8px; }
+ .site-branding .custom-logo { max-height: 42px; }
+ .company-intro h1 { font-size: clamp(2.35rem, 10.3vw, 2.85rem); }
+ .company-home .hero-actions { align-items: stretch; }
+ .hero-actions .button { width: 100%; }
+ .founder-intro h1 { font-size: clamp(2.35rem, 10vw, 3rem); }
 }

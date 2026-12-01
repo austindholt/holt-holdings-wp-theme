@@ -27,17 +27,13 @@ function holt_holdings_vault_feature() {
 	?>
 	<article class="vault-feature">
 		<div class="vault-copy">
-			<span class="live-label"><span aria-hidden="true"></span> Live product · A Holt Holdings LLC project</span>
+			<span class="live-label"><span aria-hidden="true"></span> Flagship product · Live</span>
 			<h2>Low Volt Vault</h2>
-			<p class="vault-lead">Practical field resources for low-voltage technicians.</p>
-			<p>Technical guides, troubleshooting references, and system-specific knowledge for the work in front of you. Start with the Free resources or explore the full library with Pro.</p>
-			<div class="section-actions"><?php holt_holdings_button_link( holt_holdings_vault_url( '', 'feature' ), 'Explore Low Volt Vault', 'button vault-button' ); ?><?php holt_holdings_button_link( holt_holdings_vault_url( '/library', 'feature_library' ), 'Browse the library', 'text-link vault-link' ); ?></div>
+			<p class="vault-lead">Field knowledge.<br>Ready when you need it.</p>
+			<p>Technical guides and troubleshooting references for low-voltage technicians. Built by Holt Holdings LLC, with Free and Pro access.</p>
+			<div class="section-actions"><?php holt_holdings_button_link( holt_holdings_vault_url( '', 'feature' ), 'Visit Low Volt Vault', 'button vault-button' ); ?><?php holt_holdings_button_link( holt_holdings_vault_url( '/library', 'feature_library' ), 'Browse the library', 'text-link vault-link' ); ?></div>
 		</div>
-		<div class="vault-topics" aria-label="Low Volt Vault resource areas">
-			<span class="panel-label">Knowledge for the field</span>
-			<ul><li>Access control <span>Doors, readers & systems</span></li><li>Video surveillance <span>Planning & troubleshooting</span></li><li>Networking & cabling <span>Connections & infrastructure</span></li><li>Intercoms & field knowledge <span>Setup & practical references</span></li></ul>
-			<p>Searchable guides. Free & Pro access.</p>
-		</div>
+		<?php holt_holdings_product_screen(); ?>
 	</article>
 	<?php
 }
