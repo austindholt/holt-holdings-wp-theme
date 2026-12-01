@@ -16,6 +16,14 @@ for (const route of routes) {
     assert.equal(url.searchParams.get('utm_medium'), 'referral');
     assert(['', '/', '/library', '/pricing'].includes(url.pathname));
   }
+  for (const anchor of html.match(/<a\b[^>]*>/g) || []) {
+    if (!/href="https:\/\/lowvoltvault\.com(?:[/?"])/.test(anchor)) continue;
+    assert(!/\brel="[^"]*\bnoreferrer\b/.test(anchor), route + ': product origin referral is not suppressed');
+    if (anchor.includes('target="_blank"')) {
+      assert(anchor.includes('rel="noopener"'), route + ': opener isolation retained');
+      assert(anchor.includes('referrerpolicy="strict-origin"'), route + ': product referrer excludes source path/query');
+    }
+  }
 }
 const home = pages.get('/');
 assert(/class="hero-actions"><a class="button" href="https:\/\/lowvoltvault\.com\?/.test(home), 'Primary hero destination');

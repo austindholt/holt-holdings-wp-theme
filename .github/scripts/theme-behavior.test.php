@@ -42,6 +42,12 @@ require get_template_directory().'/functions.php';
 function check($value,$message) { if(!$value)throw new Exception($message); }
 function redirected($callback) { try{$callback();}catch(TestRedirect $r){return $r->url;}return ''; }
 
+check(holt_holdings_link_rel('https://lowvoltvault.com/library?utm_content=home_feature_library')==='noopener','Product referral keeps opener isolation without suppressing origin');
+foreach(array('http://lowvoltvault.com/', 'https://lowvoltvault.com.example.org/', 'https://example.org/') as $destination){check(holt_holdings_link_rel($destination)==='noopener noreferrer','Other destinations retain no-referrer protection');}
+check(holt_holdings_link_rel('https://www.amazon.com/')==='sponsored noopener noreferrer','Affiliate safeguards retained');
+check(holt_holdings_link_rel('/about/')==='','Relative links unchanged');
+check(holt_holdings_link_rel(home_url('/about/'))==='noopener noreferrer','Existing absolute-link handling unchanged');
+
 $route='ordinary-content-page';holt_holdings_template_styles();check(empty($state['dequeued']),'Editor styles retained on content pages');
 $route='about';holt_holdings_template_styles();check(count($state['dequeued'])===4,'Unused block styles removed only from managed templates');
 $missing=true;

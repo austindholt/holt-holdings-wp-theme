@@ -583,6 +583,12 @@ function holt_holdings_link_rel( $url ) {
 		return '';
 	}
 
+	// Keep the product's origin-level referral visible without exposing source paths.
+	// Other external destinations retain the existing no-referrer behavior.
+	if ( 'https' === wp_parse_url( $url, PHP_URL_SCHEME ) && 'lowvoltvault.com' === strtolower( (string) wp_parse_url( $url, PHP_URL_HOST ) ) ) {
+		return 'noopener';
+	}
+
 	return holt_holdings_is_affiliate_url( $url ) ? 'sponsored noopener noreferrer' : 'noopener noreferrer';
 }
 
@@ -659,6 +665,9 @@ function holt_holdings_button_link( $url, $label, $class = 'button' ) {
 
 	$rel    = holt_holdings_link_rel( $url );
 	$target = holt_holdings_is_external_url( $url ) ? sprintf( ' target="_blank" rel="%s"', esc_attr( $rel ) ) : '';
+	if ( 'noopener' === $rel ) {
+		$target .= ' referrerpolicy="strict-origin"';
+	}
 	$track  = '';
 
 	if ( holt_holdings_is_external_url( $url ) ) {
@@ -1009,7 +1018,7 @@ function holt_holdings_merchandise_config() {
 	);
 }
 
-/** Fixed campaign labels allow referral reporting at the destination, even for noreferrer links. */
+/** Fixed campaign labels distinguish product placements without visitor identifiers. */
 function holt_holdings_vault_url( $path = '', $placement = 'venture' ) {
 	$page = is_404() ? 'not-found' : ( is_front_page() ? 'home' : ( is_page() ? get_post_field( 'post_name', get_queried_object_id() ) : 'other' ) );
 	return 'https://lowvoltvault.com' . $path . '?' . http_build_query( array(

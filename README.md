@@ -489,3 +489,53 @@ For placement attribution, use the existing **UTM** panel, if available: source 
 References: [Vercel filtering](https://vercel.com/docs/analytics/filtering), [dashboard dimensions](https://vercel.com/docs/analytics/using-web-analytics). These document capabilities, not confirmation that Low Volt Vault currently has analytics enabled or a particular plan. Jetpack's existing tagged click events remain the available outbound measure.
 
 Retained next priorities: confirm destination reporting; obtain the problem, Austin's contribution, current status and factual result/lesson for Low Volt Vault, BitReady Index and Hands On Idaho; validate staging/restore and dedicated mini-PC SSH/WP-CLI before hosting changes. Free CDN, Memcached, hosting security and staged AI Agent compatibility review remain admin-only backlog items. No further founder/field images are needed now; an authentic BitReady prototype photo would add useful evidence.
+
+## Road-mode follow-up — 1.21.1
+
+Started from clean `improve/authentic-visual-121` at `61c70ee`, live theme 1.21.0 with an exact stylesheet match. Deployment and Weekly Link Audit were green. The old #34 incident is resolved; it was not re-investigated. The live design review again covered seven pages at 320/375/393/430/768/1440 px. The hero, flagship screenshot, field context, founder portrait and quieter secondary projects remain strong. No redesign, extra sections, photography, animations or unused story components were added.
+
+### One measured referral defect fixed on Holt Holdings
+
+Before this patch, real browser requests from the hero carried only `https://holtholdings.us/`, but the feature and Digital Products buttons carried no referrer because the shared helper added `noreferrer`. This made a destination **referrer-based** report incomplete even though UTM tags were present. It did not necessarily prevent campaign attribution in analytics that retained UTMs.
+
+HTTPS links to the exact `lowvoltvault.com` host now retain `noopener` and explicitly use `referrerpolicy="strict-origin"`. Other destinations keep their previous attributes. No source path/query, visitor identifier, new cookie or new script is added. Browser tests intercept both destination requests and telemetry; they verify origin-only referrers, placement tags, and no private query leakage with and without JavaScript. PHP tests cover lookalike hosts, HTTP links and retained affiliate safeguards. Rendered-page smoke checks protect the new attributes.
+
+### Referral reporting: implementation evidence supersedes the earlier Vercel-only plan
+
+Read-only inspection of the current public Low Volt Vault page and its client bundle found:
+
+- Vercel Web Analytics integration with a `beforeSend` callback that removes the URL query string and excludes account/admin/auth routes. Therefore, a plan upgrade alone would not recover placement UTMs stripped by the current client implementation. Existing referrer totals may still be available.
+- An optional Google Analytics consent panel, off until allowed. Public code sends page views with a query-free `page_location` and explicit sanitized `campaign_source`, `campaign_medium`, `campaign_name`, `campaign_content` and `campaign_term`. Holt Holdings' fixed placement labels fit the accepted character/length validation.
+- An existing `/api/attribution` call. Its server-side storage/reporting behavior was not inspected; its presence is not evidence of a usable reporting dashboard. Do not build a second collector before reviewing this existing mechanism.
+
+No consent choice, analytics configuration, account, database, deployment or destination infrastructure was changed. Public implementation proves a reporting path exists; it does **not** prove that historical events arrived in the correct GA4 property, that retained data exists, or that a dashboard can currently show a total. Those points need one read-only property check when access is available.
+
+**Lowest-complexity reporting check:** use the existing Low Volt Vault GA4 property, not a new tracker or Vercel purchase. Open Explore → Free form. Import dimensions **Session manual source**, **Session manual medium**, **Session manual campaign name**, **Session manual ad content** and **Hostname**. Use **Sessions** and **Total users** as separate metrics. Filter source `holtholdings.us`, medium `referral`, campaign `company_site`, hostname `lowvoltvault.com`; use **Session manual ad content** as rows. Choose a date range with known organic traffic after tagging was introduced. Inspect values such as `home_hero`, `home_feature`, `home_product_image` and `digital-products_product`. These are recorded consenting sessions/users, not all visitors or an exact count of people; a session can include multiple clicks and user totals across rows need not be additive.
+
+If content is `(not set)`, first verify the existing campaign fields are reaching GA4 and mapped into session acquisition dimensions. Check consent timing: a visitor who moves away from the tagged landing URL before allowing analytics may lose its query-based campaign values unless the existing attribution implementation restores them. No change to that behavior is authorized here. Missing historical events cannot be backfilled from present-day tags. Google's [manual campaign dimensions](https://support.google.com/analytics/answer/11242870) and [campaign field reference](https://developers.google.com/analytics/devguides/collection/ga4/reference/config) describe the intended mapping; receipt in this property remains unverified.
+
+For a simpler aggregate cross-check, use Vercel Analytics → Production → hostname `lowvoltvault.com` → Referrers `holtholdings.us`. Compare a common date window, but expect consent, blocking, session definitions and the old button suppression to make totals differ from GA4 or Jetpack. Jetpack remains an outbound-click measure, not proof of arrival. Vercel's [filtering guide](https://vercel.com/docs/analytics/filtering) explains the referrer view.
+
+**First-party fallback, recommendation only:** review the existing attribution endpoint/reporting first. If no existing source can report placements, a future destination-owned aggregate landing counter could retain only date bucket plus allowlisted campaign/placement, with consent/privacy behavior explicitly defined, short retention, bot/rate filtering and no stored IP, full URL, cookie identifier, account linkage or fingerprint. It could measure recorded arrivals by placement, not unique people without a separate identity mechanism. A Holt-only redirect/click counter cannot prove arrival and would duplicate Jetpack. No such counter was implemented.
+
+### Story placements and exact owner questions
+
+Use short visible editorial summaries in the existing layouts rather than hidden accordions, new thin pages or another homepage section. Do not publish filler while facts are missing.
+
+| Subject | Best placement and treatment | Four facts needed later |
+| --- | --- | --- |
+| Low Volt Vault | About's existing field-to-product section, about 80–120 words; homepage remains a concise feature linking to the real product | **PROBLEM:** What recurring field problem prompted it? **WHAT I DID:** What did you personally build/do? **CURRENT STATUS:** What exists today? **RESULT / LESSON:** What factual milestone or lesson can be stated? |
+| BitReady Index | Expand its existing Ventures row to 60–90 words once facts/photo are ready; one landscape 4:3 real prototype photo, if available | **PROBLEM:** What drill-bit handling problem prompted it? **WHAT I DID:** What did you personally design/build/test? **CURRENT STATUS:** What physically exists today? **RESULT / LESSON:** What verified result or lesson can be stated? |
+| Hands On Idaho | Existing secondary Ventures row, 50–70 words focused on operating experience, without a services pitch | **PROBLEM:** What customer/business problem prompted it? **WHAT I DID:** What did you personally do? **CURRENT STATUS:** What is its actual operating status? **RESULT / LESSON:** What concrete business lesson or result can be stated? |
+
+### BitReady and imagery recommendation
+
+The linked public BitReady site describes a drill-bit storage concept combining organization, lubrication and cleaning. The Holt Holdings row now says that directly instead of the generic "tool project" wording, with **In development** retained. No patent, commercialization, manufacturing, sales or licensing-success claims were added. The public destination still shows a concept-image placeholder and `Contact: [add preferred email here]`; its form delivery was not tested or modified. Keep it secondary until those destination details and a real prototype image are ready. Source: [BitReady Index](https://bitreadyindex.com/), public inspection December 1.
+
+Existing assets #30/#31/#32/#34 remain sufficient and unchanged; #33 stays unused. More founder/field pictures would add repetition. The one useful next image is a real BitReady prototype, landscape 4:3, at least 1200 px wide, with an accurate stage/date caption and no sensitive background details. Earlier asset wishlists above are historical and superseded by the supplied WordPress media.
+
+### Preserved work and next owner-assisted actions
+
+No CSS-layout or JS changes, new requests, global WordPress asset removals, form/delivery changes, new plugin dependencies or speculative cleanup. Merchandise #29 remains verified COMPLETE. Payhip automation remains inconclusive if blocked with 403; legitimate links stay intact. The established deployment/verifier and strict weekly configuration checks remain in place.
+
+Retain: SiteGround staging/restore validation, Free CDN review, Memcached/Speed Optimizer connection, hosting-security review, staged AI Agent compatibility review and dedicated mini-PC SSH/WP-CLI setup. None blocks this theme patch. Highest-value next actions are (1) the read-only GA4 reporting check above, (2) the four story facts for each project plus a real BitReady photo, and (3) staging/restore validation before hosting/plugin changes. No purchases, DNS/email changes, Wireman access or Low Volt Vault infrastructure modifications were performed.

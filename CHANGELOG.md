@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.21.1 — Consistent product referrals
+
+- Allows only an origin-level referrer on HTTPS Low Volt Vault buttons while retaining `noopener`, placement tags and other destinations' existing privacy attributes. Previously the shared helper suppressed referrers on feature/product buttons but not the hero or footer, undercounting some destination referral visits.
+- Adds regression coverage for exact-host matching, opener isolation and rendered referral attributes. No new analytics scripts, cookies or destination changes.
+- Replaces the generic BitReady summary with its publicly documented drill-bit storage/lubrication/cleaning concept; keeps it secondary and in development, without commercialization or patent claims.
+- Documents observed destination analytics behavior, an existing-GA4 reporting path, factual-story placements and the retained hosting backlog. Preserves design, media and verified merchandise handling.
+
 ## 1.21.0 — Authentic media and editorial design
 
 - Reworks the homepage into a split company introduction, full-width flagship feature with real UI, field-photo story and restrained project/resource index.
