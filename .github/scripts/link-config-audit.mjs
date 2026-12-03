@@ -10,13 +10,7 @@ export function auditConfiguration(read = fs.readFileSync, exists = fs.existsSyn
   const merch = read('page-merch.php', 'utf8');
   const pages = ['page-businesses-projects.php', 'page-digital-products.php', 'page-tools-resources.php', 'page-merch.php', 'page-about.php', 'page-contact.php', 'page-links.php'];
   const failures = [];
-  const directory = read('template-parts/links-hub.php', 'utf8');
   const hub = read('page-links.php', 'utf8');
-  const expectedAmazon = JSON.parse(read('.github/scripts/amazon-links.expected.json', 'utf8'));
-  for (const [id, code] of Object.entries(expectedAmazon)) {
-    const row = directory.split('\n').find(line => line.includes("'" + id + "' =>"));
-    if (!row?.includes("'https://amzn.to/" + code + "'")) failures.push(`Amazon destination changed or missing: ${id}.`);
-  }
   if (!source.includes("'links'") || !hub.includes('holt_holdings_affiliate_rows') || !hub.includes('holt_holdings_amazon_directory')) failures.push('Links hub route or directory rendering is missing.');
   if (!hub.includes('As an Amazon Associate I earn from qualifying purchases.') || !hub.includes('Some links are affiliate links.')) failures.push('Links hub affiliate disclosure is missing.');
   if (source.includes('https://amzn.to/4u1aeBb')) failures.push('Superseded Prime URL remains in theme source.');
@@ -51,5 +45,12 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   for (const failure of failures) console.error(`FAIL: ${failure}`);
   console.log(`Configured Payhip URLs: ${uniquePayhip.length}`);
   console.log(`Configuration audit: ${failures.length} failure(s). Live HTTP checks run separately in Weekly Site Audit.`);
+  if (process.env.GITHUB_STEP_SUMMARY) fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, `## Configured link audit
+
+${failures.length ? 'FAILED' : 'PASSED'}: ${failures.length} configuration failures; ${uniquePayhip.length} configured Payhip destinations.
+
+This is an offline configuration check. External availability and inconclusive anti-bot responses are reported separately by Weekly Site Audit.
+${failures.map(f => '- '+f).join('\n')}
+`);
   if (failures.length) process.exitCode = 1;
 }

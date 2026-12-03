@@ -29,7 +29,8 @@ jobs:
             exit 1
           fi
 
-          node --test .github/scripts/link-config-audit.test.mjs
+          php .github/scripts/link-directory.test.php
+          node --test .github/scripts/link-config-audit.test.mjs .github/scripts/analytics.test.mjs .github/scripts/audit-report.test.mjs
           node .github/scripts/link-config-audit.mjs
 
       - name: Lint WordPress PHP

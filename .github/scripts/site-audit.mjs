@@ -1,5 +1,6 @@
-import { readFile } from "node:fs/promises";
+import { readFile, appendFile } from "node:fs/promises";
 import { pathToFileURL } from "node:url";
+import { classifyDestination, auditSummary } from './audit-report.mjs';
 
 const SITE_URL = "https://holtholdings.us";
 const CONTACT_EMAIL = "holtholdingsllc@outlook.com";
@@ -7,6 +8,7 @@ const routes = ["/", "/businesses-projects/", "/digital-products/", "/tools-reso
 const failures = [];
 const warnings = [];
 const passes = [];
+const destinations = [];
 const pass = (message) => passes.push(message);
 const fail = (message) => failures.push(message);
 const warn = (message) => warnings.push(message);
@@ -33,13 +35,6 @@ function anchorLabel(html, tag) {
   const start = html.indexOf(tag);
   const end = html.indexOf("</a>", start);
   return end > start ? html.slice(start + tag.length, end).replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim() : "unlabeled link";
-}
-
-// A business.amazon.com root is an intended destination, not retail-home fallback.
-export function isGenericAmazonFallback(source, destination) {
-  if (!destination) return false;
-  const final = new URL(destination);
-  return new URL(source).hostname === 'amzn.to' && ['amazon.com', 'www.amazon.com'].includes(final.hostname) && final.pathname === '/';
 }
 
 async function main() {
@@ -145,22 +140,18 @@ async function main() {
   }
   for (const [url, label] of unique) {
     const result = await checkUrl(url);
-    if (result.ok) {
-      if (isGenericAmazonFallback(url, result.final)) warn(`Amazon link resolves to a generic homepage; intended offer/attribution unconfirmed: ${url} -> ${result.final}. Exact supplied URL preserved.`);
-      continue;
-    }
-    const host = new URL(url).hostname.replace(/^www\./, "");
-    const protectedHost = ["payhip.com", "facebook.com", "instagram.com", "tiktok.com", "youtube.com", "amazon.com", "amzn.to", "linktr.ee"].some((allowed) => host === allowed || host.endsWith(`.${allowed}`));
-    if (protectedHost && [401, 403, 405, 429, "timeout/error"].includes(result.status)) {
-      warn(`Automated check inconclusive: ${url} (${result.status}); final=${result.final || "unavailable"}. Affiliate URL preserved.`);
-    } else if ([404, 410].includes(result.status) || new URL(url).origin === SITE_URL) fail(`Broken link from ${label}: ${url} (${result.status}).`);
-    else warn(`External link from ${label} could not be confirmed: ${url} (${result.status}).`);
+    const classification = classifyDestination(url, result, SITE_URL);
+    destinations.push({url,...result,...classification});
+    const detail = `[${classification.reason}] ${url} (${result.status}); final=${result.final || 'unavailable'}; source=${label}${result.error ? '; '+result.error : ''}`;
+    if (classification.level === 'inconclusive') warn(detail);
+    else if (classification.level === 'failed') fail(detail);
   }
 
   for (const message of passes) console.log(`PASS: ${message}`);
   for (const message of warnings) console.log(`WARN: ${message}`);
   for (const message of failures) console.log(`FAIL: ${message}`);
   console.log(`SUMMARY: ${passes.length} PASS, ${warnings.length} WARN, ${failures.length} FAIL`);
+  if (process.env.GITHUB_STEP_SUMMARY) await appendFile(process.env.GITHUB_STEP_SUMMARY, auditSummary({passes, failures, warnings, destinations}));
   if (failures.length) process.exit(1);
 }
 

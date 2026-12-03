@@ -77,17 +77,24 @@ for (const [id, code] of Object.entries(expectedAmazon)) {
   assert(anchor?.includes(`href="https://amzn.to/${code}"`), id + ': exact affiliate destination');
   assert(anchor.includes('rel="sponsored noopener noreferrer"') && anchor.includes('target="_blank"'), id + ': safe external convention');
 }
-assert.equal((hub.match(/class="hub-link"/g)||[]).length, 14, 'Thirteen supplied links plus existing storefront');
+assert((hub.match(/class="hub-link"/g)||[]).length >= Object.keys(expectedAmazon).length + 1, 'Approved links plus existing storefront retained');
 assert(hub.indexOf('As an Amazon Associate I earn from qualifying purchases.') < hub.indexOf('class="hub-link"'), 'Disclosure precedes affiliate links');
 assert(hub.includes('Some links are affiliate links.') && hub.includes('paid link'));
 assert(pages.get('/tools-resources/').includes('/links/'), 'Curated resources link to the hub');
 console.log('PASS: links hub exact affiliate URLs, disclosures, placements and integration.');
 
 const serviceLinks = [...hub.matchAll(/href="#(service-[^"]+)"/g)];
-assert.equal(serviceLinks.length, 4, 'Each current service group has a direct category shortcut');
+const serviceTargets = [...hub.matchAll(/id="(service-[^"]+)"/g)].map(m=>m[1]);
+assert.deepEqual(serviceLinks.map(m=>m[1]).sort(), serviceTargets.sort(), 'Every rendered service category has exactly one matching shortcut');
 for (const [,id] of serviceLinks) assert(hub.includes(`id="${id}"`), 'Service shortcut resolves');
 const affiliateAnchors = hub.match(/<a[^>]+class="hub-link"[^>]*>/g) || [];
 const destinations = affiliateAnchors.map(tag => tag.match(/href="([^"]+)"/)[1]);
 assert.equal(new Set(destinations).size, destinations.length, 'No duplicate affiliate rows');
 const storefront = affiliateAnchors.find(tag => tag.includes('links_storefront'))?.match(/href="([^"]+)"/)[1];
 assert(pages.get('/tools-resources/').includes(`href="${storefront}"`), 'Storefront stays consistent across hub and Resources');
+
+assert(pages.get('/tools-resources/').includes('data-link-placement="resources_links_hub"'), 'Resources transition has a stable event placement');
+const placements = affiliateAnchors.map(tag=>tag.match(/data-link-placement="([^"]+)"/)?.[1]);
+assert(placements.every(id=>/^links_[a-z0-9-]+$/.test(id)), 'All affiliate rows have static placements');
+assert.equal(new Set(placements).size, placements.length, 'Rendered placements are unique');
+assert(affiliateAnchors.every(tag=>/data-link-group="[a-z0-9-]+"/.test(tag)), 'Every affiliate row belongs to a category');

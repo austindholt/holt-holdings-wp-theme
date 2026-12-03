@@ -105,7 +105,7 @@ $state=array('theme_mods'=>array('amazon_storefront_url'=>'https://www.amazon.co
 $config=holt_holdings_home_config();
 check(count($config['resources'])===1,'Curated resources no longer carry unused service duplicates');
 check($config['resources'][0]['url']===holt_holdings_amazon_url('storefront'),'Resources and hub share storefront override');
-check(holt_holdings_amazon_url('prime')==='https://amzn.to/4u1geBb','Legacy saved Prime setting cannot replace supplied URL');
+check(holt_holdings_amazon_url('prime')==='https://amzn.to/'.json_decode(file_get_contents(__DIR__.'/amazon-links.expected.json'),true)['prime'],'Legacy saved Prime setting cannot replace supplied URL');
 check(isset($state['theme_mods']['amazon_prime_url']),'Saved legacy setting remains intact');
 class TestCustomizer { public $controls=array(); function add_section(...$args) {} function add_setting(...$args) {} function add_control($id,$options) { $this->controls[$id]=$options; } }
 $customizer=new TestCustomizer();holt_holdings_customize_register($customizer);

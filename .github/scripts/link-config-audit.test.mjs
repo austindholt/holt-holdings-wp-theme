@@ -33,16 +33,7 @@ test('missing template is not accepted', () => {
   assert.ok(auditConfiguration(fs.readFileSync, path => path !== 'page-contact.php' && fs.existsSync(path)).failures.some(s => s.includes('templates are missing')));
 });
 
-test('links hub preserves supplied Amazon URLs and conspicuous disclosure', () => {
-  assert.ok(auditWith('template-parts/links-hub.php', s => s.replace('https://amzn.to/4u1geBb', 'https://amzn.to/4u1aeBb')).failures.some(s => s.includes('Amazon destination')));
+test('links hub preserves conspicuous disclosure and directory rendering', () => {
   assert.ok(auditWith('page-links.php', s => s.replace('As an Amazon Associate I earn from qualifying purchases.', '')).failures.some(s => s.includes('disclosure')));
   assert.ok(auditWith('page-links.php', s => s.replaceAll('holt_holdings_affiliate_rows', 'removed_rows')).failures.some(s => s.includes('directory rendering')));
-});
-
-test('Amazon diagnostics distinguish generic retail fallback from intended business destination', async () => {
-  const {isGenericAmazonFallback} = await import('./site-audit.mjs');
-  assert.equal(isGenericAmazonFallback('https://amzn.to/4u1geBb', 'https://www.amazon.com/'), true);
-  assert.equal(isGenericAmazonFallback('https://amzn.to/4wY2e6H', 'https://business.amazon.com/?tag=austindholt-20'), false);
-  assert.equal(isGenericAmazonFallback('https://amzn.to/49wATxR', 'https://www.amazon.com/gp/wedding/homepage'), false);
-  assert.equal(isGenericAmazonFallback('https://amzn.to/4u1geBb', undefined), false);
 });

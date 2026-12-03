@@ -2,15 +2,18 @@
 
 A custom lightweight WordPress theme for `holtholdings.us`, built as Austin Holt's multi-page portfolio for businesses, public projects, digital products, field guides, affiliate resources, merchandise, and Holt Holdings LLC updates.
 
+For current link editing and reporting, see [Link maintenance and reporting](docs/link-maintenance.md). Release history and the retained owner/admin backlog follow below.
+
 ## Public site architecture
 
-Version `1.16.0` uses a concise homepage plus six dedicated pages:
+The current theme uses a concise homepage plus seven dedicated pages:
 
 - `/businesses-projects/` — operating businesses, public projects, and clearly labeled works in progress
 - `/digital-products/` — Low Volt Vault, Payhip, and the categorized guide catalog
 - `/tools-resources/` — tools, technology, business resources, and affiliate disclosure
 - `/merch/` — merchandise catalog and secure request form
-- `/about/` — Austin Holt, the Holt Holdings ecosystem, and public social links
+- `/links/` — branded creator links, Amazon directory and featured Low Volt Vault
+- `/about/` — Austin Holt, field experience and public social links
 - `/contact/` — general inquiries, collaborations, product support, and merchandise routing
 
 The theme creates a missing managed page by slug but never overwrites an existing page. Templates keep content sourced from the existing configuration arrays in `functions.php`, and the homepage intentionally previews rather than duplicates the full catalogs.
@@ -632,3 +635,14 @@ No new assets, JS, tracker, cookies, font or library. Shared CSS grows by roughl
 - Supply a real BitReady prototype/product photo if available (landscape 4:3, roughly 1200 px wide, accurate stage caption). Keep project In development and its concept-overview CTA soft.
 - Validate SiteGround staging/restore; review Free CDN, Memcached, hosting security and AI Agent update compatibility.
 - Dedicated mini-PC SSH/WP-CLI is still unconfigured. No login/hosting/DNS/email/billing/Wireman/LVV infrastructure work was attempted.
+
+
+## Link integrity and reporting readiness — 1.23.2
+
+Baseline: clean `0951180`, live 1.23.1; deployment and Weekly Link Audit successful. This patch preserves page composition, exact destinations, disclosures, forms and media. The optional analytics listener now removes destination queries/fragments from its event payload only, validates placement labels, and limits source paths to public theme routes. Actual clickable URLs, LVV campaign tags, affiliate tracking and existing consent/privacy signals remain unchanged. One `internal_click` placement, `resources_links_hub`, measures the existing Resources → Links transition when the existing optional analytics is available.
+
+A PHP directory contract validates parsed data and literal duplicate keys (which PHP would otherwise overwrite), with negative regression cases. The existing single Amazon fixture remains authoritative; the brittle line-format assertion is removed. Rendered checks validate category/placement integrity without freezing the number of future categories. Deployment and Weekly Link Audit run these checks before publication. Live-audit output and its GitHub summary distinguish anti-bot blocks, generic retail-homepage redirects, network uncertainty and genuine HTTP failures. Ordinary 4xx/5xx responses, including 404/410 on affiliate hosts, fail; expected anti-bot responses remain inconclusive. No additional network retries or probes were introduced.
+
+The short [maintenance/reporting guide](docs/link-maintenance.md) is the current operational handoff. No traffic totals or successful GA4 receipt are claimed. Existing owner/admin backlog above remains unchanged, including the five Amazon destination checks, story facts, BitReady imagery, SiteGround controls and unconfigured SSH/WP-CLI. Merchandise request #29 remains verified; no real form submission is needed for this release.
+
+Local verification: PHP lint and behavior tests, directory negative cases, 19 Node regressions, eight-route rendered smoke checks, 48 route/width checks, hub keyboard/no-JS/native-anchor checks and mocked form recovery passed. Browser click tests intercepted all destinations and analytics, verifying the internal transition and sanitized event context. Navigation JS grows by about 442 gzip bytes; no CSS layout, image, font or request dependency was added. This is a privacy/reliability release, not a claimed speed improvement.

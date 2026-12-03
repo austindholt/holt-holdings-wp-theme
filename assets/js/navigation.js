@@ -44,19 +44,35 @@
   });
 
   document.addEventListener("click", function (event) {
-    var link = event.target.closest('a[data-track="outbound-link"], a[href^="https://lowvoltvault.com"]');
+    var link = event.target.closest('a[data-track="outbound-link"], a[data-track="internal-link"], a[href^="https://lowvoltvault.com"]');
 
     if (!link || typeof window.gtag !== "function" || navigator.doNotTrack === "1" || navigator.globalPrivacyControl === true) {
       return;
     }
 
-    window.gtag("event", "outbound_click", {
+    var destination;
+    try {
+      destination = new URL(link.getAttribute("data-link-url") || link.href, window.location.href);
+    } catch (_) { return; }
+    if (!/^https?:$/.test(destination.protocol) || destination.username || destination.password) return;
+
+    // Analytics receives public paths and fixed labels, never destination queries/fragments.
+    // The actual href (including all affiliate and campaign parameters) stays untouched.
+    var placement = link.getAttribute("data-link-placement") || destination.searchParams.get("utm_content") || "other";
+    if (!/^[a-z0-9][a-z0-9_-]{0,79}$/.test(placement)) placement = "other";
+    var publicPaths = ["/", "/about/", "/businesses-projects/", "/digital-products/", "/tools-resources/", "/links/", "/contact/", "/merch/"];
+    var sourcePath = publicPaths.includes(window.location.pathname) ? window.location.pathname : "/other/";
+    var referrerOrigin = "";
+    try { if (document.referrer) referrerOrigin = new URL(document.referrer).origin; } catch (_) { /* No valid referrer. */ }
+    window.gtag("event", link.getAttribute("data-track") === "internal-link" ? "internal_click" : "outbound_click", {
       link_category: link.getAttribute("data-link-category") || "external",
       link_label: link.getAttribute("data-link-label") || link.textContent.trim(),
-      link_url: link.getAttribute("data-link-url") || link.href,
+      link_url: destination.origin + destination.pathname,
       link_group: link.getAttribute("data-link-group") || "other",
-      link_placement: link.getAttribute("data-link-placement") || new URL(link.href).searchParams.get("utm_content") || "other",
-      source_path: window.location.pathname
+      link_placement: placement,
+      source_path: sourcePath,
+      page_location: window.location.origin + sourcePath,
+      page_referrer: referrerOrigin
     });
   });
 })();

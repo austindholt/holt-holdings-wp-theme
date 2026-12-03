@@ -20,7 +20,9 @@ jobs:
           node-version: "24"
 
       - name: Run live-site audit
-        run: node .github/scripts/site-audit.mjs
+        run: |
+          node --test .github/scripts/audit-report.test.mjs
+          node .github/scripts/site-audit.mjs
 
       - name: Responsive smoke audit
         run: |
