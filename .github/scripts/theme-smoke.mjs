@@ -82,3 +82,12 @@ assert(hub.indexOf('As an Amazon Associate I earn from qualifying purchases.') <
 assert(hub.includes('Some links are affiliate links.') && hub.includes('paid link'));
 assert(pages.get('/tools-resources/').includes('/links/'), 'Curated resources link to the hub');
 console.log('PASS: links hub exact affiliate URLs, disclosures, placements and integration.');
+
+const serviceLinks = [...hub.matchAll(/href="#(service-[^"]+)"/g)];
+assert.equal(serviceLinks.length, 4, 'Each current service group has a direct category shortcut');
+for (const [,id] of serviceLinks) assert(hub.includes(`id="${id}"`), 'Service shortcut resolves');
+const affiliateAnchors = hub.match(/<a[^>]+class="hub-link"[^>]*>/g) || [];
+const destinations = affiliateAnchors.map(tag => tag.match(/href="([^"]+)"/)[1]);
+assert.equal(new Set(destinations).size, destinations.length, 'No duplicate affiliate rows');
+const storefront = affiliateAnchors.find(tag => tag.includes('links_storefront'))?.match(/href="([^"]+)"/)[1];
+assert(pages.get('/tools-resources/').includes(`href="${storefront}"`), 'Storefront stays consistent across hub and Resources');

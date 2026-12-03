@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.23.1 — Links navigation and maintenance
+
+- Adds native category shortcuts within Amazon services; targets clear the sticky header and work without JavaScript.
+- Uses one storefront default across the hub, Resources and its working Customizer control. Removes three obsolete service controls without deleting saved settings.
+- Removes unused duplicate service configuration and Resources' positional array slicing. Filters empty hub groups before rendering navigation or sections.
+- Extends regression coverage for unique placement/destination IDs, retained storefront overrides, exact affiliate URLs and category anchors. No tracking, form, imagery or infrastructure changes.
+
 ## 1.23.0 — Branded links hub
 
 - Adds `/links/` with Low Volt Vault first, a categorized Amazon directory, visible affiliate disclosures, and native keyboard-friendly link rows.

@@ -17,7 +17,7 @@ function get_post_field(...$args) { global $route; return $route; } function get
 function nocache_headers() { global $cache_calls; $cache_calls++; }
 function wp_safe_redirect($url,...$args) { throw new TestRedirect($url); }
 function wp_parse_url($url,$part=-1) { return parse_url($url,$part); }
-function get_theme_mod($key,$default='') { return $default; }
+function get_theme_mod($key,$default='') { global $state; return $state['theme_mods'][$key] ?? $default; }
 function wp_unslash($value) { return $value; }
 function sanitize_text_field($s) { return trim(strip_tags($s)); }
 function sanitize_textarea_field($s) { return trim(strip_tags($s)); }
@@ -93,3 +93,22 @@ holt_holdings_ensure_site_pages();check(count($state['posts'])===1,'Page bootstr
 $state=array('existing_pages'=>array_fill_keys(array_keys(holt_holdings_site_pages()),(object)array('post_status'=>'draft')));
 holt_holdings_ensure_site_pages();check(empty($state['posts']),'Existing pages, including draft links page, never overwritten');
 echo "PASS: new links route bootstrap preserves existing pages and content.\n";
+
+// Central directory integrity and the retained storefront override.
+$state=array();$ids=array();$urls=array();
+foreach(holt_holdings_amazon_directory() as $group) foreach($group['items'] as $id=>$item) {
+ check(!in_array($id,$ids,true),'Placement keys unique across groups');$ids[]=$id;
+ check(!in_array($item['url'],$urls,true),'No duplicate affiliate destination');$urls[]=$item['url'];
+}
+check(count($ids)===14,'Current directory contains thirteen supplied links plus storefront');
+$state=array('theme_mods'=>array('amazon_storefront_url'=>'https://www.amazon.com/shop/austindholt?ref=existing_setting','amazon_prime_url'=>'https://example.invalid/legacy'));
+$config=holt_holdings_home_config();
+check(count($config['resources'])===1,'Curated resources no longer carry unused service duplicates');
+check($config['resources'][0]['url']===holt_holdings_amazon_url('storefront'),'Resources and hub share storefront override');
+check(holt_holdings_amazon_url('prime')==='https://amzn.to/4u1geBb','Legacy saved Prime setting cannot replace supplied URL');
+check(isset($state['theme_mods']['amazon_prime_url']),'Saved legacy setting remains intact');
+class TestCustomizer { public $controls=array(); function add_section(...$args) {} function add_setting(...$args) {} function add_control($id,$options) { $this->controls[$id]=$options; } }
+$customizer=new TestCustomizer();holt_holdings_customize_register($customizer);
+foreach(array('amazon_prime_url','audible_url','amazon_business_url') as $id) check(!isset($customizer->controls[$id]),'No misleading inactive service control');
+check(isset($customizer->controls['amazon_storefront_url']),'Working storefront control retained');
+echo "PASS: centralized directory, unique placements/destinations, storefront override and legacy-setting preservation.\n";

@@ -607,3 +607,28 @@ No added images/fonts/frameworks. Compact HTML lists and shared CSS are the only
 
 
 Production verification: 1.23.0 hub release `f41155e` deployed on its first attempt; eight pages × six widths (48) passed without runtime/console errors, overflow or broken imagery. The hub-specific keyboard/no-JS/referrer/exact-link tests passed. WordPress created page #35 through the existing safe bootstrap; `/links/` is in the sitemap and HTTPS redirects/canonical metadata work. Measured hub CLS was zero; other image pages remained below 0.001. Live CSS encoded payload was about 8.4 KB, with no new page imagery/fonts/frameworks. The subsequent audit-only correction excludes the legitimate `business.amazon.com/` landing page from generic retail-homepage warnings and has its own regression test. All five retail-homepage warnings remain; supplied URLs were not changed.
+
+
+## December 3 refinement — 1.23.1
+
+Baseline: clean `bd50269`, live 1.23.0, successful deployment/link audit. Production visual review found the strong homepage/About/Ventures/form compositions still consistent; no redesign warranted. The hub's long service list now has native shortcuts for its four populated groups. Links have 44 px minimum tap height; scroll targets clear the sticky header. Empty shop/service groups no longer leave a heading or dead category link behind. No destination, placement key or disclosure text changed.
+
+**Maintenance correction:** legacy Prime/Audible/Business Customizer controls were misleading because approved directory URLs already took precedence. Those three controls are no longer registered; saved theme settings are untouched. The working storefront control remains and uses the single `HOLT_HOLDINGS_AMAZON_STOREFRONT` default. Resources and the hub both read that same configured storefront. Unused duplicate service entries were removed from home configuration; Resources now renders its actual curated array instead of silently taking only its first element. Regression tests cover the live control, retained stored values, unique placements/destinations and consistent storefront output.
+
+No new assets, JS, tracker, cookies, font or library. Shared CSS grows by roughly 80 compressed bytes. This is navigation/maintenance work, not a claimed speed improvement. Existing imagery, forms, mail routing, no-store policy, HTTPS/SEO, reduced-motion rules and primary navigation remain intact. No ordinary WordPress content assets were removed.
+
+### Reporting check to run later
+
+1. Open the **existing LVV GA4 property**, Explore → Free form. Use Sessions and Total users; filter Session manual source `holtholdings.us`, medium `referral`, campaign name `company_site`, and hostname `lowvoltvault.com`. Rows: Session manual ad content (placement). Use a date range with known consenting visits. Check `links_featured` alongside `home_hero` and other existing placements. `(not set)` requires checking campaign receipt/consent timing; it is not proof of zero traffic. No property access or actual reporting receipt verified here.
+2. For Holt Holdings hub outbound reporting, first confirm whether its optional GA4 is configured. The existing `outbound_click` event sends `link_placement` and `link_group`. If GA4 does not already expose these in reports, register event-scoped custom dimensions for those exact parameters in the existing property; this is a future admin action, not performed in this pass. Do not assume historical custom-parameter data will be available in these reports. See [Google’s custom event-parameter reporting guidance](https://developers.google.com/analytics/devguides/collection/ga4/event-parameters). Jetpack's destination totals can still show outbound clicks, but cannot establish destination arrivals or distinguish identical destinations on different pages by itself.
+3. Keep outbound clicks separate from LVV arrivals. Do not infer all visitors from consent-dependent measurements or treat Vercel's query-stripped data as placement reporting. No tracker, consent or LVV infrastructure change is required for the read-only check.
+
+### Current owner/admin backlog (retained)
+
+- Manually verify Prime `4u1geBb`, Prime Access `3vcDfig`, Prime Video `4i6vORm`, video add-ons `4B1NNOi`, Baby Registry `4u95Wle`; all exact URLs remain published. Automated retail-homepage redirects and Payhip 403 responses remain inconclusive, not evidence for replacing links.
+- Supply remaining exact Amazon category URLs; no missing URLs were invented.
+- Confirm existing GA4 reporting as above.
+- Stories: for each LVV, BitReady and Hands On Idaho, provide **problem / what I personally did / current status / factual result or lesson**. Retain About's field-to-product area for LVV and existing secondary Ventures rows for BitReady/Hands On Idaho. Existing layout components suffice; no empty UI or speculative copy added.
+- Supply a real BitReady prototype/product photo if available (landscape 4:3, roughly 1200 px wide, accurate stage caption). Keep project In development and its concept-overview CTA soft.
+- Validate SiteGround staging/restore; review Free CDN, Memcached, hosting security and AI Agent update compatibility.
+- Dedicated mini-PC SSH/WP-CLI is still unconfigured. No login/hosting/DNS/email/billing/Wireman/LVV infrastructure work was attempted.

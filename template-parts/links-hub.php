@@ -2,6 +2,8 @@
 /** Branded link directory. Stable keys are analytics placements, never visitor IDs. */
 if ( ! defined( 'ABSPATH' ) ) { exit; }
 
+const HOLT_HOLDINGS_AMAZON_STOREFRONT = 'https://www.amazon.com/shop/austindholt';
+
 /** Exact owner-supplied destinations. Do not expand, shorten or append tracking. */
 function holt_holdings_amazon_directory() {
 	return array(
@@ -26,13 +28,13 @@ function holt_holdings_amazon_directory() {
 			'wedding-registry' => array( 'label' => 'Wedding Registry', 'description' => 'Create or explore a wedding registry on Amazon.', 'url' => 'https://amzn.to/49wATxR' ),
 		) ),
 		'shop' => array( 'title' => 'Shop & recommendations', 'items' => array(
-			'storefront' => array( 'label' => "Austin's Amazon storefront", 'description' => 'Tools, tech and project gear in one place.', 'url' => holt_holdings_link_setting( 'amazon_storefront_url', 'https://www.amazon.com/shop/austindholt' ) ),
+			'storefront' => array( 'label' => "Austin's Amazon storefront", 'description' => 'Tools, tech and project gear in one place.', 'url' => holt_holdings_link_setting( 'amazon_storefront_url', HOLT_HOLDINGS_AMAZON_STOREFRONT ) ),
 			'jewelry-making' => array( 'label' => 'Jewelry Making', 'description' => 'Browse jewelry-making supplies on Amazon.', 'url' => 'https://amzn.to/3RwMCXP' ),
 		) ),
 	);
 }
 
-/** Reuse approved destinations in existing resources/Customizer defaults. */
+/** Reuse approved destinations outside the hub. */
 function holt_holdings_amazon_url( $id ) {
 	foreach ( holt_holdings_amazon_directory() as $group ) {
 		if ( isset( $group['items'][ $id ] ) ) { return $group['items'][ $id ]['url']; }
@@ -40,7 +42,7 @@ function holt_holdings_amazon_url( $id ) {
 	return '';
 }
 
-/** Whole-row links work without JavaScript follow the site's external/new-tab convention. */
+/** Whole-row links work without JavaScript and follow the site's external/new-tab convention. */
 function holt_holdings_affiliate_rows( $group_id, $items ) {
 	if ( ! $items ) { return; }
 	?>

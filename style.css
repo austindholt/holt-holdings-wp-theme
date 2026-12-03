@@ -4,7 +4,7 @@ Theme URI: https://holtholdings.us
 Author: Austin Holt
 Author URI: https://holtholdings.us
 Description: A lightweight multi-page portfolio for Austin Holt, Holt Holdings businesses, digital products, resources, merchandise, and public projects.
-Version: 1.23.0
+Version: 1.23.1
 Requires at least: 6.0
 Tested up to: 6.6
 Requires PHP: 7.4
@@ -707,7 +707,9 @@ h1, h2, h3 { font-weight: 650; }
 .hub-section { margin-top: 36px; scroll-margin-top: 104px; }
 .hub-section h2 { font-size: clamp(1.5rem, 3vw, 2rem); line-height: 1.2; margin: 8px 0 16px; letter-spacing: -.025em; }
 .hub-note { color: var(--muted); font-size: .9rem; margin: 0 0 24px; }
-.hub-group { margin-top: 28px; }
+.hub-group { margin-top: 28px; scroll-margin-top: 104px; }
+.hub-service-nav { display: flex; flex-wrap: wrap; gap: 0 24px; border-block: 1px solid var(--line); padding-block: 8px; }
+.hub-service-nav a { display: inline-flex; align-items: center; min-height: 44px; font-size: .85rem; font-weight: 600; }
 .hub-group h3 { font-family: var(--mono); font-size: .8rem; text-transform: uppercase; font-weight: 500; letter-spacing: .03em; margin: 0 0 10px; }
 .hub-list { list-style: none; padding: 0; margin: 0; border-top: 2px solid var(--ink); }
 .hub-list li { margin: 0; padding: 0; border-bottom: 1px solid var(--line); }
