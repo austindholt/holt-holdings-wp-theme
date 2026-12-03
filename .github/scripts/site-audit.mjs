@@ -1,4 +1,5 @@
 import { readFile } from "node:fs/promises";
+import { pathToFileURL } from "node:url";
 
 const SITE_URL = "https://holtholdings.us";
 const CONTACT_EMAIL = "holtholdingsllc@outlook.com";
@@ -32,6 +33,13 @@ function anchorLabel(html, tag) {
   const start = html.indexOf(tag);
   const end = html.indexOf("</a>", start);
   return end > start ? html.slice(start + tag.length, end).replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim() : "unlabeled link";
+}
+
+// A business.amazon.com root is an intended destination, not retail-home fallback.
+export function isGenericAmazonFallback(source, destination) {
+  if (!destination) return false;
+  const final = new URL(destination);
+  return new URL(source).hostname === 'amzn.to' && ['amazon.com', 'www.amazon.com'].includes(final.hostname) && final.pathname === '/';
 }
 
 async function main() {
@@ -138,7 +146,7 @@ async function main() {
   for (const [url, label] of unique) {
     const result = await checkUrl(url);
     if (result.ok) {
-      if (new URL(url).hostname === 'amzn.to' && result.final && new URL(result.final).pathname === '/') warn(`Amazon link resolves to a generic homepage; intended offer/attribution unconfirmed: ${url} -> ${result.final}. Exact supplied URL preserved.`);
+      if (isGenericAmazonFallback(url, result.final)) warn(`Amazon link resolves to a generic homepage; intended offer/attribution unconfirmed: ${url} -> ${result.final}. Exact supplied URL preserved.`);
       continue;
     }
     const host = new URL(url).hostname.replace(/^www\./, "");
@@ -156,4 +164,4 @@ async function main() {
   if (failures.length) process.exit(1);
 }
 
-await main().catch((error) => { console.error(`FAIL: Audit crashed: ${error.stack || error}`); process.exit(1); });
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) await main().catch((error) => { console.error(`FAIL: Audit crashed: ${error.stack || error}`); process.exit(1); });
