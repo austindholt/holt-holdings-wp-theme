@@ -23,7 +23,6 @@ function holt_holdings_page_hero( $eyebrow, $title, $description ) {
 
 /** Live product feature using the existing outbound analytics helper. */
 function holt_holdings_vault_feature() {
-	$config = holt_holdings_home_config();
 	?>
 	<article class="vault-feature">
 		<div class="vault-copy">
@@ -35,24 +34,6 @@ function holt_holdings_vault_feature() {
 		</div>
 		<?php holt_holdings_product_screen(); ?>
 	</article>
-	<?php
-}
-
-function holt_holdings_business_cards( $businesses, $limit = 0 ) {
-	$shown = 0;
-	?>
-	<div class="card-grid">
-		<?php foreach ( $businesses as $business ) : ?>
-			<?php if ( empty( $business['visible'] ) || ( $limit && $shown >= $limit ) ) { continue; } ?>
-			<?php $shown++; ?>
-			<article class="hub-card">
-				<span class="card-kicker"><?php echo esc_html( $business['kicker'] ); ?></span>
-				<h3><?php echo esc_html( $business['name'] ); ?></h3>
-				<p><?php echo esc_html( $business['description'] ); ?></p>
-				<div class="card-actions"><?php holt_holdings_button_link( $business['url'], $business['button'], 'button secondary' ); ?></div>
-			</article>
-		<?php endforeach; ?>
-	</div>
 	<?php
 }
 
@@ -81,16 +62,19 @@ function holt_holdings_product_catalog( $products, $featured_only = false ) {
 	if ( $featured_only && ! $groups ) {
 		$groups['Featured Downloads'] = array_slice( $products, 0, 3 );
 	}
-	foreach ( $groups as $group_title => $group_products ) : ?>
-		<div class="product-group">
-			<h2 class="product-group-title"><?php echo esc_html( $featured_only ? __( 'Featured downloads', 'holt-holdings' ) : $group_title ); ?></h2>
+	if ( ! $featured_only && count( $groups ) > 1 ) : ?>
+        <nav class="catalog-nav" aria-label="Download categories"><span class="eyebrow">Browse downloads</span><?php foreach ( $groups as $group_title => $group_products ) : ?><a href="#downloads-<?php echo esc_attr( sanitize_key( str_replace( ' ', '-', $group_title ) ) ); ?>"><?php echo esc_html( $group_title ); ?></a><?php endforeach; ?></nav>
+    <?php endif;
+    foreach ( $groups as $group_title => $group_products ) : ?>
+		<div class="product-group" id="downloads-<?php echo esc_attr( sanitize_key( str_replace( ' ', '-', $group_title ) ) ); ?>">
+			<h3 class="product-group-title"><?php echo esc_html( $featured_only ? __( 'Featured downloads', 'holt-holdings' ) : $group_title ); ?></h3>
 			<div class="product-grid">
 				<?php foreach ( $group_products as $product ) : ?>
 					<article class="product-feature">
 						<span class="card-kicker"><?php echo esc_html( $product['kicker'] ); ?></span>
-						<h3><?php echo esc_html( $product['name'] ); ?></h3>
-						<p><?php echo esc_html( $product['description'] ); ?></p>
-						<div class="card-actions"><?php holt_holdings_button_link( $product['url'], $product['button'] ); ?></div>
+						<div class="download-summary"><h4><?php echo esc_html( $product['name'] ); ?></h4>
+						<p><?php echo esc_html( $product['description'] ); ?></p></div>
+						<div class="card-actions"><?php holt_holdings_button_link( $product['url'], $product['button'], 'text-link' ); ?></div>
 					</article>
 				<?php endforeach; ?>
 			</div>
@@ -110,12 +94,11 @@ function holt_holdings_merch_cards( $items, $limit = 0 ) {
 						<?php if ( $item['angled_image'] ) : ?><img class="merch-photo merch-photo-angle" src="<?php echo esc_url( $item['angled_image'] ); ?>" alt="<?php echo esc_attr( sprintf( __( '%s angled view', 'holt-holdings' ), $item['name'] ) ); ?>" width="240" height="240" loading="lazy"><?php endif; ?>
 				</div>
 				<?php endif; ?>
-				<span class="card-kicker"><?php echo esc_html( $item['brand'] ); ?></span>
+				<div class="merch-item-copy"><span class="card-kicker"><?php echo esc_html( $item['brand'] ); ?></span>
 				<h3><?php echo esc_html( $item['name'] ); ?></h3>
 				<p><?php echo esc_html( $item['description'] ); ?></p>
 				<?php
 				$details = array_filter( array(
-					__( 'Type', 'holt-holdings' )            => $item['type'],
 					__( 'Brand / design', 'holt-holdings' )  => $item['design'],
 					__( 'Item color', 'holt-holdings' )      => $item['product_color'],
 					__( 'Logo / thread', 'holt-holdings' )   => $item['logo_color'],
@@ -126,8 +109,8 @@ function holt_holdings_merch_cards( $items, $limit = 0 ) {
 				) );
 				?>
 				<?php if ( $details ) : ?><dl class="merch-details"><?php foreach ( $details as $label => $value ) : ?><div class="merch-detail"><dt><?php echo esc_html( $label ); ?></dt><dd><?php echo esc_html( $value ); ?></dd></div><?php endforeach; ?></dl><?php endif; ?>
-				<strong class="merch-price"><?php echo esc_html( $item['price'] ); ?></strong>
-				<div class="card-actions"><a class="button secondary merch-request-link" href="#merch-order" data-merch-product="<?php echo esc_attr( $item['name'] ); ?>"><?php echo esc_html( $item['button'] ); ?></a></div>
+				</div><div class="merch-item-action"><strong class="merch-price"><?php echo esc_html( $item['price'] ); ?></strong>
+				<div class="card-actions"><a class="text-link merch-request-link" href="#merch-order" data-merch-product="<?php echo esc_attr( $item['name'] ); ?>"><?php echo esc_html( $item['button'] ); ?><span aria-hidden="true"> ↓</span></a></div></div>
 			</article>
 		<?php endforeach; ?>
 	</div>
@@ -138,8 +121,8 @@ function holt_holdings_merch_form( $items ) {
 	$merch_email = holt_holdings_merch_recipient_email();
 	?>
 	<div class="merch-order" id="merch-order">
-		<h2><?php esc_html_e( 'Merchandise order request', 'holt-holdings' ); ?></h2>
-		<p><?php esc_html_e( 'No payment is collected here. Submitting does not reserve inventory; availability and the final total will be confirmed directly.', 'holt-holdings' ); ?></p>
+		<div class="request-intro"><span class="eyebrow">Request details</span><h2><?php esc_html_e( 'Merchandise order request', 'holt-holdings' ); ?></h2>
+		<p><?php esc_html_e( 'No payment is collected here. Submitting does not reserve inventory; availability and the final total will be confirmed directly.', 'holt-holdings' ); ?></p></div><div class="request-body">
 		<?php if ( isset( $_GET['merch_status'] ) ) : ?>
 			<?php
 			$status = is_string( $_GET['merch_status'] ) ? sanitize_key( wp_unslash( $_GET['merch_status'] ) ) : '';
@@ -160,19 +143,22 @@ function holt_holdings_merch_form( $items ) {
 		<form class="merch-form" method="post" aria-describedby="merch-form-help" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
 			<input type="hidden" name="action" value="holt_merch_inquiry">
 			<?php wp_nonce_field( 'holt_merch_inquiry', 'holt_merch_nonce' ); ?>
+			<fieldset class="form-group"><legend>Your details</legend><div class="form-fields">
 			<label><?php esc_html_e( 'Name', 'holt-holdings' ); ?> <input name="name" maxlength="120" required autocomplete="name"></label>
 			<label><?php esc_html_e( 'Email', 'holt-holdings' ); ?> <input name="email" type="email" maxlength="190" required autocomplete="email"></label>
 			<label><?php esc_html_e( 'Phone (optional)', 'holt-holdings' ); ?> <input name="phone" type="tel" maxlength="40" autocomplete="tel"></label>
+			</div></fieldset><fieldset class="form-group"><legend>Your request</legend><div class="form-fields">
 			<label><?php esc_html_e( 'Product', 'holt-holdings' ); ?> <select name="product" required><option value=""><?php esc_html_e( 'Choose an item', 'holt-holdings' ); ?></option><?php foreach ( $items as $item ) : ?><option value="<?php echo esc_attr( $item['name'] ); ?>"><?php echo esc_html( $item['name'] ); ?></option><?php endforeach; ?></select></label>
 			<label><?php esc_html_e( 'Quantity', 'holt-holdings' ); ?> <input name="quantity" type="number" min="1" max="25" value="1" required></label>
 			<label><?php esc_html_e( 'Color (requested)', 'holt-holdings' ); ?> <input name="color" maxlength="80"></label>
 			<label><?php esc_html_e( 'Size (if applicable)', 'holt-holdings' ); ?> <input name="size" maxlength="80"></label>
 			<label><?php esc_html_e( 'Pickup or shipping', 'holt-holdings' ); ?> <select name="fulfillment"><option value=""><?php esc_html_e( 'Not sure yet', 'holt-holdings' ); ?></option><option value="Pickup"><?php esc_html_e( 'Pickup', 'holt-holdings' ); ?></option><option value="Shipping"><?php esc_html_e( 'Shipping', 'holt-holdings' ); ?></option></select></label>
 			<label class="form-wide"><?php esc_html_e( 'Notes', 'holt-holdings' ); ?> <textarea name="notes" maxlength="2000" rows="4"></textarea></label>
+			</div></fieldset>
 			<label class="honeypot" aria-hidden="true"><?php esc_html_e( 'Website', 'holt-holdings' ); ?> <input name="website" tabindex="-1" autocomplete="off"></label>
 			<div class="form-wide"><button class="button" type="submit"><?php esc_html_e( 'Send Order Request', 'holt-holdings' ); ?></button></div>
 		</form>
-		<p class="merch-backup"><?php esc_html_e( 'Prefer email?', 'holt-holdings' ); ?> <a href="mailto:<?php echo esc_attr( $merch_email ); ?>?subject=<?php echo esc_attr( rawurlencode( 'Merchandise order request' ) ); ?>"><?php esc_html_e( 'Contact Holt Holdings directly', 'holt-holdings' ); ?></a>.</p>
+		<p class="merch-backup"><?php esc_html_e( 'Prefer email?', 'holt-holdings' ); ?> <a href="mailto:<?php echo esc_attr( $merch_email ); ?>?subject=<?php echo esc_attr( rawurlencode( 'Merchandise order request' ) ); ?>"><?php esc_html_e( 'Contact Holt Holdings directly', 'holt-holdings' ); ?></a>.</p></div>
 	</div>
 	<?php
 }
@@ -181,20 +167,7 @@ function holt_holdings_resource_cards( $resources ) {
 	?>
 	<div class="resource-list">
 		<?php foreach ( $resources as $resource ) : ?>
-			<article class="resource-row"><div><h2><?php echo esc_html( $resource['name'] ); ?></h2><p><?php echo esc_html( $resource['description'] ); ?></p></div><div><?php holt_holdings_button_link( $resource['url'], $resource['button'], 'text-link' ); ?></div></article>
-		<?php endforeach; ?>
-	</div>
-	<?php
-}
-
-function holt_holdings_work_cards( $works ) {
-	?>
-	<div class="card-grid">
-		<?php foreach ( $works as $work ) : ?>
-			<article class="hub-card">
-				<?php if ( empty( $work['url'] ) ) : ?><span class="coming-soon"><?php esc_html_e( 'Under Construction', 'holt-holdings' ); ?></span><?php elseif ( ! empty( $work['status'] ) && 'in_development' === $work['status'] ) : ?><span class="coming-soon"><?php esc_html_e( 'In Development', 'holt-holdings' ); ?></span><?php endif; ?>
-				<h3><?php echo esc_html( $work['name'] ); ?></h3><p><?php echo esc_html( $work['description'] ); ?></p><div class="card-actions"><?php holt_holdings_button_link( $work['url'], $work['button'], 'button secondary' ); ?></div>
-			</article>
+			<article class="resource-row"><div><h3><?php echo esc_html( $resource['name'] ); ?></h3><p><?php echo esc_html( $resource['description'] ); ?></p></div><div><?php holt_holdings_button_link( $resource['url'], $resource['button'], 'text-link' ); ?></div></article>
 		<?php endforeach; ?>
 	</div>
 	<?php

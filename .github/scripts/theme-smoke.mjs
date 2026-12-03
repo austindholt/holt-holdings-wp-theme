@@ -2,6 +2,13 @@
 import assert from 'node:assert/strict';
 const base = (process.argv[2] || 'http://localhost:8787').replace(/\/$/, '');
 const routes = ['/', '/businesses-projects/', '/digital-products/', '/tools-resources/', '/merch/', '/about/', '/contact/'];
+const expectedPlacements = {
+  '/': ['home_hero', 'home_feature', 'home_feature_library', 'home_product_image', 'home_footer'],
+  '/businesses-projects/': ['businesses-projects_feature', 'businesses-projects_feature_library', 'businesses-projects_product_image', 'businesses-projects_footer'],
+  '/digital-products/': ['digital-products_product', 'digital-products_footer'],
+  '/tools-resources/': ['tools-resources_resource_library', 'tools-resources_footer'],
+  '/merch/': ['merch_footer'], '/about/': ['about_about', 'about_footer'], '/contact/': ['contact_footer']
+};
 const pages = new Map();
 for (const route of routes) {
   const response = await fetch(base + route, {signal: AbortSignal.timeout(20000)});
@@ -10,12 +17,16 @@ for (const route of routes) {
   pages.set(route, html);
   assert.equal((html.match(/<h1\b/g) || []).length, 1, route + ': one main heading');
   assert(!/dirty\s*dumps|dirtydumps|vercel\.app|Fatal error|Parse error/i.test(html), route + ': hidden content or runtime error');
+  const placements = new Set();
   for (const match of html.matchAll(/href="(https:\/\/lowvoltvault\.com[^"<>]*)"/g)) {
     const url = new URL(match[1].replace(/&(?:amp|#0*38|#x0*26);/gi, '&'));
     assert.equal(url.searchParams.get('utm_source'), 'holtholdings.us');
     assert.equal(url.searchParams.get('utm_medium'), 'referral');
+    assert.equal(url.searchParams.get('utm_campaign'), 'company_site');
+    placements.add(url.searchParams.get('utm_content'));
     assert(['', '/', '/library', '/pricing'].includes(url.pathname));
   }
+  assert.deepEqual([...placements].sort(), [...expectedPlacements[route]].sort(), route + ': canonical referral placements');
   for (const anchor of html.match(/<a\b[^>]*>/g) || []) {
     if (!/href="https:\/\/lowvoltvault\.com(?:[/?"])/.test(anchor)) continue;
     assert(!/\brel="[^"]*\bnoreferrer\b/.test(anchor), route + ': product origin referral is not suppressed');
@@ -45,7 +56,13 @@ for(const route of ['/', '/about/', '/businesses-projects/']) {
   }
 }
 assert.equal((pages.get('/digital-products/').match(/href="https:\/\/payhip\.com\//g) || []).length, 13, 'Download destinations retained');
+const downloads = pages.get('/digital-products/');
+for (const match of downloads.matchAll(/href="#(downloads-[^"]+)"/g)) assert(downloads.includes(`id="${match[1]}"`), 'Category anchor resolves');
+assert.equal((downloads.match(/<h3 class="product-group-title">/g) || []).length, 3, 'Three catalog groups retained');
 const merch = pages.get('/merch/');
+assert.equal((merch.match(/<fieldset class="form-group">/g) || []).length, 2, 'Form fields grouped accessibly');
+assert(merch.includes('<legend>Your details</legend>') && merch.includes('<legend>Your request</legend>'));
+
 for (const field of ['holt_merch_nonce', 'admin-post.php', 'name="website"']) assert(merch.includes(field), 'Form protection retained: ' + field);
 assert.equal((merch.match(/class="merch-card"/g) || []).length, 6);
 assert(pages.get('/contact/').includes('mailto:holtholdingsllc@outlook.com'));

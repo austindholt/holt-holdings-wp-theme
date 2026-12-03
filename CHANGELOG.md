@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.22.0 — Interior-page refinement
+
+- Gives Contact a clear direct-email panel while preserving the existing address and support/merchandise routes.
+- Recasts downloads as categorized editorial rows with native jump links, a proper heading hierarchy, and shorter descriptions. Keeps all 13 Payhip destinations.
+- Moves the existing LVV library link above the affiliate directory on Resources, retaining its placement identifier and the affiliate disclosure.
+- Compacts the six-item merchandise catalog, adds a direct form jump, and groups the unchanged inputs into accessible contact/request fieldsets with a distinct request area. No submission, nonce, cache, storage or mail-routing changes.
+- Adds shared spacing/focus/control/transition tokens and restrained hover/focus feedback with reduced-motion support. Removes retired topic-panel/placeholder styles and unused card-rendering helpers.
+- Keeps homepage/About imagery, the flagship hierarchy, 404 and social artwork; softens BitReady's link to a concept overview without promoting commercial availability.
+- Strengthens rendered referral tests with the canonical placement list and records the remaining story/hosting work.
+
 ## 1.21.1 — Consistent product referrals
 
 - Allows only an origin-level referrer on HTTPS Low Volt Vault buttons while retaining `noopener`, placement tags and other destinations' existing privacy attributes. Previously the shared helper suppressed referrers on feature/product buttons but not the hero or footer, undercounting some destination referral visits.

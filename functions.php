@@ -859,7 +859,7 @@ function holt_holdings_home_config() {
 			array(
 				'name'        => 'Everyday Money Moves',
 				'kicker'      => 'Personal finance',
-				'description' => 'A simple personal finance guide focused on practical money habits, saving, and small moves that add up over time.',
+				'description' => 'A personal finance guide to money habits and saving.',
 				'url'         => $links['everyday_money'],
 				'button'      => 'View Guide',
 				'group'       => 'Money and Business Resources',
@@ -867,7 +867,7 @@ function holt_holdings_home_config() {
 			array(
 				'name'        => 'Money Product Bundle',
 				'kicker'      => 'Personal finance',
-				'description' => 'A money resource bundle for practical budgeting, everyday habits, and business-minded planning.',
+				'description' => 'Resources for budgeting, everyday money habits, and business planning.',
 				'url'         => $links['money_bundle'],
 				'button'      => 'View Bundle',
 				'group'       => 'Money and Business Resources',
@@ -875,7 +875,7 @@ function holt_holdings_home_config() {
 			array(
 				'name'        => 'Windows Rebuild Guide',
 				'kicker'      => 'Computer setup',
-				'description' => 'A practical guide/checklist for rebuilding or refreshing a Windows computer setup.',
+				'description' => 'A checklist for rebuilding or refreshing a Windows computer.',
 				'url'         => $links['windows_rebuild'],
 				'button'      => 'View Guide',
 				'group'       => 'Free Field Guides and Resources',
@@ -883,7 +883,7 @@ function holt_holdings_home_config() {
 			array(
 				'name'        => 'ExacqVision Storage Server Setup Checklist / Field SOP',
 				'kicker'      => 'Field SOP',
-				'description' => 'A practical field checklist for ExacqVision storage server setup, storage planning, and troubleshooting.',
+				'description' => 'ExacqVision storage setup, planning, and troubleshooting.',
 				'url'         => $links['exacq_checklist'],
 				'button'      => 'View Field Guide',
 				'group'       => 'Free Field Guides and Resources',
@@ -891,7 +891,7 @@ function holt_holdings_home_config() {
 			array(
 				'name'        => 'Rytec Interlock / Locked-Closed Input Field Guide',
 				'kicker'      => 'Door controls',
-				'description' => 'Field notes for Rytec locked-closed input setup, interlock troubleshooting, and practical door-control checks.',
+				'description' => 'Rytec locked-closed input setup, interlock troubleshooting, and door-control checks.',
 				'url'         => $links['rytec_guide'],
 				'button'      => 'View Field Guide',
 				'group'       => 'Free Field Guides and Resources',
@@ -915,7 +915,7 @@ function holt_holdings_home_config() {
 			array(
 				'name'        => 'Synology NAS Setup Field Guide',
 				'kicker'      => 'Private cloud',
-				'description' => 'A practical guide for setting up a private cloud/home lab style Synology NAS.',
+				'description' => 'Synology NAS setup for a private cloud or home lab.',
 				'url'         => $links['synology_guide'],
 				'button'      => 'View Field Guide',
 				'group'       => 'Free Field Guides and Resources',
@@ -923,7 +923,7 @@ function holt_holdings_home_config() {
 			array(
 				'name'        => 'Homeowner AC Tips / Home Cooling Guide',
 				'kicker'      => 'Home resource',
-				'description' => 'A practical homeowner guide for simple cooling checks, seasonal habits, and AC troubleshooting basics.',
+				'description' => 'Cooling checks, seasonal maintenance habits, and basic AC troubleshooting.',
 				'url'         => $links['home_cooling_guide'],
 				'button'      => 'Download Free Guide',
 				'group'       => 'Free Field Guides and Resources',

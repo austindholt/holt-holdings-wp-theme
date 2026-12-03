@@ -539,3 +539,41 @@ Existing assets #30/#31/#32/#34 remain sufficient and unchanged; #33 stays unuse
 No CSS-layout or JS changes, new requests, global WordPress asset removals, form/delivery changes, new plugin dependencies or speculative cleanup. Merchandise #29 remains verified COMPLETE. Payhip automation remains inconclusive if blocked with 403; legitimate links stay intact. The established deployment/verifier and strict weekly configuration checks remain in place.
 
 Retain: SiteGround staging/restore validation, Free CDN review, Memcached/Speed Optimizer connection, hosting-security review, staged AI Agent compatibility review and dedicated mini-PC SSH/WP-CLI setup. None blocks this theme patch. Highest-value next actions are (1) the read-only GA4 reporting check above, (2) the four story facts for each project plus a real BitReady photo, and (3) staging/restore validation before hosting/plugin changes. No purchases, DNS/email changes, Wireman access or Low Volt Vault infrastructure modifications were performed.
+
+
+## December 2 interior refinement — 1.22.0
+
+Continued from clean `improve/authentic-visual-121`, production 1.21.1 / `37d15cc`; deployment and link-audit runs were green. The substantive changes are Contact's direct-email panel, a grouped merchandise request area and compact catalog, a categorized download index with native jump links, shorter download copy, and a Resources opening that gives LVV priority over affiliate links. BitReady stays secondary and in development; its link is now labeled "Read the concept overview." No destination content was changed.
+
+The Contact page is intentionally **email-based**, not a newly added contact form. Existing email addresses, merchandise field names/values/required rules, nonce recovery, duplicate protection, input retention, notification/storage pipeline and no-store policy are unchanged. Request #29 remains owner-verified COMPLETE; tests use local mocked submissions. Optional item metadata and image slots remain supported, while the redundant displayed Type row is removed (underlying configuration is retained).
+
+The design uses shared spacing, focus-color, control-radius and 140 ms transition tokens. Interactions change borders, backgrounds and underlines, with no movement/entrance effects or new libraries; reduced-motion overrides remain effective. Two unused legacy card renderers and retired topic-panel/fake-merch-image styles were removed after checking repository references. Current catalog CSS replaces its old equal-column rules. Ordinary WordPress content styles are preserved. No temporary QA screenshots or browser scripts are bundled in the theme.
+
+The existing 1200×630 social artwork remains accurate, legible and aligned with the navy/green parent brand, so it was retained. Homepage, About, field/product photography and the 404 composition remain intact. No duplicate uploads, additional images, fonts, JS, cookies or analytics scripts were added.
+
+Local checks cover 42 page/width combinations, 12 DPR-2 image cases, keyboard selection of all six merchandise items, category anchors clearing the sticky header, no-JS catalog/navigation, email tap target, reduced motion, mocked form recovery and retained inputs. PHP syntax/handler tests and deployment-verifier/configuration regressions also pass. At 375 px, the merchandise page fell from 4,595 to 4,071 px in the comparison capture (about 11% less scrolling), with a direct form shortcut near the collection opening. CSS grew from 35,279 to 40,437 bytes before transport compression; the estimated compressed increase is about 0.8 KB. This is a modest design tradeoff, not a speed-score claim. Image payloads and JS are unchanged.
+
+### Canonical Low Volt Vault placements
+
+Every link uses production `https://lowvoltvault.com` (or `/library`), `utm_source=holtholdings.us`, `utm_medium=referral`, `utm_campaign=company_site`. `utm_content` values below are stable; moving an existing CTA within its page does not rename its measurement series. The rendered smoke suite checks complete sets on the seven normal pages; the 404 recovery test checks its recovery placement.
+
+| Page | Placement identifiers |
+| --- | --- |
+| Homepage | `home_hero`, `home_feature`, `home_feature_library`, `home_product_image`, `home_footer` |
+| Ventures | `businesses-projects_feature`, `businesses-projects_feature_library`, `businesses-projects_product_image`, `businesses-projects_footer` |
+| Digital Products | `digital-products_product`, `digital-products_footer` |
+| Resources | `tools-resources_resource_library`, `tools-resources_footer` |
+| Merchandise | `merch_footer` |
+| About | `about_about`, `about_footer` |
+| Contact | `contact_footer` |
+| 404 | `not-found_recovery`, `not-found_footer` |
+
+Existing GA4 reporting remains the first destination-side check; see the implementation evidence/report instructions above. Nothing in Low Volt Vault was changed.
+
+### Story readiness and preserved backlog
+
+Use the existing `.about-practice` two-column treatment for an 80–120 word LVV story and `.project-row` for brief BitReady/Hands On Idaho stories. These already provide responsive typography, spacing and hierarchy. Adding an unused PHP component or empty story containers now would create maintenance work without improving the current site; none were added.
+
+For **each** project, supply only **Problem**, **What I personally did**, **Current status**, and **Factual result or lesson**. BitReady would benefit from one real prototype/product image, landscape 4:3 and roughly 1200 px wide, accurately captioned with its actual stage; do not imply manufacturing, licensing deals or sales. Its separate site's placeholder contact/image content still warrants review before increasing promotion.
+
+Retain the owner/admin backlog: confirm GA4 reports; supply story facts and optional BitReady imagery; validate SiteGround staging/restore; review Free CDN, Memcached, hosting security and AI Agent compatibility; configure dedicated mini-PC SSH/WP-CLI. No infrastructure, DNS, billing, email hosting, Wireman or Low Volt Vault changes were made.
