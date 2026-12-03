@@ -81,3 +81,15 @@ check(strpos(submit($valid),'duplicate')!==false && count($state['mail'])===1 &&
 $state=array();check(strpos(submit($valid),'stored_email_accepted')!==false,'Success path');check($state['mail'][0][3]===array('Reply-To: test@example.invalid'),'Reply-To uses validated email only');
 submit(array_merge($valid,array('notes'=>'second')));submit(array_merge($valid,array('notes'=>'third')));check(strpos(submit(array_merge($valid,array('notes'=>'fourth'))),'rate_limited')!==false && count($state['posts'])===3,'Rate limit protects storage and mail');
 echo "PASS: HTTPS scope/loop guards; isolated form caching; result robots; validation, nonce, honeypot, private storage, duplicate/rate limits and mail failure paths (offline WordPress doubles).\n";
+
+// Adding a managed route creates only the missing page, preserving existing content.
+define('DAY_IN_SECONDS', 86400); define('OBJECT', 'OBJECT');
+function get_page_by_path($slug,...$args) { global $state; return $state['existing_pages'][$slug] ?? null; }
+$state=array('existing_pages'=>array());
+foreach(holt_holdings_site_pages() as $slug=>$page) if($slug!=='links') $state['existing_pages'][$slug]=(object)array('post_status'=>'draft','post_content'=>'Existing content');
+holt_holdings_ensure_site_pages();
+check(count($state['posts'])===1 && $state['posts'][1]['post_name']==='links','Only missing links page created');
+holt_holdings_ensure_site_pages();check(count($state['posts'])===1,'Page bootstrap is bounded by transient');
+$state=array('existing_pages'=>array_fill_keys(array_keys(holt_holdings_site_pages()),(object)array('post_status'=>'draft')));
+holt_holdings_ensure_site_pages();check(empty($state['posts']),'Existing pages, including draft links page, never overwritten');
+echo "PASS: new links route bootstrap preserves existing pages and content.\n";

@@ -4,7 +4,7 @@ Theme URI: https://holtholdings.us
 Author: Austin Holt
 Author URI: https://holtholdings.us
 Description: A lightweight multi-page portfolio for Austin Holt, Holt Holdings businesses, digital products, resources, merchandise, and public projects.
-Version: 1.22.0
+Version: 1.23.0
 Requires at least: 6.0
 Tested up to: 6.6
 Requires PHP: 7.4
@@ -684,4 +684,44 @@ h1, h2, h3 { font-weight: 650; }
 @media (max-width: 375px) {
  .merch-item-action { flex-wrap: wrap; }
  .contact-primary { padding: 20px; }
+}
+
+/* Social-entry directory: compact, native links; no search bundle or decorative media. */
+.links-page { max-width: 960px; margin-inline: auto; padding-inline: clamp(16px, 3vw, 24px); }
+.links-page > .hub-section { padding-inline: 0; }
+.hub-intro { padding: clamp(32px, 5vw, 60px) 0 24px; }
+.hub-intro h1 { font-size: clamp(2.2rem, 6vw, 3.8rem); line-height: 1.05; letter-spacing: -.045em; margin: 12px 0 16px; }
+.hub-intro p { color: var(--muted); margin: 0; max-width: 48ch; }
+.hub-feature { background: var(--ink); color: white; border-left: 4px solid var(--accent-light); padding: clamp(20px, 3vw, 32px); display: grid; gap: 20px; }
+.hub-feature h2 { font-size: clamp(1.7rem, 4vw, 2.3rem); letter-spacing: -.03em; margin: 8px 0; }
+.hub-feature p { margin: 0; color: #d2dde5; max-width: 48ch; }
+.hub-feature .eyebrow { color: var(--accent-light); }
+.hub-feature .button { background: var(--accent-light); border-color: var(--accent-light); color: var(--ink); }
+.hub-feature .button:hover, .hub-feature .button:focus-visible { background: white; border-color: white; }
+.hub-downloads { margin: 16px 0; font-size: .94rem; }
+.hub-jumps { display: flex; flex-wrap: wrap; gap: 0 24px; border-block: 1px solid var(--line); padding: 8px 0; }
+.hub-jumps a { min-height: 44px; display: inline-flex; align-items: center; font-size: .9rem; font-weight: 600; }
+.hub-disclosure { margin: 24px 0; font-size: .86rem; max-width: 72ch; }
+.hub-disclosure p { margin: 0; }
+.hub-disclosure p + p { margin-top: 6px; }
+.hub-section { margin-top: 36px; scroll-margin-top: 104px; }
+.hub-section h2 { font-size: clamp(1.5rem, 3vw, 2rem); line-height: 1.2; margin: 8px 0 16px; letter-spacing: -.025em; }
+.hub-note { color: var(--muted); font-size: .9rem; margin: 0 0 24px; }
+.hub-group { margin-top: 28px; }
+.hub-group h3 { font-family: var(--mono); font-size: .8rem; text-transform: uppercase; font-weight: 500; letter-spacing: .03em; margin: 0 0 10px; }
+.hub-list { list-style: none; padding: 0; margin: 0; border-top: 2px solid var(--ink); }
+.hub-list li { margin: 0; padding: 0; border-bottom: 1px solid var(--line); }
+.hub-link { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 16px 8px; min-height: 64px; text-decoration: none; transition: background-color var(--motion-fast); }
+.hub-link strong { font-size: 1rem; line-height: 1.35; display: block; }
+.hub-description { display: block; font-size: .9rem; color: var(--muted); margin-top: 3px; }
+.hub-destination { display: block; font-size: .72rem; color: var(--muted); margin-top: 5px; }
+.hub-arrow { font-size: 1.2rem; flex: 0 0 auto; }
+.hub-link:hover, .hub-link:focus-visible { background: #e8eee8; color: var(--ink); }
+.hub-link:hover strong, .hub-link:focus-visible strong { text-decoration: underline; text-underline-offset: .18em; }
+.hub-close { border-top: 1px solid var(--line); margin: 40px 0 0; padding: 24px 0 var(--section-space); }
+.hub-close p { color: var(--muted); max-width: 62ch; margin: 0 0 12px; }
+@media (min-width: 768px) {
+ .hub-feature { grid-template-columns: minmax(0, 1fr) auto; align-items: center; }
+ .hub-group { display: grid; grid-template-columns: minmax(130px, .35fr) minmax(0, 1fr); gap: 32px; }
+ .hub-group h3 { padding-top: 20px; }
 }

@@ -11,6 +11,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 require_once get_template_directory() . '/template-parts/site-components.php';
 require_once get_template_directory() . '/template-parts/authentic-media.php';
+require_once get_template_directory() . '/template-parts/links-hub.php';
 
 /**
  * Public page architecture managed by the theme.
@@ -21,6 +22,7 @@ function holt_holdings_site_pages() {
 	return array(
 		'businesses-projects' => array( 'title' => 'Businesses & Projects', 'description' => 'Explore Low Volt Vault, a live Holt Holdings LLC product, Hands On Idaho, and other practical businesses and projects.' ),
 		'digital-products'    => array( 'title' => 'Digital Products', 'description' => 'Explore Low Volt Vault, developed by Holt Holdings LLC: Free and Pro field resources for low-voltage technicians, plus individual guide downloads.' ),
+		'links'               => array( 'title' => 'Links from Austin Holt', 'description' => 'Low Volt Vault, field guides, shopping resources and clearly disclosed affiliate links from Austin Holt and Holt Holdings LLC.' ),
 		'tools-resources'     => array( 'title' => 'Tools & Resources', 'description' => 'Practical tools, technology, business resources, and clearly disclosed affiliate recommendations from Holt Holdings.' ),
 		'merch'               => array( 'title' => 'Merch', 'description' => 'Request small-batch Holt Holdings, Low Volt Holt, and Hands On Idaho hats, shirts, and merchandise.' ),
 		'about'               => array( 'title' => 'About', 'description' => 'Meet Austin Holt and Holt Holdings LLC, the company behind Low Volt Vault and other practical businesses and technology projects.' ),
@@ -32,7 +34,7 @@ function holt_holdings_site_pages() {
  * Create missing portfolio pages without altering existing pages or content.
  */
 function holt_holdings_ensure_site_pages() {
-	if ( get_transient( 'holt_holdings_pages_checked_116' ) ) {
+	if ( get_transient( 'holt_holdings_pages_checked_123' ) ) {
 		return;
 	}
 	foreach ( holt_holdings_site_pages() as $slug => $page ) {
@@ -48,7 +50,7 @@ function holt_holdings_ensure_site_pages() {
 			'post_content' => '',
 		) );
 	}
-	set_transient( 'holt_holdings_pages_checked_116', 1, DAY_IN_SECONDS );
+	set_transient( 'holt_holdings_pages_checked_123', 1, DAY_IN_SECONDS );
 }
 add_action( 'init', 'holt_holdings_ensure_site_pages', 20 );
 
@@ -422,9 +424,9 @@ function holt_holdings_customize_register( $wp_customize ) {
 		'synology_guide_url'     => array( 'label' => __( 'Synology NAS Setup Field Guide URL', 'holt-holdings' ), 'default' => 'https://payhip.com/b/xEdtR', 'type' => 'url' ),
 		'website_kit_url'        => array( 'label' => __( 'DIY Website Builder / Website Launch Kit URL', 'holt-holdings' ), 'default' => 'https://payhip.com/b/6gMCy', 'type' => 'url' ),
 		'amazon_storefront_url'  => array( 'label' => __( 'Amazon Storefront URL', 'holt-holdings' ), 'default' => 'https://www.amazon.com/shop/austindholt', 'type' => 'url' ),
-		'amazon_prime_url'       => array( 'label' => __( 'Amazon Prime URL', 'holt-holdings' ), 'default' => 'https://amzn.to/4u1aeBb', 'type' => 'url' ),
-		'audible_url'            => array( 'label' => __( 'Audible Premium Plus URL', 'holt-holdings' ), 'default' => 'https://amzn.to/4twRitV', 'type' => 'url' ),
-		'amazon_business_url'    => array( 'label' => __( 'Amazon Business URL', 'holt-holdings' ), 'default' => 'https://amzn.to/4wY2e6H', 'type' => 'url' ),
+		'amazon_prime_url'       => array( 'label' => __( 'Amazon Prime URL', 'holt-holdings' ), 'default' => holt_holdings_amazon_url( 'prime' ), 'type' => 'url' ),
+		'audible_url'            => array( 'label' => __( 'Audible Premium Plus URL', 'holt-holdings' ), 'default' => holt_holdings_amazon_url( 'audible' ), 'type' => 'url' ),
+		'amazon_business_url'    => array( 'label' => __( 'Amazon Business URL', 'holt-holdings' ), 'default' => holt_holdings_amazon_url( 'business' ), 'type' => 'url' ),
 		'contact_email'          => array( 'label' => __( 'Contact Email', 'holt-holdings' ), 'default' => 'holtholdingsllc@outlook.com', 'type' => 'email' ),
 		'merch_recipient_email'  => array( 'label' => __( 'Merch Request Notification Email', 'holt-holdings' ), 'default' => 'holtholdingsllc@outlook.com', 'type' => 'email' ),
 		'ga4_measurement_id'     => array( 'label' => __( 'GA4 Measurement ID', 'holt-holdings' ), 'default' => '', 'type' => 'text' ),
@@ -715,9 +717,9 @@ function holt_holdings_home_config() {
 		'synology_guide'     => holt_holdings_link_setting( 'synology_guide_url', 'https://payhip.com/b/xEdtR' ),
 		'website_kit'        => holt_holdings_link_setting( 'website_kit_url', 'https://payhip.com/b/6gMCy' ),
 		'amazon_storefront'  => holt_holdings_link_setting( 'amazon_storefront_url', 'https://www.amazon.com/shop/austindholt' ),
-		'amazon_prime'       => holt_holdings_link_setting( 'amazon_prime_url', 'https://amzn.to/4u1aeBb' ),
-		'audible'            => holt_holdings_link_setting( 'audible_url', 'https://amzn.to/4twRitV' ),
-		'amazon_business'    => holt_holdings_link_setting( 'amazon_business_url', 'https://amzn.to/4wY2e6H' ),
+		'amazon_prime'       => holt_holdings_amazon_url( 'prime' ),
+		'audible'            => holt_holdings_amazon_url( 'audible' ),
+		'amazon_business'    => holt_holdings_amazon_url( 'business' ),
 		'hands_on'           => holt_holdings_link_setting( 'hands_on_idaho_url', 'https://handsonidaho.com/' ),
 		'hands_on_instagram' => holt_holdings_link_setting( 'hands_on_instagram_url', 'https://www.instagram.com/handsonidaho/' ),
 		'hands_on_facebook'  => holt_holdings_link_setting( 'hands_on_facebook_url', 'https://www.facebook.com/share/1GvksuadZf/?mibextid=wwXIfr' ),

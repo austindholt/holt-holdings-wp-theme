@@ -1,12 +1,14 @@
 // Focused theme regression checks. Run with a local preview or public site origin.
 import assert from 'node:assert/strict';
+import {readFile} from 'node:fs/promises';
 const base = (process.argv[2] || 'http://localhost:8787').replace(/\/$/, '');
-const routes = ['/', '/businesses-projects/', '/digital-products/', '/tools-resources/', '/merch/', '/about/', '/contact/'];
+const routes = ['/', '/businesses-projects/', '/digital-products/', '/tools-resources/', '/merch/', '/about/', '/contact/', '/links/'];
 const expectedPlacements = {
   '/': ['home_hero', 'home_feature', 'home_feature_library', 'home_product_image', 'home_footer'],
   '/businesses-projects/': ['businesses-projects_feature', 'businesses-projects_feature_library', 'businesses-projects_product_image', 'businesses-projects_footer'],
   '/digital-products/': ['digital-products_product', 'digital-products_footer'],
   '/tools-resources/': ['tools-resources_resource_library', 'tools-resources_footer'],
+  '/links/': ['links_featured', 'links_footer'],
   '/merch/': ['merch_footer'], '/about/': ['about_about', 'about_footer'], '/contact/': ['contact_footer']
 };
 const pages = new Map();
@@ -66,4 +68,17 @@ assert(merch.includes('<legend>Your details</legend>') && merch.includes('<legen
 for (const field of ['holt_merch_nonce', 'admin-post.php', 'name="website"']) assert(merch.includes(field), 'Form protection retained: ' + field);
 assert.equal((merch.match(/class="merch-card"/g) || []).length, 6);
 assert(pages.get('/contact/').includes('mailto:holtholdingsllc@outlook.com'));
-console.log('PASS: seven routes, flagship CTA, hidden Dirty Dumps, production attribution URLs, truthful schema, existing downloads, merchandise and contact paths.');
+console.log('PASS: eight routes, flagship CTA, hidden Dirty Dumps, production attribution URLs, truthful schema, existing downloads, merchandise and contact paths.');
+
+const hub = pages.get('/links/');
+const expectedAmazon = JSON.parse(await readFile(new URL('./amazon-links.expected.json', import.meta.url), 'utf8'));
+for (const [id, code] of Object.entries(expectedAmazon)) {
+  const anchor = (hub.match(/<a\b[^>]*>/g) || []).find(tag => tag.includes(`data-link-placement="links_${id}"`));
+  assert(anchor?.includes(`href="https://amzn.to/${code}"`), id + ': exact affiliate destination');
+  assert(anchor.includes('rel="sponsored noopener noreferrer"') && anchor.includes('target="_blank"'), id + ': safe external convention');
+}
+assert.equal((hub.match(/class="hub-link"/g)||[]).length, 14, 'Thirteen supplied links plus existing storefront');
+assert(hub.indexOf('As an Amazon Associate I earn from qualifying purchases.') < hub.indexOf('class="hub-link"'), 'Disclosure precedes affiliate links');
+assert(hub.includes('Some links are affiliate links.') && hub.includes('paid link'));
+assert(pages.get('/tools-resources/').includes('/links/'), 'Curated resources link to the hub');
+console.log('PASS: links hub exact affiliate URLs, disclosures, placements and integration.');

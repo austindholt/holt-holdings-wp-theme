@@ -32,3 +32,9 @@ test('missing nonce validation or request storage still fails', () => {
 test('missing template is not accepted', () => {
   assert.ok(auditConfiguration(fs.readFileSync, path => path !== 'page-contact.php' && fs.existsSync(path)).failures.some(s => s.includes('templates are missing')));
 });
+
+test('links hub preserves supplied Amazon URLs and conspicuous disclosure', () => {
+  assert.ok(auditWith('template-parts/links-hub.php', s => s.replace('https://amzn.to/4u1geBb', 'https://amzn.to/4u1aeBb')).failures.some(s => s.includes('Amazon destination')));
+  assert.ok(auditWith('page-links.php', s => s.replace('As an Amazon Associate I earn from qualifying purchases.', '')).failures.some(s => s.includes('disclosure')));
+  assert.ok(auditWith('page-links.php', s => s.replaceAll('holt_holdings_affiliate_rows', 'removed_rows')).failures.some(s => s.includes('directory rendering')));
+});

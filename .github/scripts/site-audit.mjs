@@ -2,11 +2,10 @@ import { readFile } from "node:fs/promises";
 
 const SITE_URL = "https://holtholdings.us";
 const CONTACT_EMAIL = "holtholdingsllc@outlook.com";
-const routes = ["/", "/businesses-projects/", "/digital-products/", "/tools-resources/", "/merch/", "/about/", "/contact/"];
+const routes = ["/", "/businesses-projects/", "/digital-products/", "/tools-resources/", "/merch/", "/about/", "/contact/", "/links/"];
 const failures = [];
 const warnings = [];
 const passes = [];
-const warnedHosts = new Set();
 const pass = (message) => passes.push(message);
 const fail = (message) => failures.push(message);
 const warn = (message) => warnings.push(message);
@@ -25,7 +24,7 @@ async function checkUrl(url) {
   try {
     let response = await fetchTimed(url, { method: "HEAD", timeoutMs: 12000 });
     if ([401, 403, 405, 429].includes(response.status)) response = await fetchTimed(url, { method: "GET", timeoutMs: 12000 });
-    return { status: response.status, ok: response.status >= 200 && response.status < 400 };
+    return { final: response.url, status: response.status, ok: response.status >= 200 && response.status < 400 };
   } catch (error) { return { status: "timeout/error", ok: false, error: error.message }; }
 }
 
@@ -105,7 +104,7 @@ async function main() {
   if (contact.includes(CONTACT_EMAIL) && contact.includes(`mailto:${CONTACT_EMAIL}`)) pass("Contact destination is correct."); else fail("Contact destination is incorrect.");
 
   const resources = pages.get("/tools-resources/") || "";
-  const amazonAnchors = allAnchors.filter(({ route, href }) => route === "/tools-resources/" && /(?:amazon\.com|amzn\.to|a\.co)/i.test(href));
+  const amazonAnchors = allAnchors.filter(({ route, href }) => ["/tools-resources/", "/links/"].includes(route) && /(?:amazon\.com|amzn\.to|a\.co)/i.test(href));
   if (!resources.includes("As an Amazon Associate I earn from qualifying purchases")) fail("Affiliate disclosure is missing from Tools & Resources.");
   for (const anchor of amazonAnchors) {
     const rel = anchor.rel.toLowerCase().split(/\s+/);
@@ -138,11 +137,14 @@ async function main() {
   }
   for (const [url, label] of unique) {
     const result = await checkUrl(url);
-    if (result.ok) continue;
+    if (result.ok) {
+      if (new URL(url).hostname === 'amzn.to' && result.final && new URL(result.final).pathname === '/') warn(`Amazon link resolves to a generic homepage; intended offer/attribution unconfirmed: ${url} -> ${result.final}. Exact supplied URL preserved.`);
+      continue;
+    }
     const host = new URL(url).hostname.replace(/^www\./, "");
     const protectedHost = ["payhip.com", "facebook.com", "instagram.com", "tiktok.com", "youtube.com", "amazon.com", "amzn.to", "linktr.ee"].some((allowed) => host === allowed || host.endsWith(`.${allowed}`));
     if (protectedHost && [401, 403, 405, 429, "timeout/error"].includes(result.status)) {
-      if (!warnedHosts.has(host)) { warnedHosts.add(host); warn(`${host} automated checks are inconclusive (${result.status}); rendered URLs were validated.`); }
+      warn(`Automated check inconclusive: ${url} (${result.status}); final=${result.final || "unavailable"}. Affiliate URL preserved.`);
     } else if ([404, 410].includes(result.status) || new URL(url).origin === SITE_URL) fail(`Broken link from ${label}: ${url} (${result.status}).`);
     else warn(`External link from ${label} could not be confirmed: ${url} (${result.status}).`);
   }

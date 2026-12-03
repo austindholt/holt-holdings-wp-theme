@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.23.0 — Branded links hub
+
+- Adds `/links/` with Low Volt Vault first, a categorized Amazon directory, visible affiliate disclosures, and native keyboard-friendly link rows.
+- Preserves all 13 exact supplied short URLs and the existing storefront; centralizes their configuration and protects them with regression checks.
+- Links the hub from Resources/footer without expanding primary navigation. Resources remains curated.
+- Uses existing optional outbound analytics with static placement/group identifiers; no new trackers, cookies, imagery or libraries.
+- Extends public-page/link audits and diagnoses generic Amazon homepage redirects without replacing affiliate URLs.
+
 ## 1.22.0 — Interior-page refinement
 
 - Gives Contact a clear direct-email panel while preserving the existing address and support/merchandise routes.

@@ -26,6 +26,7 @@ $footer_config = holt_holdings_home_config();
 			<a href="<?php echo esc_url( holt_holdings_vault_url( '', 'footer' ) ); ?>">Low Volt Vault</a>
 			<a href="<?php echo esc_url( home_url( '/digital-products/' ) ); ?>"><?php esc_html_e( 'Digital Products', 'holt-holdings' ); ?></a>
 			<a href="<?php echo esc_url( home_url( '/tools-resources/' ) ); ?>"><?php esc_html_e( 'Tools & Resources', 'holt-holdings' ); ?></a>
+			<a href="<?php echo esc_url( home_url( '/links/' ) ); ?>">Austin's links</a>
 			<a href="<?php echo esc_url( home_url( '/merch/' ) ); ?>"><?php esc_html_e( 'Merch', 'holt-holdings' ); ?></a>
 			<a href="<?php echo esc_url( home_url( '/about/' ) ); ?>"><?php esc_html_e( 'About', 'holt-holdings' ); ?></a>
 			<a href="<?php echo esc_url( home_url( '/contact/' ) ); ?>"><?php esc_html_e( 'Contact', 'holt-holdings' ); ?></a>

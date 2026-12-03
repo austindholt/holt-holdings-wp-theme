@@ -54,7 +54,8 @@
       link_category: link.getAttribute("data-link-category") || "external",
       link_label: link.getAttribute("data-link-label") || link.textContent.trim(),
       link_url: link.getAttribute("data-link-url") || link.href,
-      link_placement: new URL(link.href).searchParams.get("utm_content") || "other",
+      link_group: link.getAttribute("data-link-group") || "other",
+      link_placement: link.getAttribute("data-link-placement") || new URL(link.href).searchParams.get("utm_content") || "other",
       source_path: window.location.pathname
     });
   });
