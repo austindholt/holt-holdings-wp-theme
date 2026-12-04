@@ -29,7 +29,6 @@ function holt_holdings_amazon_directory() {
 		) ),
 		'shop' => array( 'title' => 'Shop & recommendations', 'items' => array(
 			'storefront' => array( 'label' => "Austin's Amazon storefront", 'description' => 'Tools, tech and project gear in one place.', 'url' => holt_holdings_link_setting( 'amazon_storefront_url', HOLT_HOLDINGS_AMAZON_STOREFRONT ) ),
-			'jewelry-making' => array( 'label' => 'Jewelry Making', 'description' => 'Browse jewelry-making supplies on Amazon.', 'url' => 'https://amzn.to/3RwMCXP' ),
 		) ),
 	);
 }

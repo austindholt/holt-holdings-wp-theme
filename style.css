@@ -4,7 +4,7 @@ Theme URI: https://holtholdings.us
 Author: Austin Holt
 Author URI: https://holtholdings.us
 Description: A lightweight multi-page portfolio for Austin Holt, Holt Holdings businesses, digital products, resources, merchandise, and public projects.
-Version: 1.23.2
+Version: 1.24.0
 Requires at least: 6.0
 Tested up to: 6.6
 Requires PHP: 7.4
@@ -141,14 +141,27 @@ img { display: block; height: auto; max-width: 100%; }
 .primary-navigation { display: none; }
 .primary-navigation.is-open {
   background: var(--bg);
-  border-top: 1px solid var(--line);
+  border-block: 1px solid var(--line);
+  box-shadow: 0 12px 20px rgba(13, 34, 52, .08);
   display: block;
-  inset: 72px 0 auto;
-  padding: 12px 20px 18px;
+  inset: 100% 0 auto;
   position: absolute;
+  max-height: calc(100vh - 80px - var(--admin-offset, 0px));
+  max-height: calc(100dvh - 80px - var(--admin-offset, 0px));
+  overflow-y: auto;
+  overscroll-behavior: contain;
 }
-.primary-navigation ul { display: flex; flex-direction: column; gap: 4px; list-style: none; margin: 0; padding: 0; }
-.primary-navigation a { display: block; font-size: 0.95rem; font-weight: 700; padding: 10px 0; text-decoration: none; }
+.admin-bar { --admin-offset: 32px; }
+.menu-groups { display: grid; gap: 18px; max-width: var(--max); margin-inline: auto; padding: 20px 20px calc(24px + env(safe-area-inset-bottom, 0px)); }
+.menu-group-label { font: .72rem var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin: 0 0 6px; }
+.primary-navigation ul { list-style: none; margin: 0; padding: 0; }
+.primary-navigation a { display: flex; align-items: center; gap: 8px; min-height: 44px; font-size: 1rem; font-weight: 650; padding: 8px 4px; text-decoration: none; }
+.primary-navigation a:hover { background: var(--soft-navy); }
+.menu-vault { color: var(--accent); }
+.menu-label-close, .menu-toggle[aria-expanded="true"] .menu-label-open { display: none; }
+.menu-toggle[aria-expanded="true"] .menu-label-close { display: inline; }
+.menu-toggle { flex-shrink: 0; }
+@media (min-width: 640px) { .menu-groups { grid-template-columns: 1fr 1.25fr 1fr; gap: 32px; padding-block: 28px; } }
 
 .hero { padding-block: 56px 40px; }
 .hero-grid { align-items: center; display: grid; gap: 34px; }
@@ -330,12 +343,6 @@ h1, h2, h3, h4, .button, .panel-line span { overflow-wrap: anywhere; }
   .story-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .footer-inner { align-items: center; grid-template-columns: minmax(0, 1fr) auto; }
 }
-@media (min-width: 1040px) {
-  .menu-toggle { display: none; }
-  .primary-navigation, .primary-navigation.is-open { background: transparent; border: 0; display: block; padding: 0; position: static; }
-  .primary-navigation ul { align-items: center; flex-direction: row; gap: 14px; }
-  .primary-navigation a { font-size: .86rem; padding: 0; white-space: nowrap; }
-}
 @media (max-width: 430px) {
   .header-inner, .site-main > section, .page-shell, .footer-inner { padding-inline: 16px; }
   .hero h1 { font-size: clamp(2.25rem, 15vw, 3.55rem); }
@@ -344,7 +351,7 @@ h1, h2, h3, h4, .button, .panel-line span { overflow-wrap: anywhere; }
   .social-grid { grid-template-columns: 1fr; }
   .site-title { white-space: normal; }
 }
-@media (max-width: 782px) { .admin-bar .site-header { top: 46px; } }
+@media (max-width: 782px) { .admin-bar .site-header { top: 46px; } .admin-bar { --admin-offset: 46px; } }
 .merch-grid { display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); }
 .merch-card, .merch-order { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); padding: 24px; }
 .merch-card { display: flex; flex-direction: column; gap: 0; min-width: 0; }
@@ -479,7 +486,6 @@ h1, h2, h3, h4, .button, .panel-line span { overflow-wrap: anywhere; }
  .footer-inner { align-items: start; grid-template-columns: minmax(0, 1.3fr) minmax(260px, .7fr); gap: 28px 60px; }
  .footer-nav { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 20px; }
 }
-@media (min-width: 1040px) { .primary-navigation ul { gap: 26px; } .primary-navigation a { font-size: .95rem; } }
 @media (max-width: 759px) {
  .hero { padding-block: 32px 20px; }
  .hero h1 { font-size: clamp(2rem, 8.2vw, 3.1rem); }
@@ -494,7 +500,6 @@ h1, h2, h3 { font-weight: 650; }
 .site-branding { gap: 12px; }
 .brand-wordmark { font-size: 1.05rem; font-weight: 750; letter-spacing: -.03em; text-decoration: none; line-height: 1.2; }
 .brand-wordmark span { display: block; font-family: var(--mono); font-size: .57rem; font-weight: 400; letter-spacing: .015em; margin-top: 4px; text-transform: uppercase; }
-.primary-navigation.is-open { top: 80px; }
 .button { font-weight: 650; padding: 12px 20px; min-height: 48px; }
 .text-link { font-weight: 650; text-decoration-color: currentColor; }
 .section { padding-block: var(--section-space); }
@@ -556,6 +561,7 @@ h1, h2, h3 { font-weight: 650; }
 .project-row h3 { font-size: 1.6rem; letter-spacing: -.025em; margin: 10px 0; }
 .project-row p { color: var(--muted); margin-top: 0; }
 .project-status { color: var(--accent); text-transform: uppercase; }
+.project-row .project-milestone { color: var(--ink); border-left: 2px solid var(--accent); padding-left: 12px; font-size: .85rem; margin-top: 16px; }
 .project-note { font-size: .8rem; padding-top: 12px; margin-bottom: 0; }
 .project-row-quiet h3 { font-size: 1.25rem; }
 .project-row-quiet { font-size: .9rem; }

@@ -26,6 +26,9 @@ function is_email($s) { return filter_var($s,FILTER_VALIDATE_EMAIL); }
 function sanitize_key($s) { return preg_replace('/[^a-z0-9_-]/','',strtolower($s)); }
 function absint($s) { return abs((int)$s); }
 function __($s,...$args) { return $s; }
+function esc_html($s) { return htmlspecialchars((string)$s, ENT_QUOTES, 'UTF-8'); }
+function esc_attr($s) { return esc_html($s); }
+function esc_url($s) { return esc_html($s); }
 function wp_verify_nonce($nonce,$action) { return $nonce==='test-valid' && $action==='holt_merch_inquiry'; }
 function wp_list_pluck($items,$key) { return array_column($items,$key); }
 function wp_salt(...$args) { return 'local-fixture-not-a-credential'; }
@@ -100,7 +103,8 @@ foreach(holt_holdings_amazon_directory() as $group) foreach($group['items'] as $
  check(!in_array($id,$ids,true),'Placement keys unique across groups');$ids[]=$id;
  check(!in_array($item['url'],$urls,true),'No duplicate affiliate destination');$urls[]=$item['url'];
 }
-check(count($ids)===14,'Current directory contains thirteen supplied links plus storefront');
+check(count($ids)===count(json_decode(file_get_contents(__DIR__.'/amazon-links.expected.json'),true))+1,'Approved supplied links plus storefront');
+check(!in_array('jewelry-making',$ids,true),'Owner-removed category remains absent');
 $state=array('theme_mods'=>array('amazon_storefront_url'=>'https://www.amazon.com/shop/austindholt?ref=existing_setting','amazon_prime_url'=>'https://example.invalid/legacy'));
 $config=holt_holdings_home_config();
 check(count($config['resources'])===1,'Curated resources no longer carry unused service duplicates');
@@ -112,3 +116,14 @@ $customizer=new TestCustomizer();holt_holdings_customize_register($customizer);
 foreach(array('amazon_prime_url','audible_url','amazon_business_url') as $id) check(!isset($customizer->controls[$id]),'No misleading inactive service control');
 check(isset($customizer->controls['amazon_storefront_url']),'Working storefront control retained');
 echo "PASS: centralized directory, unique placements/destinations, storefront override and legacy-setting preservation.\n";
+
+$route='links'; $missing=false;
+ob_start(); holt_holdings_fallback_menu(); $menu=ob_get_clean();
+check(substr_count($menu,'class="menu-group"')===3,'Three navigation groups');
+check(substr_count($menu,'<a ')===8,'All eight destinations are discoverable');
+foreach(array_keys(holt_holdings_site_pages()) as $slug) check(strpos($menu,'/'.$slug.'/')!==false,'Managed page in primary navigation: '.$slug);
+check(strpos($menu,'utm_content=links_navigation')!==false,'Direct LVV navigation retains placement');
+check(strpos($menu,'external website')!==false,'External destination has accessible identification');
+check(strpos($menu,'aria-current="page">Austin’s Links')!==false,'Current Links page uses approved label');
+check(holt_holdings_site_pages()['links']['title']==='Austin’s Links','Sharing/document title uses approved label');
+echo "PASS: grouped navigation, current-page label and direct product placement.\n";

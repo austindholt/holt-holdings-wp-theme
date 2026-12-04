@@ -20,9 +20,9 @@ require_once get_template_directory() . '/template-parts/links-hub.php';
  */
 function holt_holdings_site_pages() {
 	return array(
-		'businesses-projects' => array( 'title' => 'Businesses & Projects', 'description' => 'Explore Low Volt Vault, a live Holt Holdings LLC product, Hands On Idaho, and other practical businesses and projects.' ),
+		'businesses-projects' => array( 'title' => 'Ventures & Projects', 'description' => 'Explore Low Volt Vault, a live Holt Holdings LLC product, Hands On Idaho, and other practical businesses and projects.' ),
 		'digital-products'    => array( 'title' => 'Digital Products', 'description' => 'Explore Low Volt Vault, developed by Holt Holdings LLC: Free and Pro field resources for low-voltage technicians, plus individual guide downloads.' ),
-		'links'               => array( 'title' => 'Links from Austin Holt', 'description' => 'Low Volt Vault, field guides, shopping resources and clearly disclosed affiliate links from Austin Holt and Holt Holdings LLC.' ),
+		'links'               => array( 'title' => 'Austin’s Links', 'description' => 'Low Volt Vault, field guides, shopping resources and clearly disclosed affiliate links from Austin Holt and Holt Holdings LLC.' ),
 		'tools-resources'     => array( 'title' => 'Tools & Resources', 'description' => 'Practical tools, technology, business resources, and clearly disclosed affiliate recommendations from Holt Holdings.' ),
 		'merch'               => array( 'title' => 'Merch', 'description' => 'Request small-batch Holt Holdings, Low Volt Holt, and Hands On Idaho hats, shirts, and merchandise.' ),
 		'about'               => array( 'title' => 'About', 'description' => 'Meet Austin Holt and Holt Holdings LLC, the company behind Low Volt Vault and other practical businesses and technology projects.' ),
@@ -937,7 +937,7 @@ function holt_holdings_home_config() {
 		'works'           => array(
 			array(
 				'name'        => 'BitReady Index',
-				'description' => 'BitReady Index is a patent-protected practical tool project currently moving through prototype and product-development stages.',
+				'description' => 'A drill-bit storage, lubrication and cleaning concept with a granted utility patent. In development; the path to a product is still being worked out.',
 				'url'         => $links['bitready'],
 				'button'      => 'View Project',
 				'status'      => 'in_development',
@@ -1008,14 +1008,23 @@ function holt_holdings_vault_url( $path = '', $placement = 'venture' ) {
 }
 
 function holt_holdings_fallback_menu() {
-	$pages = array( 'businesses-projects' => 'Ventures', 'digital-products' => 'Digital Products', 'about' => 'About', 'contact' => 'Contact' );
+	$groups = array(
+		'projects' => array( 'label' => 'Projects', 'pages' => array( 'businesses-projects' => 'Ventures' ) ),
+		'resources' => array( 'label' => 'Resources', 'pages' => array( 'digital-products' => 'Digital Products', 'tools-resources' => 'Tools & Resources', 'links' => 'Austin’s Links', 'merch' => 'Merch' ) ),
+		'company' => array( 'label' => 'Company', 'pages' => array( 'about' => 'About', 'contact' => 'Contact' ) ),
+	);
 	$current = is_page() ? get_post_field( 'post_name', get_queried_object_id() ) : '';
 	?>
-	<ul id="primary-menu">
-		<?php foreach ( $pages as $slug => $label ) : ?>
-		<li><a href="<?php echo esc_url( home_url( '/' . $slug . '/' ) ); ?>"<?php if ( $current === $slug ) { echo ' aria-current="page"'; } ?>><?php echo esc_html( $label ); ?></a></li>
+	<div id="primary-menu" class="menu-groups">
+		<?php foreach ( $groups as $id => $group ) : ?>
+		<div class="menu-group"><p class="menu-group-label" id="menu-<?php echo esc_attr( $id ); ?>"><?php echo esc_html( $group['label'] ); ?></p><ul aria-labelledby="menu-<?php echo esc_attr( $id ); ?>">
+			<?php if ( 'projects' === $id ) : ?><li><a class="menu-vault" href="<?php echo esc_url( holt_holdings_vault_url( '', 'navigation' ) ); ?>" referrerpolicy="strict-origin">Low Volt Vault <span aria-hidden="true">↗</span><span class="screen-reader-text"> (external website)</span></a></li><?php endif; ?>
+			<?php foreach ( $group['pages'] as $slug => $label ) : ?>
+			<li><a href="<?php echo esc_url( home_url( '/' . $slug . '/' ) ); ?>"<?php if ( $current === $slug ) { echo ' aria-current="page"'; } ?>><?php echo esc_html( $label ); ?></a></li>
+			<?php endforeach; ?>
+		</ul></div>
 		<?php endforeach; ?>
-	</ul>
+	</div>
 	<?php
 }
 

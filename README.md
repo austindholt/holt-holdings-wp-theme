@@ -2,6 +2,8 @@
 
 A custom lightweight WordPress theme for `holtholdings.us`, built as Austin Holt's multi-page portfolio for businesses, public projects, digital products, field guides, affiliate resources, merchandise, and Holt Holdings LLC updates.
 
+Current update: **1.24.0** adds grouped site navigation and publishes the owner-supplied project stories. The earlier story-facts requests below are historical and resolved. Jewelry Making is intentionally removed from Holt Holdings; Amazon storefront curation remains untouched.
+
 For current link editing and reporting, see [Link maintenance and reporting](docs/link-maintenance.md). Release history and the retained owner/admin backlog follow below.
 
 ## Public site architecture
@@ -646,3 +648,17 @@ A PHP directory contract validates parsed data and literal duplicate keys (which
 The short [maintenance/reporting guide](docs/link-maintenance.md) is the current operational handoff. No traffic totals or successful GA4 receipt are claimed. Existing owner/admin backlog above remains unchanged, including the five Amazon destination checks, story facts, BitReady imagery, SiteGround controls and unconfigured SSH/WP-CLI. Merchandise request #29 remains verified; no real form submission is needed for this release.
 
 Local verification: PHP lint and behavior tests, directory negative cases, 19 Node regressions, eight-route rendered smoke checks, 48 route/width checks, hub keyboard/no-JS/native-anchor checks and mocked form recovery passed. Browser click tests intercepted all destinations and analytics, verifying the internal transition and sanitized event context. Navigation JS grows by about 442 gzip bytes; no CSS layout, image, font or request dependency was added. This is a privacy/reliability release, not a claimed speed improvement.
+
+
+## Owner mobile review and project stories — 1.24.0
+
+Started from clean `e3136a1` / live 1.23.2. This pass responds to the owner's mobile review, not another general redesign.
+
+- **Discovery:** the Menu disclosure now works at every width. Projects: Low Volt Vault (external, direct, tagged `<page>_navigation`) and Ventures. Resources: Digital Products, Tools & Resources, Austin’s Links and Merch. Company: About and Contact. The logo remains Home. Desktop uses three columns inside the open panel; narrow phones use groups in one scrollable panel. Its height tracks the dynamic viewport, with safe-area padding. No-JS renders all groups in normal page flow. Escape returns focus; Tab can leave; width changes return focus if necessary; mobile browser-chrome height changes keep the menu open.
+- **Naming/curation:** Austin’s Links is consistent in the menu, H1, metadata, Resources and footer. Ventures naming is aligned. Jewelry Making was removed at the owner's explicit request from both centralized directory and approved-link fixture. Twelve supplied Amazon service URLs and the shared storefront remain unchanged. No Amazon account/storefront edit took place, no replacement category was invented, and the five manual-verification items remain open.
+- **Stories:** About's existing field-to-product section now explains how finding technical information and helping technicians led to LVV, which remains live and actively developed. Ventures uses short first-person accounts for BitReady's ladder/drill/bits/lubricant problem and granted utility patent, and Hands On Idaho's experience creating work and running jobs. BitReady remains In development, with no prototype, manufacturing, licensing or availability claim. The homepage's existing field-image section connects those projects in two brief paragraphs. Existing portrait/screenshots/photos stay unchanged. No family, employer, customer or confidential site details were published.
+- **Regression coverage:** offline PHP now renders/asserts the complete grouped menu; browser tests exercise actual Tab scrolling at nine sizes, including 320×360, 393×400 and 768×320, plus no-JS at three widths. Weekly Site Audit uses that browser test with its existing Playwright dependency. Exact remaining affiliate destinations, privacy events, forms, canonical/HTTPS and genuine audit failure handling are retained.
+
+Story facts are now COMPLETE for this scope. Optional future evidence: the public patent number/link if the owner wants the milestone linked; a genuine BitReady photo only if/when a prototype exists. Do not require another four-question story interview. GA4 confirmation, the five Amazon checks, further exact category URLs, SiteGround staging/restore/CDN/Memcached/security/AI Agent review and dedicated mini-PC SSH/WP-CLI remain deferred.
+
+Local QA: all 48 page/width combinations passed, plus the expanded menu at nine viewport/height combinations and no-JS navigation at three widths. Mocked forms, privacy events, 19 Node regressions, PHP lint/behavior/directory checks, story rendering, exact remaining Amazon URLs, media checks and the 404 recovery path passed. No console/runtime errors, broken images or overflow. CSS and navigation JS together add approximately 343 gzip bytes; no new image, font, dependency, cookie or tracker.

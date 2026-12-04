@@ -39,8 +39,14 @@
     if (!navigation.contains(event.target) && !toggle.contains(event.target)) closeMenu();
   });
 
+  var menuViewportWidth = window.innerWidth;
   window.addEventListener("resize", function () {
-    if (window.innerWidth >= 1040) closeMenu();
+    // Mobile browser chrome changes height while scrolling; keep the menu open.
+    if (window.innerWidth === menuViewportWidth) return;
+    menuViewportWidth = window.innerWidth;
+    var returnFocus = navigation.contains(document.activeElement);
+    closeMenu();
+    if (returnFocus) toggle.focus();
   });
 
   document.addEventListener("click", function (event) {

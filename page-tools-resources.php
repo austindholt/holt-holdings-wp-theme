@@ -10,7 +10,7 @@ $config = holt_holdings_home_config();
         <div class="section-heading"><span class="eyebrow">Elsewhere</span><h2>Gear & shopping links</h2></div>
 		<div class="affiliate-disclosure"><strong><?php esc_html_e( 'Affiliate disclosure:', 'holt-holdings' ); ?></strong> <?php esc_html_e( 'As an Amazon Associate I earn from qualifying purchases. Some links may earn Holt Holdings a commission at no extra cost to you.', 'holt-holdings' ); ?></div>
 		<?php holt_holdings_resource_cards( $config['resources'] ); ?>
-		<div class="resource-row"><div><h3>Austin's links</h3><p>Browse shopping categories, Amazon services and memberships in the links hub.</p></div><a class="text-link" href="<?php echo esc_url( home_url( '/links/' ) ); ?>" data-track="internal-link" data-link-category="navigation" data-link-group="resources" data-link-placement="resources_links_hub" data-link-label="Browse all links">Browse all links →</a></div>
+		<div class="resource-row"><div><h3>Austin’s Links</h3><p>Browse shopping categories, Amazon services and memberships in the links hub.</p></div><a class="text-link" href="<?php echo esc_url( home_url( '/links/' ) ); ?>" data-track="internal-link" data-link-category="navigation" data-link-group="resources" data-link-placement="resources_links_hub" data-link-label="Browse all links">Browse all links →</a></div>
 		<div class="resource-row"><div><h3>Individual downloads</h3><p>PDF field guides, checklists and other resources.</p></div><a class="text-link" href="<?php echo esc_url( home_url( '/digital-products/' ) ); ?>">Browse downloads →</a></div>
 	</section>
 

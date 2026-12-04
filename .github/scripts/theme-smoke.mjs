@@ -28,7 +28,7 @@ for (const route of routes) {
     placements.add(url.searchParams.get('utm_content'));
     assert(['', '/', '/library', '/pricing'].includes(url.pathname));
   }
-  assert.deepEqual([...placements].sort(), [...expectedPlacements[route]].sort(), route + ': canonical referral placements');
+  assert.deepEqual([...placements].sort(), [...expectedPlacements[route], (route==='/'?'home':route.split('/')[1])+'_navigation'].sort(), route + ': canonical referral placements');
   for (const anchor of html.match(/<a\b[^>]*>/g) || []) {
     if (!/href="https:\/\/lowvoltvault\.com(?:[/?"])/.test(anchor)) continue;
     assert(!/\brel="[^"]*\bnoreferrer\b/.test(anchor), route + ': product origin referral is not suppressed');
@@ -98,3 +98,19 @@ const placements = affiliateAnchors.map(tag=>tag.match(/data-link-placement="([^
 assert(placements.every(id=>/^links_[a-z0-9-]+$/.test(id)), 'All affiliate rows have static placements');
 assert.equal(new Set(placements).size, placements.length, 'Rendered placements are unique');
 assert(affiliateAnchors.every(tag=>/data-link-group="[a-z0-9-]+"/.test(tag)), 'Every affiliate row belongs to a category');
+
+for(const [route,html] of pages) {
+ const menu = html.match(/<nav id="site-navigation"[\s\S]*?<\/nav>/)?.[0] || '';
+ for(const path of routes.filter(path=>path!=='/')) assert(menu.includes(path),route+': menu discovers '+path);
+ assert.equal((menu.match(/class="menu-group"/g)||[]).length,3,'Three organized navigation groups');
+ assert(menu.includes('Low Volt Vault') && menu.includes('external website'),'Direct external LVV navigation');
+ assert(!/Jewelry Making|3RwMCXP/.test(html),'Owner-removed Amazon promotion absent');
+ assert(!/Austin(?:&#0?39;|&apos;|’|')s links/.test(html),'Consistent public Links capitalization');
+}
+assert(hub.includes('<h1>Austin’s Links</h1>'),'Canonical links-page name');
+assert(pages.get('/about/').includes('id="low-volt-vault-story"'),'LVV story is present');
+const ventures=pages.get('/businesses-projects/');
+assert(ventures.includes('id="bitready-story"') && ventures.includes('Utility patent granted') && ventures.includes('In development'),'Factual patent milestone with development status');
+assert(ventures.includes('id="hands-on-story"'),'Operating-experience story is present');
+assert(!/hospital|daughter|InventHelp/i.test(ventures),'Unneeded private/family/process details excluded');
+console.log('PASS: grouped discovery, curated directory and owner-supplied stories.');

@@ -62,6 +62,7 @@ function require_check( $condition, $message ) {
 $source = file_get_contents( dirname( __DIR__, 2 ) . '/template-parts/links-hub.php' );
 $expected = json_decode( file_get_contents( __DIR__ . '/amazon-links.expected.json' ), true, 512, JSON_THROW_ON_ERROR );
 $directory = holt_holdings_amazon_directory();
+require_check( '' === holt_holdings_amazon_url( 'jewelry-making' ), 'Owner-removed category reintroduced.' );
 require_check( ! duplicate_literal_keys( $source ), implode( '\n', duplicate_literal_keys( $source ) ) );
 require_check( ! directory_errors( $directory, $expected ), implode( '\n', directory_errors( $directory, $expected ) ) );
 
@@ -76,7 +77,7 @@ foreach ( array( 'label', 'description', 'url' ) as $field ) {
 }
 $bad = $directory; $bad['shop']['items']['audible'] = $directory['listening-reading']['items']['audible'];
 require_check( (bool) directory_errors( $bad, $expected ), 'Duplicate item accepted.' );
-$bad = $directory; $bad['shop']['items']['storefront']['url'] = $bad['shop']['items']['jewelry-making']['url'];
+$bad = $directory; $bad['shop']['items']['storefront']['url'] = $bad['listening-reading']['items']['audible']['url'];
 require_check( (bool) directory_errors( $bad, $expected ), 'Duplicate destination accepted.' );
 $bad = $directory; unset( $bad['video']['items'] );
 require_check( (bool) directory_errors( $bad, $expected ), 'Missing category assignment accepted.' );
