@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.25.0 — Visual modernization
+
+- Refines the shared typography, spacing, buttons, borders and surfaces without replacing the navy/warm-white/mint identity.
+- Compacts the header to 64 px; preserves the grouped, scrollable, keyboard and no-JavaScript menu.
+- Opens up the mobile Low Volt Vault feature and gives its real interface imagery a restrained product frame.
+- Brings the founder portrait into the About introduction; adds the existing optimized portrait to Austin’s Links.
+- Simplifies the footer, preserves navigation and Amazon identification, and retains near-link disclosures.
+- Keeps project stories, affiliate destinations, referral tags, analytics privacy, forms and deployment architecture intact.
+- Navigation regression now measures the actual header boundary instead of assuming an 80 px header.
+
 ## 1.23.1 — Links navigation and maintenance
 
 - Adds native category shortcuts within Amazon services; targets clear the sticky header and work without JavaScript.

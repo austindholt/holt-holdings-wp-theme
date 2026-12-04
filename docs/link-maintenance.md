@@ -60,6 +60,6 @@ The actual destination code/reporting still needs that read-only confirmation. E
 
 ## Outstanding owner checks
 
-- Manually confirm intended offer and attribution for Prime, Prime Access, Prime Video, Prime Video Add-On Subscriptions and Baby Registry. Their exact supplied short links remain unchanged; automated retail-homepage redirects do not settle this.
+- Manually confirm intended offer and attribution for Prime, Prime Access, Prime Video, Prime Video Add-On Subscriptions and Baby Registry; also review Amazon Business based on the owner’s normal-device experience. Their exact supplied short links remain unchanged; automated retail-homepage redirects do not settle this.
 - Supply any remaining exact Amazon/category URLs. No substitute affiliate URLs will be invented.
 - Story facts were supplied and published in 1.24.0; do not ask for them again. A real BitReady image remains optional future work only if one exists. Keep SiteGround staging/restore, Free CDN, Memcached, security, AI Agent compatibility and dedicated mini-PC SSH/WP-CLI deferred. Merchandise request #29 storage and delivery are already verified.

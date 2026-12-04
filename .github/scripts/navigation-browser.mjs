@@ -28,7 +28,8 @@ try {
       await page.keyboard.press('Tab');
       assert(await nav.locator('a').nth(i).evaluate(el=>el===document.activeElement && el.matches(':focus-visible')));
       const bounds=await nav.locator('a').nth(i).boundingBox();
-      assert(bounds.y>=79 && bounds.y+bounds.height<=height+1,`${width}x${height}: focused item ${i} is visible`);
+      const headerBottom=await page.locator('.site-header').evaluate(el=>el.getBoundingClientRect().bottom);
+      assert(bounds.y>=headerBottom-1 && bounds.y+bounds.height<=height+1,`${width}x${height}: focused item ${i} is visible`);
       assert(bounds.height>=44,'Tap target is at least 44px');
     }
     await page.keyboard.press('Escape');

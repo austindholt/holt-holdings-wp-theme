@@ -6,7 +6,7 @@ $shop = $directory['shop'] ?? array();
 unset( $directory['shop'] );
 ?>
 <main id="primary" class="site-main links-page">
-	<header class="hub-intro"><span class="eyebrow">Austin Holt · Holt Holdings LLC</span><h1>Austin’s Links</h1><p>My projects, field resources and recommendations, in one place.</p></header>
+	<header class="hub-intro"><img class="hub-avatar" src="<?php echo esc_url( get_template_directory_uri() . '/assets/images/austin-holt-384.webp' ); ?>" width="384" height="480" alt="Austin Holt" decoding="async"><div><span class="eyebrow">Austin Holt · Holt Holdings LLC</span><h1>Austin’s Links</h1><p>My projects, field resources and recommendations, in one place.</p></div></header>
 	<section class="hub-feature" aria-labelledby="hub-feature-title">
 		<div><span class="eyebrow">Built by Holt Holdings</span><h2 id="hub-feature-title">Low Volt Vault</h2><p>Field guides and troubleshooting resources for low-voltage technicians.</p></div>
 		<?php holt_holdings_button_link( holt_holdings_vault_url( '', 'featured' ), 'Explore Low Volt Vault', 'button' ); ?>

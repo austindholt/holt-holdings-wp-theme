@@ -5,7 +5,8 @@ $config = holt_holdings_home_config();
 ?>
 <main id="primary" class="site-main inner-page about-page">
 <section class="section founder-intro">
-	<div><span class="eyebrow">About Holt Holdings</span><h1>Austin Holt.</h1>
+	<div class="founder-heading"><span class="eyebrow">About Holt Holdings</span><h1>Austin Holt.</h1></div>
+	<div class="founder-bio">
 	<p class="intro-lead">I work in low-voltage systems, from installation and troubleshooting through programming, commissioning and customer training.</p>
 	<p>Holt Holdings is where my businesses and products live. They started with things I wanted to figure out: creating my own work, making a tool easier to use, and sharing knowledge from the field.</p>
 	<a class="text-link" href="<?php echo esc_url( home_url( '/businesses-projects/' ) ); ?>">Explore the ventures <span aria-hidden="true">→</span></a></div>

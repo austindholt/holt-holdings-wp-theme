@@ -58,8 +58,8 @@ function holt_holdings_founder_portrait() {
 	$base = get_template_directory_uri() . '/assets/images/';
 	?>
 	<figure class="founder-portrait"><picture>
-		<source type="image/webp" srcset="<?php echo esc_url( $base . 'austin-holt-384.webp' ); ?> 384w, <?php echo esc_url( $base . 'austin-holt-768.webp' ); ?> 768w" sizes="(max-width: 759px) 260px, 360px">
-		<?php holt_holdings_media_image( 34, '(max-width: 759px) 260px, 360px', true ); ?>
+		<source type="image/webp" srcset="<?php echo esc_url( $base . 'austin-holt-384.webp' ); ?> 384w, <?php echo esc_url( $base . 'austin-holt-768.webp' ); ?> 768w" sizes="(max-width: 759px) 120px, 360px">
+		<?php holt_holdings_media_image( 34, '(max-width: 759px) 120px, 360px', true ); ?>
 	</picture><figcaption>Austin Holt <span>Founder, Holt Holdings LLC</span></figcaption></figure>
 	<?php
 }
