@@ -2,7 +2,9 @@
 
 A custom lightweight WordPress theme for `holtholdings.us`, built as Austin Holt's multi-page portfolio for businesses, public projects, digital products, field guides, affiliate resources, merchandise, and Holt Holdings LLC updates.
 
-Current update: **1.24.0** adds grouped site navigation and publishes the owner-supplied project stories. The earlier story-facts requests below are historical and resolved. Jewelry Making is intentionally removed from Holt Holdings; Amazon storefront curation remains untouched.
+Current production: **1.25.0 / 92e1e83**. The visual modernization, grouped navigation and owner-supplied project stories are complete. The earlier story-facts requests below are historical and resolved. Jewelry Making is intentionally removed from Holt Holdings; Amazon storefront curation remains untouched.
+
+**Security follow-up, December 8:** SiteGround account 2FA is complete, confirmed by the owner. Host-wide HTTPS/login enforcement, HTTP `siteurl`, readme protection and software updates still need authorized admin/recovery access. See [current hosting/security handoff](docs/security-review-2026-12-08.md). No production configuration or software changed in this pass.
 
 For current link editing and reporting, see [Link maintenance and reporting](docs/link-maintenance.md). Release history and the retained owner/admin backlog follow below.
 

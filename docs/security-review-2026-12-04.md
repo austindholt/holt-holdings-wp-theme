@@ -1,5 +1,7 @@
 # Security review — December 4, 2026
 
+Historical snapshot. **December 8 update: SiteGround account 2FA is enabled, confirmed by the owner; that action is complete.** See [current follow-up](security-review-2026-12-08.md) for current software offers and the HTTP login finding.
+
 Scope: Holt Holdings only. Live read-only WordPress/Jetpack inventory, recent activity, public responses and Git-managed theme source. No server filesystem, wp-config.php, SiteGround settings, full malware scan, or restore test was available. No credentials, accounts, plugins, themes or hosting settings were changed during this review.
 
 ## Software inventory
@@ -43,7 +45,7 @@ A single SiteGround browser access check reached the login page. On resuming, th
 
 ## User/admin follow-up
 
-1. Enable SiteGround account 2FA: **Client Area → Login & Profile → Security → 2-Step Verification**. Disabled according to the owner’s report; not independently read or changed. The owner must configure their authenticator/recovery method.
+1. **COMPLETE December 8:** owner enabled SiteGround account 2FA. No further authenticator action requested. The disabled state above was the December 4 snapshot.
 2. With SiteGround access, verify the most recent daily backup and retained manual backup, then validate staging/restore. Update AI Agent 1.3.3 → 2.0.1 and the three stock themes individually, preserving at least Twenty Twenty-Five as a current fallback. Re-run public/form/navigation checks after each logical update. Do not switch the active theme.
 3. Review host-wide HTTPS, HTTP siteurl, Security Optimizer settings/readme exposure, server file permissions/core integrity, Free CDN and Memcached.
 4. Dedicated mini-PC SSH/WP-CLI remains unconfigured; use it later for scoped inventory/checksums and recovery, not as a prerequisite for theme work.
