@@ -375,13 +375,34 @@ function holt_holdings_ga4_tag() {
 	if ( ! preg_match( '/^G-[A-Z0-9]{6,}$/', $measurement_id ) ) {
 		return;
 	}
+	// Use configured public metadata, never a search term, request ID or arbitrary URL.
+	$meta = holt_holdings_page_meta();
+	$page_context = array(
+		'page_location' => holt_holdings_metadata_url( $meta['url'] ?? home_url( '/other/' ) ),
+		'page_title'    => $meta['title'] ?? 'Holt Holdings',
+	);
 	?>
-	<script async src="https://www.googletagmanager.com/gtag/js?id=<?php echo esc_attr( $measurement_id ); ?>"></script>
 	<script>
+	(function () {
+		// Honor the same privacy signals as custom clicks before loading the optional tag.
+		if (navigator.doNotTrack === '1' || navigator.globalPrivacyControl === true) return;
+		var context = <?php echo wp_json_encode( $page_context, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT ); ?>;
+		var page = new URL(context.page_location);
+		context.page_location = page.origin + page.pathname;
+		context.page_referrer = '';
+		try {
+			var referrer = new URL(document.referrer);
+			if (/^https?:$/.test(referrer.protocol)) context.page_referrer = referrer.origin;
+		} catch (_) { /* Direct visits have no referrer. */ }
 		window.dataLayer = window.dataLayer || [];
-		function gtag(){dataLayer.push(arguments);}
-		gtag('js', new Date());
-		gtag('config', '<?php echo esc_js( $measurement_id ); ?>');
+		window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
+		window.gtag('js', new Date());
+		window.gtag('config', <?php echo wp_json_encode( $measurement_id ); ?>, context);
+		var script = document.createElement('script');
+		script.async = true;
+		script.src = 'https://www.googletagmanager.com/gtag/js?id=' + <?php echo wp_json_encode( $measurement_id ); ?>;
+		document.head.appendChild(script);
+	})();
 	</script>
 	<?php
 }

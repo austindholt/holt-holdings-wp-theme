@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.25.1 — Optional analytics privacy and audit coverage
+
+- Applies public-URL/title and origin-only referrer safeguards to the optional GA4 initializer, including its initial pageview. DNT/GPC prevent loading the optional tag; it remains disabled when no valid Measurement ID is configured.
+- Preserves affiliate URLs, LVV campaign placements, existing consent mechanisms and production analytics settings. No tracker or dependency is added.
+- Tests the actual PHP-rendered initialization with offline fixtures, including disabled/admin visits, privacy opt-outs and private URL data.
+- Extends the weekly browser audit to reject uncaught JavaScript errors, failed page responses and broken loaded images. Existing affiliate warning classifications remain unchanged.
+- Retains the 1.25.0 visual design, factual stories, imagery, navigation and working form pipeline.
+
 ## 1.25.0 — Visual modernization
 
 - Refines the shared typography, spacing, buttons, borders and surfaces without replacing the navy/warm-white/mint identity.

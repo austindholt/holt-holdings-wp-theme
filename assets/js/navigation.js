@@ -69,7 +69,10 @@
     var publicPaths = ["/", "/about/", "/businesses-projects/", "/digital-products/", "/tools-resources/", "/links/", "/contact/", "/merch/"];
     var sourcePath = publicPaths.includes(window.location.pathname) ? window.location.pathname : "/other/";
     var referrerOrigin = "";
-    try { if (document.referrer) referrerOrigin = new URL(document.referrer).origin; } catch (_) { /* No valid referrer. */ }
+    try {
+      var referrer = new URL(document.referrer);
+      if (/^https?:$/.test(referrer.protocol)) referrerOrigin = referrer.origin;
+    } catch (_) { /* No valid web referrer. */ }
     window.gtag("event", link.getAttribute("data-track") === "internal-link" ? "internal_click" : "outbound_click", {
       link_category: link.getAttribute("data-link-category") || "external",
       link_label: link.getAttribute("data-link-label") || link.textContent.trim(),

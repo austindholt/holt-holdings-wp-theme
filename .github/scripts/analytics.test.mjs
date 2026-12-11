@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import vm from 'node:vm';
 import test from 'node:test';
+import {execFileSync} from 'node:child_process';
 
 const script = fs.readFileSync('assets/js/navigation.js', 'utf8');
 function click({href = 'https://lowvoltvault.com/?utm_content=links_featured&email=private@example.com#secret', attrs = {}, privacy = {}, path = '/links/', analytics = true} = {}) {
@@ -47,4 +48,44 @@ test('privacy signals and missing optional analytics suppress collection', () =>
 test('invalid destinations fail closed; arbitrary placement values are excluded', () => {
   for(const href of ['https://[invalid','mailto:private@example.com','javascript:alert(1)','https://user:password@example.com']) assert.deepEqual(click({href}).events,[]);
   assert.equal(click({attrs:{'data-link-placement':'private@example.com'}}).events[0][2].link_placement,'other');
+});
+
+const bootstraps = JSON.parse(execFileSync(process.env.PHP_BINARY || 'php', ['.github/scripts/analytics-bootstrap.fixture.php'], {encoding:'utf8'}));
+function bootstrap(name = 'links', privacy = {}, referrer = 'https://example.com/private?email=fixture@example.invalid#secret') {
+  const scripts = [], queue = [];
+  const context = {URL, navigator:privacy, window:{dataLayer:queue}, document:{
+    referrer, createElement:()=>({}), head:{appendChild:script=>scripts.push(script)}
+  }};
+  const inline = bootstraps[name].match(/<script>([\s\S]*?)<\/script>/)?.[1];
+  if(inline) vm.runInNewContext(inline, context);
+  return {scripts, events:JSON.parse(JSON.stringify(queue.map(args=>Array.from(args))))};
+}
+
+test('optional initial pageview uses public metadata and origin-only referrer', () => {
+  const {scripts, events} = bootstrap();
+  assert.equal(scripts.length,1);
+  assert.equal(scripts[0].src,'https://www.googletagmanager.com/gtag/js?id=G-TEST1234');
+  assert.equal(scripts[0].async,true);
+  assert.equal(events.filter(event=>event[0]==='config').length,1,'One config sends one default pageview');
+  assert.deepEqual(events[1],['config','G-TEST1234',{
+    page_location:'https://holtholdings.us/links/', page_title:'Austin’s Links | Holt Holdings', page_referrer:'https://example.com'
+  }]);
+  assert(!JSON.stringify(events).includes('fixture@example.invalid'));
+  assert.equal(bootstrap('home').events[1][2].page_location,'https://holtholdings.us/');
+  assert.equal(bootstrap('other').events[1][2].page_location,'https://holtholdings.us/other/');
+  assert.equal(bootstrap('other').events[1][2].page_title,'Holt Holdings');
+});
+
+test('disabled/admin analytics and privacy opt-outs never load or configure the tag', () => {
+  for(const name of ['disabled','invalid','admin']) {
+    assert.equal(bootstraps[name],'');
+    assert.deepEqual(bootstrap(name),{scripts:[],events:[]});
+  }
+  for(const privacy of [{doNotTrack:'1'},{globalPrivacyControl:true}]) assert.deepEqual(bootstrap('links',privacy),{scripts:[],events:[]});
+});
+
+test('empty, malformed and non-web referrers are omitted from initial analytics', () => {
+  for(const referrer of ['', 'not a URL', 'file:///private', 'about:blank']) {
+    assert.equal(bootstrap('links',{},referrer).events[1][2].page_referrer,'');
+  }
 });
